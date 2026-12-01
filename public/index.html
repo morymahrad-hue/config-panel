@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%235b7cfa'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%2322d3ee'/%3E%3C/svg%3E">
+<title>پنل کانفیگ ساز</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b14;--panel:#0d1424;--card:#111a2e;--card2:#17233c;--line:#1f2c4a;
+  --txt:#e6edf7;--mut:#8ea0bf;--acc:#5b7cfa;--acc2:#22d3ee;
+  --ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--r:14px
+}
+html,body{height:100%}
+body{
+  font-family:'Vazirmatn',Vazirmatn,Tahoma,'Segoe UI',sans-serif;
+  background:radial-gradient(1100px 550px at 85% -10%,#13234a 0%,var(--bg) 55%);
+  background-attachment:fixed;color:var(--txt);min-height:100vh;font-size:14px
+}
+.hidden{display:none!important}
+.ltr{direction:ltr;text-align:left}
+a{color:var(--acc2);text-decoration:none}
+/* ---------- ورود ---------- */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:380px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 30px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin-bottom:8px}
+.logo-dot{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 18px rgba(91,124,250,.8)}
+.sub{color:var(--mut);font-size:12px;line-height:1.9;margin-bottom:22px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px}
+input,select,textarea{
+  width:100%;background:#0b1224;border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;color:var(--txt);font-family:inherit;font-size:14px;outline:none;transition:border .15s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:64px}
+.err{color:var(--bad);font-size:12px;margin-top:10px;min-height:16px}
+.hint{color:var(--mut);font-size:11px;margin-top:14px;line-height:1.9;background:#0b1224;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+/* ---------- دکمه‌ها ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;background:var(--card2);color:var(--txt);
+  border:1px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer;
+  font-family:inherit;font-size:13px;transition:.15s;white-space:nowrap
+}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#041224;font-weight:700;border:none}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.danger{color:var(--bad)}
+.btn.danger:hover{border-color:var(--bad)}
+.btn.sm{padding:4px 10px;font-size:12px;border-radius:8px}
+.btn.w100{width:100%;justify-content:center;padding:12px;margin-top:18px}
+/* ---------- چیدمان ---------- */
+header{
+  height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  background:rgba(13,20,36,.85);border-bottom:1px solid var(--line);position:sticky;top:0;backdrop-filter:blur(8px);z-index:50
+}
+.h-title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.h-actions{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.layout{display:flex;min-height:calc(100vh - 58px)}
+aside{
+  width:212px;flex-shrink:0;padding:16px 12px;border-left:1px solid var(--line);
+  display:flex;flex-direction:column;gap:4px
+}
+aside nav{display:flex;flex-direction:column;gap:4px}
+#nav a{
+  display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:10px;
+  color:var(--mut);cursor:pointer;font-size:13.5px;transition:.15s
+}
+#nav a:hover{color:var(--txt);background:var(--card2)}
+#nav a.active{color:#fff;background:linear-gradient(135deg,rgba(91,124,250,.25),rgba(34,211,238,.15));border:1px solid rgba(91,124,250,.4)}
+.ver{margin-top:auto;font-size:11px;color:var(--mut);text-align:center}
+main{flex:1;padding:22px;max-width:1200px}
+h2{font-size:18px;margin-bottom:4px}
+.page-sub{color:var(--mut);font-size:12.5px;margin-bottom:18px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.toolbar input{width:220px}
+.spacer{flex:1}
+/* ---------- کارت‌ها ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:13px;color:var(--mut);margin-bottom:10px;font-weight:600}
+.stat-num{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.section{margin-bottom:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:12px}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:12px;direction:ltr;text-align:left;background:#0b1224;border:1px solid var(--line);border-radius:8px;padding:8px 10px;word-break:break-all;color:#a5c0ff}
+/* ---------- جدول ---------- */
+.tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px;background:rgba(11,18,36,.6)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(91,124,250,.05)}
+/* ---------- بج ---------- */
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.badge.ok{background:rgba(52,211,153,.15);color:var(--ok)}
+.badge.bad{background:rgba(251,113,133,.15);color:var(--bad)}
+.badge.warn{background:rgba(251,191,36,.15);color:var(--warn)}
+.badge.p-vless{background:rgba(52,211,153,.15);color:var(--ok)}
+.badge.p-vmess{background:rgba(34,211,238,.15);color:var(--acc2)}
+.badge.p-trojan{background:rgba(251,191,36,.15);color:var(--warn)}
+.badge.p-ss{background:rgba(167,139,250,.15);color:#a78bfa}
+/* ---------- مودال ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(3,7,15,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:640px;max-width:100%;max-height:88vh;overflow-y:auto}
+.modal h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.modal .x{cursor:pointer;color:var(--mut);font-size:18px;background:none;border:none}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.frm .full{grid-column:1/-1}
+.actions{display:flex;gap:8px;justify-content:flex-start;margin-top:16px;flex-wrap:wrap}
+/* ---------- ساب و کانفیگ‌ها ---------- */
+.cfg-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--card2)}
+.cfg-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.qrbox{background:#fff;border-radius:10px;padding:8px;display:inline-block;margin-top:8px}
+.qrbox svg{display:block;width:180px;height:180px}
+.sub-box{margin-top:12px}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+/* ---------- توست ---------- */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;
+  background:#0b1224;border:1px solid var(--acc);color:var(--txt);
+  padding:10px 20px;border-radius:12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5);
+  animation:tin .2s
+}
+.toast.bad{border-color:var(--bad)}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+/* ---------- راهنما ---------- */
+.guide h3{margin:18px 0 8px;font-size:15px;color:var(--acc2)}
+.guide p,.guide li{line-height:2.1;font-size:13.5px;color:#c9d6ec}
+.guide ul{padding-right:20px}
+.kbd{background:#0b1224;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12px;direction:ltr;display:inline-block}
+@media(max-width:860px){
+  aside{width:64px;padding:12px 8px}
+  #nav a{justify-content:center;font-size:16px;padding:10px 6px}
+  #nav a .lbl,.ver{display:none}
+  main{padding:14px}
+  .frm{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- صفحه ورود -->
+<div id="login" class="login-wrap hidden">
+  <div class="login-card">
+    <div class="logo"><div class="logo-dot"></div>پنل کانفیگ ساز</div>
+    <div class="sub">ساخت و مدیریت کانفیگ‌های واقعی VLESS / VMess / Trojan / Shadowsocks با هسته Xray</div>
+    <label>نام کاربری</label>
+    <input id="luser" class="ltr" autocomplete="username" value="admin">
+    <label>رمز عبور</label>
+    <input id="lpass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button id="lbtn" class="btn primary w100">ورود به پنل</button>
+    <div id="lerr" class="err"></div>
+    <div class="hint">🔑 ورود پیش‌فرض: <b>admin</b> / <b>admin1234</b> — بعد از ورود از بخش تنظیمات رمز را عوض کنید.</div>
+  </div>
+</div>
+
+<!-- اپ -->
+<div id="app" class="hidden">
+  <header>
+    <div class="h-title"><div class="logo-dot"></div><span id="hTitle">پنل کانفیگ ساز</span></div>
+    <div class="h-actions">
+      <span id="hUser"></span>
+      <button class="btn sm" id="logoutBtn">خروج ⎋</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside>
+      <nav id="nav">
+        <a data-v="dash" class="active">📊 <span class="lbl">داشبورد</span></a>
+        <a data-v="users">👥 <span class="lbl">کاربران</span></a>
+        <a data-v="inbounds">🧩 <span class="lbl">اینباندها</span></a>
+        <a data-v="servers">🖥 <span class="lbl">سرورها</span></a>
+        <a data-v="settings">⚙️ <span class="lbl">تنظیمات</span></a>
+        <a data-v="guide">📖 <span class="lbl">راهنما</span></a>
+      </nav>
+      <div class="ver">نسخه 1.0.0</div>
+    </aside>
+    <main id="main"></main>
+  </div>
+</div>
+
+<!-- مودال -->
+<div id="modalBg" class="modal-bg hidden"><div class="modal" id="modalBox"></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/qr.js"></script>
+<script>
+/* ================= اپ ادمین ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = ts => ts ? new Date(ts).toLocaleDateString('fa-IR') + ' ' + new Date(ts).toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'}) : '∞';
+const protoBadge = p => '<span class="badge p-' + esc(p) + '">' + esc(p.toUpperCase()) + '</span>';
+
+async function api(p, opts = {}) {
+  const o = Object.assign({ headers: {} }, opts);
+  if (o.json) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.json); }
+  const r = await fetch(p, o);
+  const t = await r.text();
+  let d; try { d = JSON.parse(t); } catch (e) { d = { raw: t }; }
+  if (!r.ok) throw new Error(d.error || ('خطا ' + r.status));
+  return d;
+}
+
+let toastTimer;
+function toast(msg, bad) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast' + (bad ? ' bad' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function copyText(txt) {
+  const done = () => toast('✅ کپی شد');
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(done).catch(() => fallback());
+  fallback();
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('کپی نشد — دستی انتخاب کنید', true); }
+    ta.remove();
+  }
+}
+
+function openModal(html) { $('#modalBox').innerHTML = html; $('#modalBg').classList.remove('hidden'); }
+function closeModal() { $('#modalBg').classList.add('hidden'); }
+$('#modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') closeModal(); });
+
+function qrSVG(text) {
+  try {
+    const q = window.qrcode(0, 'M');
+    q.addData(text);
+    q.make();
+    try { return q.createSvgTag({ cellSize: 4, margin: 2 }); }
+    catch (e) { return q.createSvgTag(4, 2); }
+  } catch (e) { return '<div style="color:#333;padding:10px">QR در دسترس نیست</div>'; }
+}
+
+/* ================= ناوبری ================= */
+document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => setView(a.dataset.v)));
+
+let curView = 'dash';
+function setView(v) {
+  curView = v;
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.v === v));
+  const r = views[v]();
+  Promise.resolve(r).then(html => { $('#main').innerHTML = html; afterRender(v); })
+    .catch(e => { $('#main').innerHTML = '<div class="card" style="color:var(--bad)">' + esc(e.message) + '</div>'; });
+}
+
+/* ================= ویوها ================= */
+const views = {
+
+async dash() {
+  const st = await api('/api/stats');
+  const me = await api('/api/me');
+  const xrayBadge = !st.xray.installed
+    ? '<span class="badge warn">نصب نشده</span>'
+    : (st.xray.status === 'running' ? '<span class="badge ok">در حال اجرا ● ' + st.xray.pid + '</span>' : '<span class="badge bad">متوقف</span>');
+  const origin = location.origin;
+  return `
+  <h2>داشبورد</h2>
+  <div class="page-sub">وضعیت کلی پنل و هسته کانفیگ‌ساز</div>
+  <div class="grid">
+    <div class="card"><h3>کاربران فعال</h3><div class="stat-num">${st.activeUsers}<span class="mut" style="font-size:13px"> / ${st.users}</span></div></div>
+    <div class="card"><h3>کانفیگ‌های فعال</h3><div class="stat-num">${st.configs}</div></div>
+    <div class="card"><h3>اینباندها</h3><div class="stat-num">${st.enabledInbounds}<span class="mut" style="font-size:13px"> / ${st.inbounds}</span></div></div>
+    <div class="card"><h3>هسته Xray</h3><div style="margin-top:8px">${xrayBadge}</div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm" data-act="xrayRestart">♻️ ری‌استارت</button>
+        <button class="btn sm" data-act="xrayLogs">📋 لاگ‌ها</button>
+        <a class="btn sm" href="/api/xray/config">⬇️ دانلود کانفیگ</a>
+      </div>
+      ${st.xray.lastError ? '<div class="mut" style="color:var(--bad);margin-top:8px">' + esc(st.xray.lastError) + '</div>' : ''}
+    </div>
+  </div>
+  <div class="card section">
+    <h3>🌐 آدرس‌های پنل</h3>
+    <div class="row" style="margin-bottom:10px">
+      <span class="mut" style="width:110px">آدرس پنل:</span>
+      <span class="code" style="flex:1">${esc(origin)}</span>
+      <button class="btn sm" data-copy="${esc(origin)}">کپی</button>
+    </div>
+    <div class="mut" style="line-height:2">اینباند پیش‌فرض روی مسیر <b>/mainws</b> فعال است و کانفیگ‌های ساخته‌شده به همین هاست اشاره می‌کنند. برای آدرس‌دهی اختصاصی، از بخش <a data-goto="settings">تنظیمات</a> مقدار «هاست عمومی» را ست کنید.</div>
+  </div>
+  <div class="card section guide" style="border-color:rgba(91,124,250,.4)">
+    <h3>🚀 شروع سریع</h3>
+    <ul>
+      <li>۱) در تب <b>کاربران</b> یک کاربر جدید بسازید (یا از کاربر نمونه‌ی <b>demo</b> استفاده کنید).</li>
+      <li>۲) روی «کانفیگ‌ها» کاربر بزنید — لینک‌ها، QR و آدرس سابسکریپشن آماده است.</li>
+      <li>۳) لینک ساب را در v2rayNG / Streisand / Nekobox اضافه کنید یا کانفیگ VLESS را دستی import کنید.</li>
+      <li>۴) کانفیگ‌های این پنل <b>واقعی</b> هستند و از هسته Xray همین سرور سرو می‌شوند.</li>
+    </ul>
+    <div class="mut" style="margin-top:8px">⚠️ رمز پیش‌فرض <b>admin1234</b> را همین اول از <a data-goto="settings">تنظیمات</a> عوض کنید.</div>
+  </div>`;
+},
+
+async users() {
+  const list = await api('/api/users');
+  const q = (window._uq || '').toLowerCase();
+  const rows = list.filter(u => !q || u.username.toLowerCase().includes(q)).map(u => `
+    <tr>
+      <td><b>${esc(u.username)}</b>${u.note ? '<div class="mut">' + esc(u.note) + '</div>' : ''}</td>
+      <td>${u.active ? '<span class="badge ok">فعال</span>' : (u.enabled ? '<span class="badge warn">منقضی</span>' : '<span class="badge bad">غیرفعال</span>')}</td>
+      <td>${fmtDate(u.expiresAt)}</td>
+      <td>${u.trafficGB ? u.trafficGB + ' GB' : '—'}</td>
+      <td><span class="code">${esc(u.token.slice(0, 8))}…</span></td>
+      <td>${u.configsCount}</td>
+      <td>
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <button class="btn sm primary" data-act="userCfg" data-id="${u.id}">کانفیگ‌ها</button>
+          <button class="btn sm" data-act="userEdit" data-id="${u.id}">✏️</button>
+          <button class="btn sm" data-act="userToggle" data-id="${u.id}">${u.enabled ? '⏸' : '▶️'}</button>
+          <button class="btn sm danger" data-act="userDel" data-id="${u.id}">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+  return `
+  <h2>کاربران</h2>
+  <div class="page-sub">مدیریت کاربران، توکن سابسکریپشن و انقضا</div>
+  <div class="toolbar">
+    <input id="uq" placeholder="🔍 جستجوی کاربر…" value="${esc(window._uq || '')}">
+    <div class="spacer"></div>
+    <button class="btn primary" data-act="addUser">＋ کاربر جدید</button>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>کاربر</th><th>وضعیت</th><th>انقضا</th><th>سهمیه</th><th>توکن ساب</th><th>کانفیگ‌ها</th><th>عملیات</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="7" class="mut" style="text-align:center;padding:30px">کاربری ثبت نشده</td></tr>'}</tbody>
+  </table></div>`;
+},
+
+async inbounds() {
+  const list = await api('/api/inbounds');
+  const srvs = await api('/api/servers');
+  const cards = list.map(ib => {
+    const ep = ib.endpoint || {};
+    return `
+    <div class="card section">
+      <div class="row">
+        ${protoBadge(ib.protocol)}
+        <b style="font-size:15px">${esc(ib.name)}</b>
+        ${ib.enabled ? '<span class="badge ok">فعال</span>' : '<span class="badge bad">خاموش</span>'}
+        <div class="spacer"></div>
+        <button class="btn sm" data-act="ibEdit" data-id="${ib.id}">✏️ ویرایش</button>
+        <button class="btn sm" data-act="ibToggle" data-id="${ib.id}">${ib.enabled ? '⏸ خاموش' : '▶️ روشن'}</button>
+        <button class="btn sm danger" data-act="ibDel" data-id="${ib.id}">🗑</button>
+      </div>
+      <div class="grid" style="margin-top:12px;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        <div><div class="mut">پورت داخلی (Xray)</div><div class="code">${ib.port}</div></div>
+        <div><div class="mut">مسیر WS</div><div class="code">${esc(ep.path || ib.path || '/')}</div></div>
+        <div><div class="mut">هاست عمومی</div><div class="code">${esc(ep.host || '—')}</div></div>
+        <div><div class="mut">پورت عمومی / امنیت</div><div class="code">${ep.port || '—'} / ${ep.security === 'tls' ? 'TLS' : 'بدون TLS'}</div></div>
+        <div><div class="mut">SNI</div><div class="code">${esc(ep.sni || '—')}</div></div>
+        <div><div class="mut">کاربران متصل</div><div class="code">${ib.usersCount}</div></div>
+      </div>
+      ${ib.serverId ? '<div class="mut" style="margin-top:8px">🖥 متصل به سرور: <b>' + esc((srvs.find(s => s.id === ib.serverId) || {}).name || '؟') + '</b></div>' : ''}
+      ${ib.note ? '<div class="mut" style="margin-top:6px">' + esc(ib.note) + '</div>' : ''}
+    </div>`;
+  }).join('');
+  return `
+  <h2>اینباندها (پروتکل‌ها)</h2>
+  <div class="page-sub">هر اینباند یک سرویس واقعی روی هسته Xray است — VLESS / VMess / Trojan / SS</div>
+  <div class="toolbar">
+    <div class="mut">میزبانی محلی: هسته Xray روی پورت داخلی اجرا می‌شود؛ برای سرور خارجی از تب «سرورها» استفاده کنید.</div>
+    <div class="spacer"></div>
+    <button class="btn primary" data-act="addInbound">＋ اینباند جدید</button>
+  </div>
+  ${cards || '<div class="card mut">اینباندی ثبت نشده</div>'}`;
+},
+
+async servers() {
+  const list = await api('/api/servers');
+  const rows = list.map(s => `
+    <tr>
+      <td><b>${esc(s.name)}</b>${s.note ? '<div class="mut">' + esc(s.note) + '</div>' : ''}</td>
+      <td><span class="code">${esc(s.host)}</span></td>
+      <td>${s.publicPort}</td>
+      <td><span class="code">${esc(s.sni || '—')}</span></td>
+      <td>${s.security === 'tls' ? '<span class="badge ok">TLS</span>' : '<span class="badge warn">بدون TLS</span>'}</td>
+      <td>
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <button class="btn sm" data-act="svEdit" data-id="${s.id}">✏️</button>
+          <button class="btn sm danger" data-act="svDel" data-id="${s.id}">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+  return `
+  <h2>سرورها</h2>
+  <div class="page-sub">سرورهای واقعی خودتان را اضافه کنید و اینباندها را به آن‌ها وصل کنید — لینک کانفیگ‌ها به هاست سرور اشاره می‌کند</div>
+  <div class="toolbar">
+    <div class="mut">مثال: هاست یک VPS با Xray/nginx نصب‌شده، یا دامنه پشت Cloudflare</div>
+    <div class="spacer"></div>
+    <button class="btn primary" data-act="addServer">＋ سرور جدید</button>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>نام</th><th>هاست</th><th>پورت</th><th>SNI</th><th>امنیت</th><th>عملیات</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="6" class="mut" style="text-align:center;padding:30px">سروری ثبت نشده — کانفیگ‌ها به هاست همین پنل اشاره می‌کنند</td></tr>'}</tbody>
+  </table></div>`;
+},
+
+async settings() {
+  const s = await api('/api/settings');
+  const sys = await api('/api/system');
+  const xs = await api('/api/xray/status');
+  return `
+  <h2>تنظیمات</h2>
+  <div class="page-sub">پیکربندی پنل، امنیت و هسته Xray</div>
+  <div class="grid">
+    <div class="card">
+      <h3>🧭 مشخصات پنل</h3>
+      <label>عنوان پنل</label><input id="sTitle" value="${esc(s.panelTitle)}">
+      <label>هاست عمومی کانفیگ‌ها (خالی = خودکار)</label><input id="sPubHost" class="ltr" value="${esc(s.publicHost)}" placeholder="vpn.example.com">
+      <label>آدرس پایه سابسکریپشن (خالی = خودکار)</label><input id="sPanelUrl" class="ltr" value="${esc(s.panelUrl)}" placeholder="https://panel.example.com">
+      <div class="mut" style="margin-top:8px">هاست فعلی شناسایی‌شده: <span class="code">${esc(s.detectedHost || '—')}</span></div>
+      <button class="btn primary" id="sSave" style="margin-top:14px">💾 ذخیره</button>
+    </div>
+    <div class="card">
+      <h3>🔐 تغییر رمز ادمین</h3>
+      <label>رمز فعلی</label><input id="pOld" type="password">
+      <label>رمز جدید (حداقل ۶ کاراکتر)</label><input id="pNew" type="password">
+      <button class="btn primary" id="pSave" style="margin-top:14px">🔑 تغییر رمز</button>
+    </div>
+  </div>
+  <div class="card section">
+    <h3>⚡ هسته Xray</h3>
+    <div class="row">
+      <span class="mut">وضعیت:</span>
+      ${xs.installed ? (xs.status === 'running' ? '<span class="badge ok">در حال اجرا</span>' : '<span class="badge bad">' + esc(xs.status) + '</span>') : '<span class="badge warn">نصب نشده</span>'}
+      <span class="mut">پورت داخلی: <span class="code">${xs.port}</span></span>
+      ${xs.uptime ? '<span class="mut">آپ‌تایم: ' + Math.floor(xs.uptime / 60) + ' دقیقه</span>' : ''}
+      <div class="spacer"></div>
+      <button class="btn" data-act="xrayRestart">♻️ ری‌استارت</button>
+      <button class="btn" data-act="xrayLogs">📋 لاگ‌ها</button>
+      <a class="btn" href="/api/xray/config">⬇️ دانلود xray-config.json</a>
+    </div>
+    ${xs.lastError ? '<div class="mut" style="color:var(--bad);margin-top:10px">' + esc(xs.lastError) + '</div>' : ''}
+  </div>
+  <div class="card section">
+    <h3>🖥 سیستم</h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div><div class="mut">نسخه پنل</div><div class="code">${sys.version}</div></div>
+      <div><div class="mut">Node.js</div><div class="code">${esc(sys.node)}</div></div>
+      <div><div class="mut">پلتفرم</div><div class="code">${sys.platform}-${sys.arch}</div></div>
+      <div><div class="mut">Xray</div><div class="code">${sys.xrayInstalled ? 'نصب ✓' : 'نصب نشده ✗'}</div></div>
+      <div><div class="mut">آپ‌تایم پنل</div><div class="code">${Math.floor(sys.uptime / 60)} دقیقه</div></div>
+    </div>
+  </div>`;
+},
+
+async guide() {
+  return `
+  <h2>راهنما</h2>
+  <div class="page-sub">اتصال کلاینت‌ها، سرور واقعی و دیپلوی دائمی</div>
+  <div class="card section guide">
+    <h3>۱) دریافت کانفیگ</h3>
+    <ul>
+      <li>در تب <b>کاربران</b> روی «کانفیگ‌ها» بزنید: لینک‌های خام، QR و آدرس سابسکریپشن را می‌بینید.</li>
+      <li>آدرس سابسکریپشن: <span class="code">{origin}/s/{token}</span> — خروجی Base64 استاندارد.</li>
+      <li>خروجی‌های اضافه: <span class="code">/s/{token}/clash</span> و <span class="code">/s/{token}/singbox</span> و <span class="code">/s/{token}/links</span></li>
+    </ul>
+    <h3>۲) کلاینت‌های پیشنهادی</h3>
+    <ul>
+      <li><b>اندروید:</b> v2rayNG، NekoBox — بخش Subscription ← افزودن لینک ساب.</li>
+      <li><b>iOS:</b> Streisand، Shadowrocket، V2Box — افزودن لینک ساب یا اسکن QR.</li>
+      <li><b>ویندوز:</b> v2rayN، Nekoray — Import from clipboard یا لینک ساب.</li>
+      <li><b>مک:</b> V2Box، FoXray.</li>
+      <li><b>Clash Meta / Mihomo:</b> فایل <span class="kbd">/s/{token}/clash</span> را import کنید.</li>
+    </ul>
+    <h3>۳) اتصال به سرور واقعی خودتان</h3>
+    <ul>
+      <li>در تب <b>سرورها</b> هاست/پورت/SNI سرور (VPS یا دامنه پشت CDN) را ثبت کنید.</li>
+      <li>در تب <b>اینباندها</b>، هنگام ساخت یا ویرایش اینباند، سرور را انتخاب کنید تا لینک‌ها به آن اشاره کنند.</li>
+      <li>روی سرور باید سرویس هم‌پروتکل (Xray/nginx مپ‌شده به همان پورت/مسیر) بالا باشد.</li>
+    </ul>
+    <h3>۴) دیپلوی دائمی با GitHub Actions</h3>
+    <ul>
+      <li>ریپو شامل ۴ ورک‌فلو آماده است: <span class="kbd">CI</span>، <span class="kbd">Build & Publish Docker (GHCR)</span>، <span class="kbd">Deploy to VPS</span>، <span class="kbd">Deploy to Hugging Face</span>.</li>
+      <li>جزئیات کامل secrets و مراحل در فایل <span class="kbd">README.md</span> ریپو.</li>
+      <li>پیش‌نمایش فعلی موقتی است؛ برای پنل ۲۴/۷ روی VPS یا هاست رایگان دیپلوی کنید.</li>
+    </ul>
+    <h3>۵) امنیت</h3>
+    <ul>
+      <li>رمز پیش‌فرض را حتماً عوض کنید و پنل را پشت HTTPS نگه دارید.</li>
+      <li>توکن ساب هر کاربر کلید همه کانفیگ‌های اوست — با «ریست توکن» قابل چرخش است.</li>
+    </ul>
+  </div>`;
+}
+};
+
+/* ================= فرم‌ها و اکشن‌ها ================= */
+function afterRender(v) {
+  if (v === 'users') {
+    const q = $('#uq');
+    if (q) q.addEventListener('input', () => { window._uq = q.value; views.users().then(h => { $('#main').innerHTML = h; afterRender('users'); const nq = $('#uq'); nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); }).catch(() => {}); });
+  }
+  if (v === 'settings') {
+    $('#sSave').addEventListener('click', async () => {
+      try {
+        await api('/api/settings', { method: 'POST', json: { panelTitle: $('#sTitle').value, publicHost: $('#sPubHost').value, panelUrl: $('#sPanelUrl').value } });
+        $('#hTitle').textContent = $('#sTitle').value || 'پنل کانفیگ ساز';
+        toast('✅ تنظیمات ذخیره شد'); setView('settings');
+      } catch (e) { toast(e.message, true); }
+    });
+    $('#pSave').addEventListener('click', async () => {
+      try {
+        await api('/api/settings/password', { method: 'POST', json: { oldPassword: $('#pOld').value, newPassword: $('#pNew').value } });
+        toast('✅ رمز تغییر کرد'); $('#pOld').value = ''; $('#pNew').value = '';
+      } catch (e) { toast(e.message, true); }
+    });
+  }
+  document.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', () => setView(a.dataset.goto)));
+}
+
+function userForm(u) {
+  const edit = !!u;
+  openModal(`
+    <h3>${edit ? '✏️ ویرایش کاربر: ' + esc(u.username) : '＋ کاربر جدید'}</h3>
+    <div class="frm">
+      <div class="full"><label>نام کاربری (انگلیسی)</label><input id="fUser" class="ltr" value="${edit ? esc(u.username) : ''}"></div>
+      ${edit ? `
+      <div><label>تاریخ انقضا (خالی = بی‌نهایت)</label><input id="fExp" type="date" class="ltr" value="${u.expiresAt ? new Date(u.expiresAt).toISOString().slice(0, 10) : ''}"></div>
+      <div><label>سهمیه ترافیک GB (نمایشی)</label><input id="fQuota" type="number" min="0" value="${u.trafficGB || 0}"></div>
+      <div class="full"><label>یادداشت</label><input id="fNote" value="${esc(u.note || '')}"></div>
+      ` : `
+      <div><label>مدت اعتبار (روز — ۰ = بی‌نهایت)</label><input id="fDays" type="number" min="0" value="30"></div>
+      <div><label>سهمیه ترافیک GB (نمایشی)</label><input id="fQuota" type="number" min="0" value="0"></div>
+      <div class="full"><label>یادداشت</label><input id="fNote" value=""></div>
+      `}
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="fSave">${edit ? 'ذخیره' : 'ساخت کاربر'}</button>
+      <button class="btn" id="fCancel">انصراف</button>
+    </div>`);
+  $('#fCancel').onclick = closeModal;
+  $('#fSave').onclick = async () => {
+    try {
+      if (edit) {
+        await api('/api/users/' + u.id, { method: 'PATCH', json: {
+          username: $('#fUser').value,
+          expiresAt: $('#fExp').value ? new Date($('#fExp').value + 'T23:59:59').getTime() : null,
+          trafficGB: Number($('#fQuota').value) || 0,
+          note: $('#fNote').value
+        }});
+        toast('✅ ذخیره شد');
+      } else {
+        const r = await api('/api/users', { method: 'POST', json: {
+          username: $('#fUser').value, days: Number($('#fDays').value) || 0,
+          trafficGB: Number($('#fQuota').value) || 0, note: $('#fNote').value
+        }});
+        toast('✅ کاربر ساخته شد — توکن ساب: ' + r.token.slice(0, 8) + '…');
+      }
+      closeModal(); setView('users');
+    } catch (e) { toast(e.message, true); }
+  };
+}
+
+async function userConfigsModal(id) {
+  try {
+    const d = await api('/api/users/' + id + '/configs');
+    const items = d.configs.map(c => `
+      <div class="cfg-item">
+        <div class="cfg-head">
+          ${protoBadge(c.protocol)}
+          <b>${esc(c.name)}</b>
+          <span class="mut">${esc(c.host)}:${c.port} • ${esc(c.path)} • ${c.security === 'tls' ? 'TLS' : 'noTLS'}</span>
+          <div class="spacer"></div>
+          <button class="btn sm" data-copy="${esc(c.link)}">📋 کپی لینک</button>
+          <button class="btn sm" data-qr="${esc(c.link)}">📱 QR</button>
+        </div>
+        <div class="code">${esc(c.link)}</div>
+        <div class="qr-slot"></div>
+      </div>`).join('');
+    openModal(`
+      <h3>📡 کانفیگ‌های کاربر: ${esc(d.user.username)}
+        ${d.user.active ? '<span class="badge ok">فعال</span>' : '<span class="badge bad">غیرفعال/منقضی</span>'}
+        <button class="x" onclick="document.getElementById('modalBg').classList.add('hidden')">✕</button>
+      </h3>
+      <div class="sub-box">
+        <label>🔗 آدرس سابسکریپشن (Base64) — این را در کلاینت اضافه کنید</label>
+        <div class="row">
+          <input class="ltr code" id="subUrl" readonly value="${esc(d.sub.base64)}">
+          <button class="btn sm" data-copy="${esc(d.sub.base64)}">کپی</button>
+          <button class="btn sm" data-qr="${esc(d.sub.base64)}">📱 QR</button>
+        </div>
+        <div class="tabs">
+          <a class="btn sm" href="${esc(d.sub.clash)}" target="_blank">⬇️ Clash</a>
+          <a class="btn sm" href="${esc(d.sub.singbox)}" target="_blank">⬇️ sing-box</a>
+          <a class="btn sm" href="${esc(d.sub.links)}" target="_blank">⬇️ لینک‌های خام</a>
+          <button class="btn sm" data-copy="${esc(d.sub.clash)}">کپی لینک Clash</button>
+          <button class="btn sm" data-copy="${esc(d.sub.singbox)}">کپی لینک sing-box</button>
+        </div>
+      </div>
+      ${items || '<div class="mut" style="margin-top:14px">کانفیگ فعالی وجود ندارد — اینباند یا کاربر غیرفعال است</div>'}
+    `);
+  } catch (e) { toast(e.message, true); }
+}
+
+function inboundForm(ib, srvs) {
+  const edit = !!ib;
+  const srvOpts = srvs.map(s => `<option value="${s.id}" ${ib && ib.serverId === s.id ? 'selected' : ''}>${esc(s.name)} (${esc(s.host)})</option>`).join('');
+  openModal(`
+    <h3>${edit ? '✏️ ویرایش اینباند' : '＋ اینباند جدید'}</h3>
+    <div class="frm">
+      <div><label>نام</label><input id="iName" value="${edit ? esc(ib.name) : ''}"></div>
+      <div><label>پروتکل</label>
+        <select id="iProto" ${edit ? 'disabled' : ''}>
+          ${['vless', 'vmess', 'trojan', 'ss'].map(p => `<option value="${p}" ${ib && ib.protocol === p ? 'selected' : ''}>${p.toUpperCase()}</option>`).join('')}
+        </select>
+      </div>
+      <div><label>پورت داخلی Xray</label><input id="iPort" type="number" class="ltr" value="${edit ? ib.port : ''}" placeholder="خودکار"></div>
+      <div><label>مسیر WS</label><input id="iPath" class="ltr" value="${edit ? esc(ib.path) : ''}" placeholder="/auto"></div>
+      <div><label>پورت عمومی (در لینک)</label><input id="iPPort" type="number" class="ltr" value="${edit ? ib.publicPort : 443}"></div>
+      <div><label>امنیت در لینک</label>
+        <select id="iSec">
+          <option value="tls" ${ib && ib.security === 'tls' ? 'selected' : ''}>TLS</option>
+          <option value="none" ${ib && ib.security === 'none' ? 'selected' : ''}>بدون TLS</option>
+        </select>
+      </div>
+      <div><label>SNI (خالی = هاست)</label><input id="iSni" class="ltr" value="${edit ? esc(ib.sni) : ''}" placeholder="example.com"></div>
+      <div><label>اتصال به سرور خارجی</label>
+        <select id="iSrv"><option value="">— هاست همین پنل (محلی) —</option>${srvOpts}</select>
+      </div>
+      ${edit ? '' : '<div class="full"><label>⚡ در حالت محلی، TLS را «TLS» بگذارید (پیش‌نمایش پشت پروکسی HTTPS است). روی VPS مستقیم، تیک TLS-سرور را بزنید و گواهی ست کنید.</label></div>'}
+      <div class="full"><label>یادداشت</label><input id="iNote" value="${edit ? esc(ib.note || '') : ''}"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="iSave">${edit ? 'ذخیره' : 'ساخت اینباند'}</button>
+      <button class="btn" id="iCancel">انصراف</button>
+    </div>`);
+  $('#iCancel').onclick = closeModal;
+  $('#iSave').onclick = async () => {
+    try {
+      const payload = {
+        name: $('#iName').value, path: $('#iPath').value || undefined,
+        publicPort: Number($('#iPPort').value) || 443,
+        security: $('#iSec').value, sni: $('#iSni').value,
+        serverId: $('#iSrv').value || null, note: $('#iNote').value
+      };
+      if (edit) {
+        await api('/api/inbounds/' + ib.id, { method: 'PATCH', json: payload });
+        toast('✅ ذخیره شد');
+      } else {
+        payload.protocol = $('#iProto').value;
+        payload.port = Number($('#iPort').value) || undefined;
+        await api('/api/inbounds', { method: 'POST', json: payload });
+        toast('✅ اینباند ساخته شد');
+      }
+      closeModal(); setView('inbounds');
+    } catch (e) { toast(e.message, true); }
+  };
+}
+
+function serverForm(s) {
+  const edit = !!s;
+  openModal(`
+    <h3>${edit ? '✏️ ویرایش سرور' : '＋ سرور جدید'}</h3>
+    <div class="frm">
+      <div><label>نام</label><input id="vName" value="${edit ? esc(s.name) : ''}"></div>
+      <div><label>هاست / دامنه</label><input id="vHost" class="ltr" value="${edit ? esc(s.host) : ''}" placeholder="vpn.example.com"></div>
+      <div><label>پورت عمومی</label><input id="vPort" type="number" class="ltr" value="${edit ? s.publicPort : 443}"></div>
+      <div><label>SNI</label><input id="vSni" class="ltr" value="${edit ? esc(s.sni) : ''}"></div>
+      <div><label>امنیت</label>
+        <select id="vSec">
+          <option value="tls" ${s && s.security === 'tls' ? 'selected' : ''}>TLS</option>
+          <option value="none" ${s && s.security === 'none' ? 'selected' : ''}>بدون TLS</option>
+        </select>
+      </div>
+      <div><label>یادداشت</label><input id="vNote" value="${edit ? esc(s.note || '') : ''}"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="vSave">${edit ? 'ذخیره' : 'افزودن سرور'}</button>
+      <button class="btn" id="vCancel">انصراف</button>
+    </div>`);
+  $('#vCancel').onclick = closeModal;
+  $('#vSave').onclick = async () => {
+    try {
+      const payload = { name: $('#vName').value, host: $('#vHost').value, publicPort: Number($('#vPort').value) || 443, sni: $('#vSni').value, security: $('#vSec').value, note: $('#vNote').value };
+      if (edit) { await api('/api/servers/' + s.id, { method: 'PATCH', json: payload }); toast('✅ ذخیره شد'); }
+      else { await api('/api/servers', { method: 'POST', json: payload }); toast('✅ سرور اضافه شد'); }
+      closeModal(); setView('servers');
+    } catch (e) { toast(e.message, true); }
+  };
+}
+
+/* ---------- دلیگیت کلیک‌ها ---------- */
+document.addEventListener('click', async e => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { copyText(cp.dataset.copy); return; }
+  const qr = e.target.closest('[data-qr]');
+  if (qr) {
+    const slot = qr.closest('.cfg-item, .sub-box').querySelector('.qr-slot') || qr.parentElement;
+    let box = qr.parentElement.querySelector('.qrbox');
+    if (box) { box.remove(); return; }
+    box = document.createElement('div');
+    box.className = 'qrbox';
+    box.innerHTML = qrSVG(qr.dataset.qr);
+    (qr.closest('.cfg-item') ? qr.closest('.cfg-item').querySelector('.qr-slot') : qr.closest('.sub-box')).appendChild(box);
+    return;
+  }
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  try {
+    if (act === 'addUser') return userForm(null);
+    if (act === 'userEdit') return userForm(await api('/api/users/' + id));
+    if (act === 'userCfg') return userConfigsModal(id);
+    if (act === 'userToggle') {
+      const u = await api('/api/users/' + id);
+      await api('/api/users/' + id, { method: 'PATCH', json: { enabled: !u.enabled } });
+      toast(!u.enabled ? '▶️ فعال شد' : '⏸ غیرفعال شد'); return setView('users');
+    }
+    if (act === 'userDel') {
+      if (!confirm('کاربر و همه کانفیگ‌هایش حذف شود؟')) return;
+      await api('/api/users/' + id, { method: 'DELETE' });
+      toast('🗑 حذف شد'); return setView('users');
+    }
+    if (act === 'addInbound') return inboundForm(null, await api('/api/servers'));
+    if (act === 'ibEdit') {
+      const list = await api('/api/inbounds');
+      return inboundForm(list.find(x => x.id === id), await api('/api/servers'));
+    }
+    if (act === 'ibToggle') {
+      const list = await api('/api/inbounds');
+      const ib = list.find(x => x.id === id);
+      await api('/api/inbounds/' + id, { method: 'PATCH', json: { enabled: !ib.enabled } });
+      toast(!ib.enabled ? '▶️ روشن شد' : '⏸ خاموش شد'); return setView('inbounds');
+    }
+    if (act === 'ibDel') {
+      if (!confirm('اینباند حذف شود؟ کانفیگ‌های کاربران مربوط به آن قطع می‌شوند.')) return;
+      await api('/api/inbounds/' + id, { method: 'DELETE' });
+      toast('🗑 حذف شد'); return setView('inbounds');
+    }
+    if (act === 'addServer') return serverForm(null);
+    if (act === 'svEdit') {
+      const list = await api('/api/servers');
+      return serverForm(list.find(x => x.id === id));
+    }
+    if (act === 'svDel') {
+      if (!confirm('سرور حذف شود؟')) return;
+      await api('/api/servers/' + id, { method: 'DELETE' });
+      toast('🗑 حذف شد'); return setView('servers');
+    }
+    if (act === 'xrayRestart') {
+      el.disabled = true; el.textContent = '⏳ در حال ری‌استارت…';
+      await api('/api/xray/restart', { method: 'POST', json: {} });
+      toast('♻️ Xray ری‌استارت شد');
+      return setView(curView);
+    }
+    if (act === 'xrayLogs') {
+      const d = await api('/api/xray/logs');
+      openModal('<h3>📋 لاگ هسته Xray</h3><div class="code" style="max-height:400px;overflow:auto">' + (d.logs.map(esc).join('<br>') || 'لاگی نیست') + '</div><div class="actions"><button class="btn" onclick="document.getElementById(\'modalBg\').classList.add(\'hidden\')">بستن</button></div>');
+      return;
+    }
+  } catch (err) { toast(err.message, true); if (el.disabled) { el.disabled = false; el.textContent = '♻️ ری‌استارت'; } }
+});
+
+/* ================= ورود / خروج ================= */
+async function tryBoot() {
+  try {
+    const me = await api('/api/me');
+    $('#hTitle').textContent = me.title || 'پنل کانفیگ ساز';
+    $('#hUser').textContent = '👤 ' + me.username;
+    $('#login').classList.add('hidden');
+    $('#app').classList.remove('hidden');
+    setView('dash');
+  } catch (e) {
+    $('#login').classList.remove('hidden');
+    $('#app').classList.add('hidden');
+  }
+}
+$('#lbtn').addEventListener('click', doLogin);
+$('#lpass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+async function doLogin() {
+  $('#lerr').textContent = '';
+  $('#lbtn').disabled = true;
+  try {
+    const r = await api('/api/login', { method: 'POST', json: { username: $('#luser').value, password: $('#lpass').value } });
+    $('#hTitle').textContent = r.title || 'پنل کانفیگ ساز';
+    $('#hUser').textContent = '👤 ' + r.username;
+    $('#login').classList.add('hidden');
+    $('#app').classList.remove('hidden');
+    setView('dash');
+  } catch (e) { $('#lerr').textContent = e.message; }
+  $('#lbtn').disabled = false;
+}
+$('#logoutBtn').addEventListener('click', async () => {
+  try { await api('/api/logout', { method: 'POST', json: {} }); } catch (e) {}
+  $('#app').classList.add('hidden');
+  $('#login').classList.remove('hidden');
+});
+tryBoot();
+</script>
+</body>
+</html>

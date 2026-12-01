@@ -1,0 +1,10 @@
+services:
+  panel:
+    image: ghcr.io/USER/REPO:latest   # بعد از پوش، با ایمیج خودت جایگزین کن
+    container_name: config-panel
+    restart: always
+    ports:
+      - "3000:3000"   # پنل ادمین
+      - "8443:8443"   # هسته Xray (کانفیگ‌ها)
+    volumes:
+      - ./data:/app/data

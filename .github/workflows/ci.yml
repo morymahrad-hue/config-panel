@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: بررسی سینتکس
+        run: |
+          node --check server.js
+          node --check test-vless.js
+
+      - name: اجرا و تست سلامت پنل
+        run: |
+          node server.js &
+          sleep 3
+          curl -sf http://127.0.0.1:3000/api/health
+          echo "health OK ✓"
+          curl -sf -X POST http://127.0.0.1:3000/api/login \
+            -H 'Content-Type: application/json' \
+            -d '{"username":"admin","password":"admin1234"}'
+          echo "login OK ✓"
+          curl -sf http://127.0.0.1:3000/ | grep -q "پنل کانفیگ ساز"
+          echo "UI OK ✓"

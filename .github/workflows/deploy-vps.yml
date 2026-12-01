@@ -1,0 +1,44 @@
+name: Deploy to VPS
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build & Publish Docker"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: دیپلوی روی سرور با SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script_stop: true
+          script: |
+            mkdir -p /opt/config-panel/data
+            cd /opt/config-panel
+            cat > docker-compose.yml <<'EOF'
+            services:
+              panel:
+                image: ghcr.io/${{ github.repository }}:latest
+                container_name: config-panel
+                restart: always
+                ports:
+                  - "3000:3000"
+                  - "8443:8443"
+                volumes:
+                  - ./data:/app/data
+            EOF
+            if [ -n "${{ secrets.VPS_GHCR_TOKEN }}" ]; then
+              echo "${{ secrets.VPS_GHCR_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+            fi
+            docker compose pull
+            docker compose up -d
+            docker image prune -f
+            echo "=== پنل بالا آمد ==="
+            docker ps | grep config-panel

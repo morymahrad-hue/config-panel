@@ -1,0 +1,931 @@
+'use strict';
+/* =====================================================================
+   پنل کانفیگ ساز — نسخه 1.0.0
+   پنل مدیریت کامل + ساخت کانفیگ واقعی با هسته Xray + سابسکریپشن
+   بدون هیچ وابستگی خارجی — فقط Node.js خالص
+===================================================================== */
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const os = require('os');
+const { spawn } = require('child_process');
+
+const VERSION = '1.0.0';
+const ROOT = __dirname;
+const DATA_DIR = path.join(ROOT, 'data');
+const DB_PATH = path.join(DATA_DIR, 'db.json');
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const XRAY_DIR = path.join(ROOT, 'xray');
+const XRAY_BIN = path.join(XRAY_DIR, 'xray');
+const XRAY_CONF = path.join(DATA_DIR, 'xray-config.json');
+const PORT = Number(process.env.PORT || 3000);
+const XRAY_PORT = Number(process.env.XRAY_PORT || 8443);
+const PROTOCOLS = ['vless', 'vmess', 'trojan', 'ss'];
+
+/* ---------------- ابزارها ---------------- */
+const sha256 = s => crypto.createHash('sha256').update(String(s)).digest('hex');
+const rand = n => crypto.randomBytes(n).toString('hex');
+const b64 = s => Buffer.from(String(s), 'utf8').toString('base64');
+const uuid = () => crypto.randomUUID();
+
+let db = null;
+let sessions = {};
+
+function saveDB() {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmp = DB_PATH + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
+    fs.renameSync(tmp, DB_PATH);
+  } catch (e) { console.error('saveDB error:', e.message); }
+}
+
+function loadDB() {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (fs.existsSync(DB_PATH)) {
+    try { db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8')); } catch (e) { db = null; }
+  }
+  if (!db) {
+    db = {
+      version: VERSION,
+      settings: {
+        adminUser: 'admin',
+        adminPass: sha256('admin1234'),
+        panelTitle: 'پنل کانفیگ ساز',
+        publicHost: '',
+        panelUrl: '',
+        detectedHost: '',
+        createdAt: Date.now()
+      },
+      inbounds: [],
+      users: [],
+      servers: [],
+      sessions: {}
+    };
+    addInboundRaw({ name: 'Main VLESS', protocol: 'vless', port: XRAY_PORT, path: '/mainws', note: 'اینباند پیش‌فرض' });
+    addUserRaw({ username: 'demo', days: 0, note: 'کاربر نمونه' });
+    saveDB();
+    console.log('[db] دیتابیس اولیه ساخته شد');
+  }
+  sessions = db.sessions || {};
+}
+
+function genSecret(p) {
+  if (p === 'vless' || p === 'vmess') return uuid();
+  return rand(8); // رمز 16 کاراکتری برای trojan / ss
+}
+
+function nextPort() {
+  let p = XRAY_PORT;
+  const used = new Set(db.inbounds.map(i => i.port));
+  while (used.has(p)) p++;
+  return p;
+}
+
+function addInboundRaw(o) {
+  const ib = {
+    id: 'ib_' + rand(6),
+    name: o.name || ('Inbound-' + rand(2)),
+    protocol: PROTOCOLS.includes(o.protocol) ? o.protocol : 'vless',
+    port: o.port || nextPort(),
+    path: o.path || ('/' + rand(6)),
+    sni: o.sni || '',
+    security: o.security === 'none' ? 'none' : 'tls',
+    publicPort: Number(o.publicPort) || 443,
+    tlsOnServer: !!o.tlsOnServer,
+    serverId: o.serverId || null,
+    host: o.host || '',
+    note: o.note || '',
+    enabled: o.enabled !== false,
+    ssPassword: o.protocol === 'ss' ? rand(8) : undefined,
+    createdAt: Date.now()
+  };
+  db.inbounds.push(ib);
+  for (const u of db.users) attachConfig(u, ib);
+  return ib;
+}
+
+function attachConfig(u, ib) {
+  if (u.configs.some(c => c.inboundId === ib.id)) return;
+  const secret = ib.protocol === 'ss' ? (ib.ssPassword || rand(8)) : genSecret(ib.protocol);
+  u.configs.push({ inboundId: ib.id, secret, enabled: true });
+}
+
+function addUserRaw(o) {
+  const u = {
+    id: 'u_' + rand(6),
+    username: String(o.username || 'user'),
+    token: rand(12),
+    enabled: true,
+    expiresAt: o.days ? Date.now() + o.days * 86400000 : null,
+    trafficGB: Number(o.trafficGB) || 0,
+    note: o.note || '',
+    configs: [],
+    expiredNotified: false,
+    createdAt: Date.now()
+  };
+  db.users.push(u);
+  for (const ib of db.inbounds) attachConfig(u, ib);
+  return u;
+}
+
+function activeUser(u) {
+  return u.enabled && (!u.expiresAt || u.expiresAt > Date.now());
+}
+
+/* ---------------- هاست عمومی ---------------- */
+function transformHost(host) {
+  const m = String(host || '').match(/^(\d+)-(.+)$/);
+  if (m) return XRAY_PORT + '-' + m[2];
+  return String(host || '');
+}
+
+function resolveEndpoint(ib) {
+  const s = db.settings;
+  const srv = ib.serverId ? db.servers.find(x => x.id === ib.serverId) : null;
+  if (srv) {
+    return {
+      host: srv.host,
+      port: srv.publicPort || ib.publicPort || 443,
+      sni: srv.sni || srv.host,
+      security: srv.security || 'tls',
+      path: ib.path || '/'
+    };
+  }
+  const host = ib.host || s.publicHost || transformHost(s.detectedHost || '127.0.0.1');
+  const behindTunnel = /^\d+-/.test(host); // پشت پروکسی TLS (مثل پیش‌نمایش)
+  const port = behindTunnel ? 443 : (ib.publicPort || 443);
+  return { host, port, sni: ib.sni || host, security: ib.security || 'tls', path: ib.path || '/' };
+}
+
+/* ---------------- ساخت لینک کانفیگ ---------------- */
+function buildLink(u, ib, ep, secret) {
+  const remark = encodeURIComponent(u.username + ' | ' + ib.name);
+  const isTLS = ep.security === 'tls';
+  const p = ep.path || '/';
+  if (ib.protocol === 'vless') {
+    return 'vless://' + secret + '@' + ep.host + ':' + ep.port +
+      '?encryption=none&security=' + (isTLS ? 'tls' : 'none') +
+      '&sni=' + encodeURIComponent(ep.sni) + '&fp=chrome&type=ws&host=' +
+      encodeURIComponent(ep.host) + '&path=' + encodeURIComponent(p) + '#' + remark;
+  }
+  if (ib.protocol === 'vmess') {
+    const j = {
+      v: '2', ps: u.username + ' | ' + ib.name, add: ep.host, port: String(ep.port),
+      id: secret, aid: '0', scy: 'auto', net: 'ws', type: 'none',
+      host: ep.host, path: p, tls: isTLS ? 'tls' : '', sni: ep.sni
+    };
+    return 'vmess://' + b64(JSON.stringify(j));
+  }
+  if (ib.protocol === 'trojan') {
+    return 'trojan://' + secret + '@' + ep.host + ':' + ep.port +
+      '?security=' + (isTLS ? 'tls' : 'none') + '&sni=' + encodeURIComponent(ep.sni) +
+      '&type=ws&host=' + encodeURIComponent(ep.host) + '&path=' + encodeURIComponent(p) + '#' + remark;
+  }
+  if (ib.protocol === 'ss') {
+    return 'ss://' + b64('chacha20-ietf-poly1305:' + secret) + '@' + ep.host + ':' + ep.port + '#' + remark;
+  }
+  return '';
+}
+
+function activeConfigsFor(u) {
+  const out = [];
+  for (const ib of db.inbounds) {
+    if (!ib.enabled) continue;
+    const c = u.configs.find(c => c.inboundId === ib.id);
+    if (!c || !c.enabled) continue;
+    const ep = resolveEndpoint(ib);
+    out.push({ ib, ep, secret: c.secret, link: buildLink(u, ib, ep, c.secret) });
+  }
+  return out;
+}
+
+/* ---------------- خروجی Clash ---------------- */
+const yq = v => '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+function yamlObj(o) {
+  return '{ ' + Object.entries(o)
+    .filter(([, v]) => v !== undefined && v !== null && v !== '')
+    .map(([k, v]) => {
+      if (typeof v === 'boolean' || typeof v === 'number') return k + ': ' + v;
+      if (typeof v === 'object') return k + ': ' + yamlObj(v);
+      return k + ': ' + yq(v);
+    }).join(', ') + ' }';
+}
+
+function genClash(u) {
+  const items = activeConfigsFor(u);
+  const proxies = [];
+  const names = [];
+  for (const { ib, ep, secret } of items) {
+    const name = u.username + ' | ' + ib.name;
+    names.push(name);
+    const tls = ep.security === 'tls';
+    const base = { name, server: ep.host, port: ep.port, udp: true };
+    if (ib.protocol === 'ss') {
+      proxies.push(Object.assign(base, { type: 'ss', cipher: 'chacha20-ietf-poly1305', password: secret }));
+      continue;
+    }
+    const ws = { path: ep.path, headers: { Host: ep.host } };
+    if (ib.protocol === 'vless') proxies.push(Object.assign(base, {
+      type: 'vless', uuid: secret, tls, servername: tls ? ep.sni : undefined,
+      network: 'ws', 'ws-opts': ws, 'client-fingerprint': 'chrome'
+    }));
+    if (ib.protocol === 'vmess') proxies.push(Object.assign(base, {
+      type: 'vmess', uuid: secret, alterId: 0, cipher: 'auto', tls,
+      servername: tls ? ep.sni : undefined, network: 'ws', 'ws-opts': ws
+    }));
+    if (ib.protocol === 'trojan') proxies.push(Object.assign(base, {
+      type: 'trojan', password: secret, sni: tls ? ep.sni : undefined,
+      tls, network: 'ws', 'ws-opts': ws
+    }));
+  }
+  const lines = [
+    'port: 7890', 'socks-port: 7891', 'allow-lan: false', 'mode: rule', 'log-level: info',
+    'proxies:'
+  ];
+  for (const p of proxies) lines.push('  - ' + yamlObj(p));
+  lines.push('proxy-groups:', '  - name: PROXY', '    type: select', '    proxies:');
+  for (const n of names) lines.push('      - ' + yq(n));
+  lines.push('rules:', '  - MATCH,PROXY');
+  return lines.join('\n') + '\n';
+}
+
+/* ---------------- خروجی sing-box ---------------- */
+function genSingbox(u) {
+  const items = activeConfigsFor(u);
+  const outbounds = [];
+  const names = [];
+  for (const { ib, ep, secret } of items) {
+    const name = u.username + ' | ' + ib.name;
+    names.push(name);
+    const tls = ep.security === 'tls';
+    const ob = {
+      tag: name,
+      type: ib.protocol === 'ss' ? 'shadowsocks' : ib.protocol,
+      server: ep.host,
+      server_port: ep.port
+    };
+    if (ib.protocol === 'ss') { ob.method = 'chacha20-ietf-poly1305'; ob.password = secret; }
+    if (ib.protocol === 'vless') ob.uuid = secret;
+    if (ib.protocol === 'vmess') { ob.uuid = secret; ob.alter_id = 0; ob.security = 'auto'; }
+    if (ib.protocol === 'trojan') ob.password = secret;
+    if (ib.protocol !== 'ss') {
+      if (tls) ob.tls = { enabled: true, server_name: ep.sni, insecure: false };
+      ob.transport = { type: 'ws', path: ep.path, headers: { Host: ep.host } };
+    }
+    outbounds.push(ob);
+  }
+  return JSON.stringify({
+    log: { level: 'info' },
+    dns: { servers: ['1.1.1.1', '8.8.8.8'] },
+    outbounds: [
+      { type: 'selector', tag: 'PROXY', outbounds: names.length ? names : ['direct'] },
+      ...outbounds,
+      { type: 'direct', tag: 'direct' }
+    ],
+    route: { final: 'PROXY', auto_detect_interface: true }
+  }, null, 2);
+}
+
+/* ---------------- هسته Xray ---------------- */
+const xrayState = {
+  proc: null, status: 'stopped', pid: null, startedAt: null, lastError: '', logs: []
+};
+
+function pushLog(l) {
+  xrayState.logs.push('[' + new Date().toLocaleTimeString('fa-IR') + '] ' + l);
+  if (xrayState.logs.length > 120) xrayState.logs.shift();
+}
+
+function buildXrayConfig() {
+  const act = db.users.filter(activeUser);
+  const inbounds = [];
+  for (const ib of db.inbounds) {
+    if (!ib.enabled) continue;
+    if (ib.protocol === 'ss') {
+      inbounds.push({
+        tag: 'in-' + ib.id, listen: '0.0.0.0', port: ib.port, protocol: 'shadowsocks',
+        settings: { method: 'chacha20-ietf-poly1305', password: ib.ssPassword, network: 'tcp,udp' },
+        sniffing: { enabled: true, destOverride: ['http', 'tls'] }
+      });
+      continue;
+    }
+    const clients = [];
+    for (const u of act) {
+      const c = u.configs.find(c => c.inboundId === ib.id);
+      if (!c || !c.enabled) continue;
+      if (ib.protocol === 'vless') clients.push({ id: c.secret, email: u.username, level: 0 });
+      if (ib.protocol === 'vmess') clients.push({ id: c.secret, alterId: 0, email: u.username, level: 0 });
+      if (ib.protocol === 'trojan') clients.push({ password: c.secret, email: u.username, level: 0 });
+    }
+    if (!clients.length) continue;
+    const stream = { network: 'ws', security: ib.tlsOnServer ? 'tls' : 'none' };
+    if (ib.tlsOnServer && ib.sni) {
+      stream.tlsSettings = {
+        certificates: [{
+          certificateFile: '/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem',
+          keyFile: '/etc/letsencrypt/live/' + ib.sni + '/privkey.pem'
+        }]
+      };
+    }
+    stream.wsSettings = { path: ib.path || '/', headers: { Host: '' } };
+    inbounds.push({
+      tag: 'in-' + ib.id, listen: '0.0.0.0', port: ib.port, protocol: ib.protocol,
+      settings: ib.protocol === 'vless' ? { decryption: 'none', clients } : { clients },
+      streamSettings: stream,
+      sniffing: { enabled: true, destOverride: ['http', 'tls'] }
+    });
+  }
+  return {
+    log: { loglevel: 'warning' },
+    inbounds,
+    outbounds: [
+      { protocol: 'freedom', tag: 'direct' },
+      { protocol: 'blackhole', tag: 'block' }
+    ]
+  };
+}
+
+let restartTimer = null;
+function scheduleXray(delay) {
+  clearTimeout(restartTimer);
+  restartTimer = setTimeout(restartXray, delay === undefined ? 800 : delay);
+}
+
+function restartXray() {
+  if (!fs.existsSync(XRAY_BIN)) {
+    xrayState.status = 'not_installed';
+    pushLog('هسته Xray پیدا نشد — کانفیگ‌های محلی غیرفعال هستند');
+    return;
+  }
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(XRAY_CONF, JSON.stringify(buildXrayConfig(), null, 2));
+  } catch (e) {
+    xrayState.lastError = e.message;
+    pushLog('خطای ساخت کانفیگ: ' + e.message);
+    return;
+  }
+  if (xrayState.proc) {
+    try { xrayState.proc.kill('SIGKILL'); } catch (e) {}
+    xrayState.proc = null;
+  }
+  try {
+    const p = spawn(XRAY_BIN, ['run', '-c', XRAY_CONF, '-format', 'json'], { stdio: ['ignore', 'pipe', 'pipe'] });
+    xrayState.proc = p;
+    xrayState.pid = p.pid;
+    xrayState.startedAt = Date.now();
+    p.stdout.on('data', d => pushLog('[xray] ' + String(d).trim()));
+    p.stderr.on('data', d => {
+      const t = String(d).trim();
+      if (!t) return;
+      pushLog('[xray-err] ' + t);
+      xrayState.lastError = t.split('\n').pop().slice(0, 300);
+    });
+    p.on('exit', code => {
+      pushLog('[xray] پردازش خارج شد (code=' + code + ')');
+      if (xrayState.proc === p) {
+        xrayState.proc = null;
+        xrayState.pid = null;
+        xrayState.status = 'stopped';
+      }
+    });
+    setTimeout(() => {
+      if (p.exitCode === null) { xrayState.status = 'running'; xrayState.lastError = ''; }
+      else xrayState.status = 'stopped';
+    }, 900);
+    pushLog('Xray با ' + buildXrayConfig().inbounds.length + ' اینباند ری‌استارت شد');
+  } catch (e) {
+    xrayState.lastError = e.message;
+    xrayState.status = 'stopped';
+  }
+}
+
+/* احراز هویت */
+function parseCookies(req) {
+  const h = req.headers.cookie || '';
+  const out = {};
+  h.split(';').forEach(p => {
+    const i = p.indexOf('=');
+    if (i > 0) out[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim());
+  });
+  return out;
+}
+
+const loginFails = {};
+function authOK(req) {
+  const t = parseCookies(req)['ptoken'];
+  if (!t) return false;
+  const s = sessions[t];
+  if (!s) return false;
+  if (Date.now() - s.ts > 7 * 86400000) { delete sessions[t]; saveDB(); return false; }
+  s.ts = Date.now();
+  return s.user === db.settings.adminUser;
+}
+
+/* خواندن بدنه */
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', c => {
+      size += c.length;
+      if (size > 2e6) { reject(Object.assign(new Error('حجم درخواست زیاد است'), { status: 413 })); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+async function readJSON(req) {
+  const buf = await readBody(req);
+  if (!buf.length) return {};
+  try { return JSON.parse(buf.toString('utf8')); }
+  catch (e) { throw Object.assign(new Error('JSON نامعتبر'), { status: 400 }); }
+}
+
+/* روتینگ */
+const routes = [];
+function route(m, p, h, opts = {}) {
+  const keys = [];
+  const rx = new RegExp('^' + p.replace(/:[^/]+/g, seg => { keys.push(seg.slice(1)); return '([^/]+)'; }) + '$');
+  routes.push({ m, rx, keys, h, opts });
+}
+
+function sendJSON(res, code, obj, headers) {
+  res.writeHead(code, Object.assign({
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store'
+  }, headers || {}));
+  res.end(JSON.stringify(obj));
+}
+function sendErr(res, code, msg) { sendJSON(res, code, { error: msg }); }
+
+/* ---------------- مسیرهای API ---------------- */
+route('POST', '/api/login', ctx => {
+  const lim = loginFails[ctx.ip] || { n: 0, ts: 0 };
+  if (lim.n >= 8 && Date.now() - lim.ts < 600000) return sendErr(ctx.res, 429, 'تلاش‌های زیاد؛ ۱۰ دقیقه صبر کنید');
+  const u = String(ctx.body.username || ''), p = String(ctx.body.password || '');
+  if (u === db.settings.adminUser && sha256(p) === db.settings.adminPass) {
+    delete loginFails[ctx.ip];
+    const t = rand(24);
+    sessions[t] = { user: u, ts: Date.now() };
+    db.sessions = sessions;
+    saveDB();
+    ctx.res.setHeader('Set-Cookie', 'ptoken=' + t + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800');
+    return sendJSON(ctx.res, 200, { ok: true, username: u, title: db.settings.panelTitle });
+  }
+  lim.n++; lim.ts = now0(); loginFails[ctx.ip] = lim;
+  return sendErr(ctx.res, 401, 'نام کاربری یا رمز عبور اشتباه است');
+}, { noauth: true });
+
+function now0() { return Date.now(); }
+
+route('POST', '/api/logout', ctx => {
+  const t = parseCookies(ctx.req)['ptoken'];
+  if (t) delete sessions[t];
+  db.sessions = sessions;
+  saveDB();
+  ctx.res.setHeader('Set-Cookie', 'ptoken=; Path=/; Max-Age=0');
+  sendJSON(ctx.res, 200, { ok: true });
+}, { noauth: true });
+
+route('GET', '/api/health', ctx => sendJSON(ctx.res, 200, { ok: true, version: VERSION, time: new Date().toISOString() }), { noauth: true });
+
+route('GET', '/api/me', ctx => sendJSON(ctx.res, 200, {
+  username: db.settings.adminUser,
+  title: db.settings.panelTitle,
+  version: VERSION
+}));
+
+route('GET', '/api/stats', ctx => {
+  const act = db.users.filter(activeUser);
+  let cfgs = 0;
+  for (const u of act) for (const c of u.configs) {
+    const ib = db.inbounds.find(i => i.id === c.inboundId);
+    if (ib && ib.enabled && c.enabled) cfgs++;
+  }
+  sendJSON(ctx.res, 200, {
+    users: db.users.length,
+    activeUsers: act.length,
+    inbounds: db.inbounds.length,
+    enabledInbounds: db.inbounds.filter(i => i.enabled).length,
+    configs: cfgs,
+    servers: db.servers.length,
+    xray: {
+      installed: fs.existsSync(XRAY_BIN),
+      status: xrayState.status,
+      pid: xrayState.pid,
+      uptime: xrayState.startedAt ? Math.floor((Date.now() - xrayState.startedAt) / 1000) : 0,
+      lastError: xrayState.lastError
+    },
+    version: VERSION,
+    nodeUptime: Math.floor(process.uptime())
+  });
+});
+
+/* اینباندها */
+route('GET', '/api/inbounds', ctx => {
+  sendJSON(ctx.res, 200, db.inbounds.map(ib => Object.assign({}, ib, {
+    usersCount: db.users.filter(u => activeUser(u) && u.configs.some(c => c.inboundId === ib.id && c.enabled)).length,
+    endpoint: resolveEndpoint(ib)
+  })));
+});
+
+route('POST', '/api/inbounds', ctx => {
+  const b = ctx.body;
+  if (!b.name || String(b.name).length > 60) return sendErr(ctx.res, 400, 'نام اینباند نامعتبر است');
+  if (!PROTOCOLS.includes(b.protocol)) return sendErr(ctx.res, 400, 'پروتکل باید vless / vmess / trojan / ss باشد');
+  if (b.serverId && !db.servers.find(s => s.id === b.serverId)) return sendErr(ctx.res, 400, 'سرور انتخابی وجود ندارد');
+  const ib = addInboundRaw({
+    name: String(b.name).trim(),
+    protocol: b.protocol,
+    port: Number(b.port) || undefined,
+    path: b.path && String(b.path).startsWith('/') ? String(b.path).trim() : undefined,
+    sni: b.sni || '',
+    security: b.security,
+    publicPort: b.publicPort,
+    serverId: b.serverId || null,
+    host: b.host || '',
+    tlsOnServer: !!b.tlsOnServer,
+    note: b.note || ''
+  });
+  saveDB();
+  scheduleXray();
+  sendJSON(ctx.res, 200, ib);
+});
+
+route('PATCH', '/api/inbounds/:id', ctx => {
+  const ib = db.inbounds.find(i => i.id === ctx.params.id);
+  if (!ib) return sendErr(ctx.res, 404, 'اینباند پیدا نشد');
+  const b = ctx.body;
+  const fields = ['name', 'path', 'sni', 'security', 'publicPort', 'host', 'serverId', 'tlsOnServer', 'enabled', 'note'];
+  for (const f of fields) if (f in b) {
+    if (f === 'path' && b.path && !String(b.path).startsWith('/')) continue;
+    ib[f] = b[f];
+  }
+  saveDB();
+  scheduleXray();
+  sendJSON(ctx.res, 200, ib);
+});
+
+route('DELETE', '/api/inbounds/:id', ctx => {
+  const before = db.inbounds.length;
+  db.inbounds = db.inbounds.filter(i => i.id !== ctx.params.id);
+  if (db.inbounds.length === before) return sendErr(ctx.res, 404, 'اینباند پیدا نشد');
+  for (const u of db.users) u.configs = u.configs.filter(c => c.inboundId !== ctx.params.id);
+  saveDB();
+  scheduleXray();
+  sendJSON(ctx.res, 200, { ok: true });
+});
+
+/* کاربران */
+route('GET', '/api/users', ctx => {
+  sendJSON(ctx.res, 200, db.users.map(u => ({
+    id: u.id, username: u.username, token: u.token, enabled: u.enabled,
+    expiresAt: u.expiresAt, trafficGB: u.trafficGB, note: u.note,
+    configsCount: u.configs.length,
+    active: activeUser(u),
+    createdAt: u.createdAt
+  })));
+});
+
+route('POST', '/api/users', ctx => {
+  const b = ctx.body;
+  const un = String(b.username || '').trim();
+  if (!/^[A-Za-z0-9_\-]{2,32}$/.test(un)) return sendErr(ctx.res, 400, 'نام کاربری باید ۲ تا ۳۲ کاراکتر انگلیسی/عدد باشد');
+  if (db.users.some(u => u.username === un)) return sendErr(ctx.res, 400, 'این نام کاربری قبلاً ثبت شده');
+  const u = addUserRaw({ username: un, days: Number(b.days) || 0, trafficGB: b.trafficGB, note: b.note || '' });
+  saveDB();
+  scheduleXray();
+  sendJSON(ctx.res, 200, { id: u.id, username: u.username, token: u.token, expiresAt: u.expiresAt });
+});
+
+route('GET', '/api/users/:id', ctx => {
+  const u = db.users.find(x => x.id === ctx.params.id);
+  if (!u) return sendErr(ctx.res, 404, 'کاربر پیدا نشد');
+  sendJSON(ctx.res, 200, {
+    id: u.id, username: u.username, token: u.token, enabled: u.enabled,
+    expiresAt: u.expiresAt, trafficGB: u.trafficGB, note: u.note, active: activeUser(u), createdAt: u.createdAt
+  });
+});
+
+route('PATCH', '/api/users/:id', ctx => {
+  const u = db.users.find(x => x.id === ctx.params.id);
+  if (!u) return sendErr(ctx.res, 404, 'کاربر پیدا نشد');
+  const b = ctx.body;
+  let touched = false;
+  if ('username' in b && /^[A-Za-z0-9_\-]{2,32}$/.test(String(b.username))) { u.username = String(b.username); }
+  if ('enabled' in b) { u.enabled = !!b.enabled; touched = true; }
+  if ('note' in b) u.note = String(b.note || '');
+  if ('trafficGB' in b) u.trafficGB = Number(b.trafficGB) || 0;
+  if ('expiresAt' in b) {
+    u.expiresAt = b.expiresAt ? new Date(b.expiresAt).getTime() || null : null;
+    u.expiredNotified = false;
+    touched = true;
+  }
+  saveDB();
+  if (touched) scheduleXray();
+  sendJSON(ctx.res, 200, { ok: true });
+});
+
+route('POST', '/api/users/:id/reset-token', ctx => {
+  const u = db.users.find(x => x.id === ctx.params.id);
+  if (!u) return sendErr(ctx.res, 404, 'کاربر پیدا نشد');
+  u.token = rand(12);
+  saveDB();
+  sendJSON(ctx.res, 200, { token: u.token });
+});
+
+route('POST', '/api/users/:id/renew', ctx => {
+  const u = db.users.find(x => x.id === ctx.params.id);
+  if (!u) return sendErr(ctx.res, 404, 'کاربر پیدا نشد');
+  const days = Number(ctx.body.days) || 30;
+  const from = (u.expiresAt && u.expiresAt > Date.now()) ? u.expiresAt : Date.now();
+  u.expiresAt = from + days * 86400000;
+  u.expiredNotified = false;
+  saveDB();
+  scheduleXray();
+  sendJSON(ctx.res, 200, { expiresAt: u.expiresAt });
+});
+
+route('DELETE', '/api/users/:id', ctx => {
+  const before = db.users.length;
+  db.users = db.users.filter(u => u.id !== ctx.params.id);
+  if (db.users.length === before) return sendErr(ctx.res, 404, 'کاربر پیدا نشد');
+  saveDB();
+  scheduleXray();
+  sendJSON(ctx.res, 200, { ok: true });
+});
+
+route('GET', '/api/users/:id/configs', ctx => {
+  const u = db.users.find(x => x.id === ctx.params.id);
+  if (!u) return sendErr(ctx.res, 404, 'کاربر پیدا نشد');
+  const proto = (ctx.req.headers['x-forwarded-proto'] || 'http').split(',')[0];
+  const origin = db.settings.panelUrl || (proto + '://' + ctx.req.headers.host);
+  const items = activeConfigsFor(u).map(x => ({
+    inboundId: x.ib.id,
+    name: x.ib.name,
+    protocol: x.ib.protocol,
+    remark: u.username + ' | ' + x.ib.name,
+    link: x.link,
+    host: x.ep.host,
+    port: x.ep.port,
+    path: x.ep.path,
+    sni: x.ep.sni,
+    security: x.ep.security
+  }));
+  sendJSON(ctx.res, 200, {
+    user: { id: u.id, username: u.username, active: activeUser(u), expiresAt: u.expiresAt },
+    sub: {
+      base64: origin + '/s/' + u.token,
+      clash: origin + '/s/' + u.token + '/clash',
+      singbox: origin + '/s/' + u.token + '/singbox',
+      links: origin + '/s/' + u.token + '/links'
+    },
+    configs: items
+  });
+});
+
+/* سرورها */
+route('GET', '/api/servers', ctx => sendJSON(ctx.res, 200, db.servers));
+
+route('POST', '/api/servers', ctx => {
+  const b = ctx.body;
+  if (!b.name || !b.host) return sendErr(ctx.res, 400, 'نام و هاست سرور الزامی است');
+  const s = {
+    id: 'sv_' + rand(6),
+    name: String(b.name).trim(),
+    host: String(b.host).trim(),
+    publicPort: Number(b.publicPort) || 443,
+    sni: b.sni || String(b.host).trim(),
+    security: b.security === 'none' ? 'none' : 'tls',
+    note: b.note || '',
+    createdAt: Date.now()
+  };
+  db.servers.push(s);
+  saveDB();
+  sendJSON(ctx.res, 200, s);
+});
+
+route('PATCH', '/api/servers/:id', ctx => {
+  const s = db.servers.find(x => x.id === ctx.params.id);
+  if (!s) return sendErr(ctx.res, 404, 'سرور پیدا نشد');
+  const b = ctx.body;
+  for (const f of ['name', 'host', 'publicPort', 'sni', 'security', 'note']) if (f in b) s[f] = b[f];
+  saveDB();
+  sendJSON(ctx.res, 200, s);
+});
+
+route('DELETE', '/api/servers/:id', ctx => {
+  const before = db.servers.length;
+  db.servers = db.servers.filter(s => s.id !== ctx.params.id);
+  if (db.servers.length === before) return sendErr(ctx.res, 404, 'سرور پیدا نشد');
+  for (const ib of db.inbounds) if (ib.serverId === ctx.params.id) ib.serverId = null;
+  saveDB();
+  sendJSON(ctx.res, 200, { ok: true });
+});
+
+/* تنظیمات */
+route('GET', '/api/settings', ctx => sendJSON(ctx.res, 200, {
+  adminUser: db.settings.adminUser,
+  panelTitle: db.settings.panelTitle,
+  publicHost: db.settings.publicHost,
+  panelUrl: db.settings.panelUrl,
+  detectedHost: db.settings.detectedHost,
+  xrayPort: XRAY_PORT,
+  version: VERSION
+}));
+
+route('POST', '/api/settings', ctx => {
+  const b = ctx.body;
+  if ('panelTitle' in b) db.settings.panelTitle = String(b.panelTitle).slice(0, 60) || 'پنل کانفیگ ساز';
+  if ('publicHost' in b) db.settings.publicHost = String(b.publicHost || '').trim();
+  if ('panelUrl' in b) db.settings.panelUrl = String(b.panelUrl || '').trim();
+  saveDB();
+  sendJSON(ctx.res, 200, { ok: true });
+});
+
+route('POST', '/api/settings/password', ctx => {
+  const b = ctx.body;
+  if (sha256(String(b.oldPassword || '')) !== db.settings.adminPass) return sendErr(ctx.res, 400, 'رمز فعلی اشتباه است');
+  const np = String(b.newPassword || '');
+  if (np.length < 6) return sendErr(ctx.res, 400, 'رمز جدید باید حداقل ۶ کاراکتر باشد');
+  db.settings.adminPass = sha256(np);
+  saveDB();
+  sendJSON(ctx.res, 200, { ok: true });
+});
+
+/* Xray */
+route('GET', '/api/xray/status', ctx => sendJSON(ctx.res, 200, {
+  installed: fs.existsSync(XRAY_BIN),
+  status: xrayState.status,
+  pid: xrayState.pid,
+  port: XRAY_PORT,
+  uptime: xrayState.startedAt ? Math.floor((Date.now() - xrayState.startedAt) / 1000) : 0,
+  lastError: xrayState.lastError
+}));
+
+route('POST', '/api/xray/restart', ctx => {
+  restartXray();
+  setTimeout(() => sendJSON(ctx.res, 200, {
+    installed: fs.existsSync(XRAY_BIN), status: xrayState.status, pid: xrayState.pid
+  }), 1100);
+});
+
+route('GET', '/api/xray/config', ctx => {
+  try {
+    const conf = JSON.stringify(buildXrayConfig(), null, 2);
+    ctx.res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Disposition': 'attachment; filename="xray-config.json"'
+    });
+    ctx.res.end(conf);
+  } catch (e) { sendErr(ctx.res, 500, e.message); }
+});
+
+route('GET', '/api/xray/logs', ctx => sendJSON(ctx.res, 200, { logs: xrayState.logs.slice(-60) }));
+
+route('GET', '/api/system', ctx => sendJSON(ctx.res, 200, {
+  version: VERSION,
+  node: process.version,
+  platform: os.platform(),
+  arch: os.arch(),
+  totalMem: os.totalmem(),
+  freeMem: os.freemem(),
+  uptime: Math.floor(process.uptime()),
+  xrayInstalled: fs.existsSync(XRAY_BIN),
+  dataDir: 'data/'
+}));
+
+/* ---------------- سابسکریپشن (عمومی) ---------------- */
+function subHeaders(u) {
+  return {
+    'profile-title': b64(db.settings.panelTitle || 'Panel'),
+    'profile-update-interval': '6',
+    'subscription-userinfo': 'upload=0; download=0; total=' + ((u.trafficGB || 0) * 1073741824) + '; expire=' + (u.expiresAt ? Math.floor(u.expiresAt / 1000) : 0)
+  };
+}
+
+function handleSub(req, res, url) {
+  const m = url.pathname.match(/^\/s\/([a-f0-9]{16,64})(?:\/(clash|singbox|links|info))?$/);
+  if (!m) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('not found'); }
+  const u = db.users.find(x => x.token === m[1]);
+  if (!u) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('not found'); }
+  if (!activeUser(u)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('CONFIG_EXPIRED_OR_DISABLED');
+  }
+  const links = activeConfigsFor(u).map(x => x.link);
+  const H = subHeaders(u);
+  const fmt = m[2] || '';
+  if (fmt === 'clash') {
+    res.writeHead(200, Object.assign({ 'Content-Type': 'text/yaml; charset=utf-8', 'Content-Disposition': 'attachment; filename="clash.yaml"' }, H));
+    return res.end(genClash(u));
+  }
+  if (fmt === 'singbox') {
+    res.writeHead(200, Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="singbox.json"' }, H));
+    return res.end(genSingbox(u));
+  }
+  if (fmt === 'links') {
+    res.writeHead(200, Object.assign({ 'Content-Type': 'text/plain; charset=utf-8' }, H));
+    return res.end(links.join('\n'));
+  }
+  if (fmt === 'info') return sendJSON(res, 200, { username: u.username, active: activeUser(u), expiresAt: u.expiresAt, count: links.length });
+  res.writeHead(200, Object.assign({ 'Content-Type': 'text/plain; charset=utf-8' }, H));
+  res.end(b64(links.join('\n')));
+}
+
+/* ---------------- فایل‌های استاتیک ---------------- */
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2'
+};
+
+function serveStatic(req, res, url) {
+  let p = decodeURIComponent(url.pathname);
+  if (p === '/' || p === '/index.html') p = '/index.html';
+  const fp = path.normalize(path.join(PUBLIC_DIR, p));
+  if (!fp.startsWith(PUBLIC_DIR)) { res.writeHead(403); return res.end(); }
+  fs.readFile(fp, (e, buf) => {
+    if (e) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end('404');
+    }
+    res.writeHead(200, {
+      'Content-Type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream',
+      'Cache-Control': 'no-store'
+    });
+    res.end(buf);
+  });
+}
+
+/* ---------------- دیسپچر ---------------- */
+async function handleApi(req, res, url) {
+  const p = url.pathname.replace(/\/+$/, '') || '/api';
+  for (const r of routes) {
+    if (r.m !== req.method) continue;
+    const m = p.match(r.rx);
+    if (!m) continue;
+    const params = {};
+    r.keys.forEach((k, i) => params[k] = decodeURIComponent(m[i + 1]));
+    const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?';
+    if (!r.opts.noauth && !authOK(req)) return sendErr(res, 401, 'احراز هویت لازم است');
+    let body = {};
+    if (['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method)) body = await readJSON(req);
+    return await r.h({ req, res, params, body, ip, url });
+  }
+  sendErr(res, 404, 'مسیر پیدا نشد');
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, 'http://internal');
+    const host = (req.headers.host || '').split(':')[0];
+    if (host && !db.settings.publicHost && !db.settings.panelUrl) db.settings.detectedHost = host;
+    if (url.pathname.startsWith('/s/')) return handleSub(req, res, url);
+    if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
+    return serveStatic(req, res, url);
+  } catch (e) {
+    const code = e.status || 500;
+    try { sendErr(res, code, e.message || 'خطای سرور'); } catch (_) {}
+  }
+});
+
+/* انقضای خودکار */
+setInterval(() => {
+  let changed = false;
+  for (const u of db.users) {
+    if (u.expiresAt && u.expiresAt < Date.now() && u.enabled && !u.expiredNotified) {
+      u.expiredNotified = true;
+      changed = true;
+      pushLog('کاربر «' + u.username + '» منقضی شد — کانفیگ‌هایش قطع گردید');
+    }
+  }
+  if (changed) { saveDB(); scheduleXray(0); }
+  let sessChanged = false;
+  for (const t of Object.keys(sessions)) {
+    if (Date.now() - sessions[t].ts > 7 * 86400000) { delete sessions[t]; sessChanged = true; }
+  }
+  if (sessChanged) { db.sessions = sessions; saveDB(); }
+}, 30000);
+
+loadDB();
+restartXray();
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log('==============================================');
+  console.log('  پنل کانفیگ ساز v' + VERSION);
+  console.log('  پنل:  http://0.0.0.0:' + PORT);
+  console.log('  ورود: admin / admin1234  (بعد از ورود عوض کنید!)');
+  console.log('  Xray: ' + (fs.existsSync(XRAY_BIN) ? ('پورت ' + XRAY_PORT) : 'نصب نشده'));
+  console.log('==============================================');
+});

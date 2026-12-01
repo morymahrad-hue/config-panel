@@ -1,0 +1,6 @@
+data/
+xray/
+node_modules/
+*.log
+.DS_Store
+nohup.out
