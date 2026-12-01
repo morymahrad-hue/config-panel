@@ -1,6 +1,7 @@
 // تست اتصال واقعی VLESS+WS به هسته Xray (بدون کتابخانه خارجی)
 'use strict';
 const http = require('http');
+const https = require('https');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -74,7 +75,8 @@ function connect() {
   if (MODE === 'public') {
     const host = process.env.PUB_HOST;
     if (!host) { console.log('SKIP: PUB_HOST ست نشده'); process.exit(0); }
-    req = http.request({ host, port: 443, path: ib.path, headers: {
+    // مسیر عمومی = HTTPS روی 443 (TLS واقعی، مثل کلاینت واقعی)
+    req = https.request({ host, port: 443, path: ib.path, headers: {
       Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Key': key,
       'Sec-WebSocket-Version': 13, Host: host
     }});
