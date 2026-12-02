@@ -1,16 +1,43 @@
 name: Panel Runner (هاست دائمی رایگان)
+
 on:
   workflow_dispatch:
   schedule:
+    # هر ۶ ساعت؛ هر اجرا حداکثر ۶ ساعت رانر را نگه می‌دارد.
     - cron: '0 */6 * * *'
+
 concurrency:
   group: panel-hosting
   cancel-in-progress: true
+
+permissions:
+  contents: read
+  statuses: write
 
 jobs:
   host:
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    env:
+      PORT: 3000
+      XRAY_PORT: 8443
+      ADMIN_USER: admin
+      # اگر Secret با نام ADMIN_PASS تنظیم شود، بر این هش پیش‌فرض اولویت دارد.
+      # هش مربوط به رمز تولیدشده در .secrets/admin-password.txt است.
+      ADMIN_PASS_SHA256: 331feffef9bb3500e8f1cc76b214e1ba338e7eb18820a9d21de0397a445006d7
+      ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
+      BACKUP_REPO: ${{ secrets.BACKUP_REPO }}
+      BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+      BACKUP_PATH: ${{ secrets.BACKUP_PATH || 'db.json' }}
+      BACKUP_BRANCH: ${{ secrets.BACKUP_BRANCH || 'main' }}
+      SERVEO_SSH_KEY: ${{ secrets.SERVEO_SSH_KEY }}
+      SERVEO_HOST: ${{ secrets.SERVEO_HOST || 'mahradpanel' }}
+      SERVEO_USER: ${{ secrets.SERVEO_USER }}
+      SERVEO_PORT: ${{ secrets.SERVEO_PORT || '22' }}
+      LT_SUBDOMAIN: ${{ secrets.LT_SUBDOMAIN || 'mahradpanel' }}
+      STATUS_REPO: ${{ github.repository }}
+      STATUS_SHA: ${{ github.sha }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -20,49 +47,86 @@ jobs:
 
       - name: نصب هسته Xray
         run: |
-          curl -fsSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
-          unzip -o -q /tmp/xray.zip xray -d xray
-          chmod +x xray/xray
+          if [ ! -x xray/xray ]; then
+            curl -fsSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
+            unzip -o -q /tmp/xray.zip xray geoip.dat geosite.dat -d xray
+            chmod +x xray/xray
+          fi
+          ./xray/xray version | head -2
 
-      - name: اجرای پنل + تونل ثابت + نگه‌بان
+      - name: اجرای پنل و تونل عمومی
         run: |
-          set +e
-          export PORT=3000 XRAY_PORT=8443
-          export BACKUP_REPO="${{ secrets.BACKUP_REPO }}"
-          export BACKUP_TOKEN="${{ secrets.BACKUP_TOKEN }}"
-          export ADMIN_PASS="${{ secrets.ADMIN_PASS }}"
-          node server.js > panel.log 2>&1 &
-          sleep 5
+          chmod +x scripts/run-tunnel.sh
+          nohup bash scripts/run-tunnel.sh > runner.log 2>&1 &
+          echo $! > runner.pid
+          echo "منتظر برقراری تونل..."
+          for i in $(seq 1 120); do
+            if [ -s .runtime/public-url ]; then break; fi
+            if ! kill -0 "$(cat runner.pid)" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          echo "=== runner log ==="
+          cat runner.log || true
+          echo "=== health ==="
+          curl -fsS http://127.0.0.1:3000/api/health || true
+          echo
+          echo "=== public url ==="
+          cat .runtime/public-url 2>/dev/null || true
 
-          npx -y localtunnel --subdomain mahradpanel --port 3000 > tunnel.log 2>&1 &
-          sleep 12
-          cat tunnel.log
+      - name: ثبت وضعیت لینک زنده
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL=$(cat .runtime/public-url 2>/dev/null || true)
+          if [ -n "$URL" ]; then
+            gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+              -f state=success \
+              -f context=panel-url \
+              -f target_url="$URL" \
+              -f description='پنل کانفیگ ساز — لینک زنده' >/dev/null
+            echo "وضعیت ثبت شد: $URL"
+          else
+            gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+              -f state=failure \
+              -f context=panel-url \
+              -f description='تونل عمومی برقرار نشد' >/dev/null || true
+            echo "URL عمومی پیدا نشد"
+          fi
 
-          # آدرس عمومی ثابت
-          PUB="mahradpanel.loca.lt"
-          curl -s -X POST localhost:3000/api/login -H 'Content-Type: application/json' \
-            -d '{"username":"admin","password":"admin1234"}' -c /tmp/ck >/dev/null
-          curl -s -X POST localhost:3000/api/settings -b /tmp/ck -H 'Content-Type: application/json' \
-            -d "{\"publicHost\":\"$PUB\",\"panelUrl\":\"https://$PUB\"}" >/dev/null
-          echo "=== پنل دائمی: https://$PUB ==="
-
-          # نگه‌بان: هر دقیقه چک می‌کند و هرچه مرده را زنده می‌کند
-          for i in $(seq 1 350); do
+      - name: نگه‌دارنده رانر
+        run: |
+          # تا نزدیک سقف ۶ ساعت GitHub Actions زنده نگه می‌داریم.
+          for i in $(seq 1 340); do
             sleep 60
-            curl -s --max-time 6 localhost:3000/api/health >/dev/null 2>&1 || {
-              node server.js >> panel.log 2>&1 &
-            }
-            grep -q "mahradpanel.loca.lt" tunnel.log 2>/dev/null || {
-              pkill -f localtunnel 2>/dev/null
-              sleep 3
-              npx -y localtunnel --subdomain mahradpanel --port 3000 >> tunnel.log 2>&1 &
-              sleep 12
-            }
+            if ! kill -0 "$(cat runner.pid)" 2>/dev/null; then
+              echo "runner stopped; last logs:"
+              tail -50 runner.log || true
+              exit 1
+            fi
+            if [ $((i % 10)) -eq 0 ]; then
+              echo "[$(date -u +%H:%M:%S)] alive — $(cat .runtime/public-url 2>/dev/null || echo 'no public url')"
+            fi
           done
 
       - name: خلاصه
         if: always()
-        run: |
-          echo "=== tunnel.log ==="; tail -3 tunnel.log 2>/dev/null || true
-          echo "=== panel.log ==="; tail -3 panel.log 2>/dev/null || true
-          echo "=== لینک دائمی: https://mahradpanel.loca.lt ==="
+        run:
+          echo "=== runner.log ==="; tail -80 runner.log 2>/dev/null || true
+          echo "=== panel.log ==="; tail -40 panel.log 2>/dev/null || true
+          echo "=== tunnel.log ==="; tail -40 tunnel.log 2>/dev/null || true
+          echo "=== public url ==="; cat .runtime/public-url 2>/dev/null || true
+
+      - name: آپلود وضعیت
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-runner-status
+          path: |
+            .runtime/public-url
+            .runtime/public-host
+            runner.log
+            panel.log
+            tunnel.log
+          if-no-files-found: ignore
+          retention-days: 3

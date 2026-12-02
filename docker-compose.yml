@@ -1,10 +1,29 @@
 services:
   panel:
-    image: ghcr.io/USER/REPO:latest   # بعد از پوش، با ایمیج خودت جایگزین کن
+    image: ghcr.io/morymahrad-hue/config-panel:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: config-panel
     restart: always
     ports:
       - "3000:3000"   # پنل ادمین
       - "8443:8443"   # هسته Xray (کانفیگ‌ها)
+    environment:
+      ADMIN_PASS: ${ADMIN_PASS:-}
+      ADMIN_PASS_SHA256: ${ADMIN_PASS_SHA256:-}
+      ADMIN_PASS_FORCE: ${ADMIN_PASS_FORCE:-}
+      PORT: 3000
+      XRAY_PORT: 8443
+      BACKUP_REPO: ${BACKUP_REPO:-}
+      BACKUP_TOKEN: ${BACKUP_TOKEN:-}
+      BACKUP_PATH: ${BACKUP_PATH:-db.json}
+      BACKUP_BRANCH: ${BACKUP_BRANCH:-main}
     volumes:
       - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

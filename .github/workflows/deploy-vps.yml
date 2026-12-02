@@ -1,4 +1,5 @@
 name: Deploy to VPS
+
 on:
   workflow_dispatch:
   workflow_run:
@@ -6,12 +7,29 @@ on:
     types: [completed]
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' ||
+          (github.event.workflow_run.conclusion == 'success' &&
+           vars.VPS_ENABLED == 'true') }}
     runs-on: ubuntu-latest
     steps:
+      - name: بررسی Secrets
+        id: check
+        run: |
+          if [ -z "${{ secrets.VPS_HOST }}" ] || [ -z "${{ secrets.VPS_USER }}" ] || [ -z "${{ secrets.VPS_SSH_KEY }}" ]; then
+            echo "VPS_HOST/VPS_USER/VPS_SSH_KEY تنظیم نشده؛ این اجرا رد می‌شود."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: دیپلوی روی سرور با SSH
+        if: steps.check.outputs.skip == 'false'
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.VPS_HOST }}
@@ -31,6 +49,8 @@ jobs:
                 ports:
                   - "3000:3000"
                   - "8443:8443"
+                environment:
+                  ADMIN_PASS: ${ADMIN_PASS:-admin1234}
                 volumes:
                   - ./data:/app/data
             EOF

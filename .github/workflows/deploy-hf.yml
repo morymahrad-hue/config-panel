@@ -1,18 +1,34 @@
 name: Deploy to Hugging Face Space (دائمی ۲۴/۷)
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    if: ${{ vars.HF_ENABLED == 'true' || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      - name: بررسی Secrets
+        id: check
+        run: |
+          if [ -z "${{ secrets.HF_TOKEN }}" ] || [ -z "${{ secrets.HF_SPACE }}" ]; then
+            echo "HF_TOKEN یا HF_SPACE تنظیم نشده؛ این اجرا رد می‌شود."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: ساخت اسپیس (اگر وجود ندارد)
+        if: steps.check.outputs.skip == 'false'
         run: |
           SPACE="${{ secrets.HF_SPACE }}"
           RESP=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${{ secrets.HF_TOKEN }}" \
@@ -29,6 +45,7 @@ jobs:
           fi
 
       - name: پوش به Hugging Face Space
+        if: steps.check.outputs.skip == 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

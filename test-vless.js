@@ -10,7 +10,7 @@ const XPORT = Number(process.env.XRAY_PORT || 8443);
 const MODE = process.env.TARGET || 'local'; // local | public
 
 let db;
-try { db = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'db.json'), 'utf8')); }
+try { db = JSON.parse(fs.readFileSync(path.join(process.env.DATA_DIR || path.join(__dirname, 'data'), 'db.json'), 'utf8')); }
 catch (e) { console.log('SKIP: db.json نیست'); process.exit(0); }
 
 const ib = db.inbounds.find(i => i.enabled && i.protocol === 'vless');

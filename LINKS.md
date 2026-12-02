@@ -1,39 +1,49 @@
-# 🔗 لینک دائمی — پنل کانفیگ ساز
+# 🔗 لینک‌های پنل کانفیگ ساز
 
-## 🖥 پنل (لینک ثابت — عوض نمی‌شود)
+## وضعیت انتشار
+
+- صفحه وضعیت دائمی GitHub Pages:
+  **https://morymahrad-hue.github.io/config-panel/**
+- ریپو:
+  **https://github.com/morymahrad-hue/config-panel**
+- ایمیج دائمی GHCR:
+  **ghcr.io/morymahrad-hue/config-panel:latest**
+- Actions:
+  **https://github.com/morymahrad-hue/config-panel/actions**
+
+## 🖥 پنل زنده
+
+آدرس پنل به‌صورت خودکار از وضعیت آخرین اجرای **Panel Runner** خوانده می‌شود.
+آدرس فعلی/پشتیبان:
 
 **https://mahradpanel.loca.lt**
 
-ورود: `admin` / `admin1234` ← از ⚙️ تنظیمات عوضش کن
+ورود: `admin` و رمز تعریف‌شده در `ADMIN_PASS` (در حالت بدون Secret: `admin1234` — فوراً تغییر دهید).
 
-## 📱 سابسکریپشن کاربر mahrad
+> **نکته:** Runnerهای GitHub Actions موقتی هستند. برای لینک کاملاً ثابت و پایدار، از هاست رزروشده در Serveo یا VPS با دامنه اختصاصی استفاده کنید. صفحه GitHub Pages فقط وضعیت و لینک را نشان می‌دهد و خود پنل Node.js/Xray را اجرا نمی‌کند.
 
-```
-https://mahradpanel.loca.lt/s/51141e5d79ef15fe774b14c2
-```
-
-## ⚡ کانفیگ مستقیم VLESS (تست‌شده ✓)
-
-```
-vless://e026f782-c9ca-4c88-bd3f-7313a9fbd43d@mahradpanel.loca.lt:443?encryption=none&security=tls&sni=mahradpanel.loca.lt&fp=chrome&type=ws&host=mahradpanel.loca.lt&path=%2Fmainws#mahrad | Main VLESS
-```
-
----
-
-## 🛠 معماری دائمی
+## 🛠 معماری انتشار
 
 | جزء | نقش |
 |---|---|
-| GitHub Actions «Panel Runner» | هر ۶ ساعت رانر جدید → پنل ۲۴/۷ روشن (رایگان روی ریپوی عمومی) |
-| localtunnel `mahradpanel` | ساب‌دامنه‌ی ثابت — هر رانر همان URL را می‌گیرد |
-| ریپوی خصوصی `panel-db` | بکاپ خودکار هر ۵ دقیقه + بازیابی با هر راه‌اندازی |
-| نگه‌بان داخل ورک‌فلو | هر ۱ دقیقه: پنل مرده = استارت، تونل مرده = وصل مجدد |
+| GitHub Actions «Panel Runner» | اجرای پنل و Xray هر ۶ ساعت روی runner تازه |
+| Serveo | تونل SSH با هاست رزروشده (نیازمند `SERVEO_SSH_KEY`) |
+| localtunnel | تونل پشتیبان در صورت نبود کلید Serveo |
+| نگه‌بان `scripts/run-tunnel.sh` | بررسی سلامت پنل و تونل و اتصال مجدد |
+| GHCR | ایمیج دائمی `linux/amd64` و `linux/arm64` |
+| GitHub Pages | صفحه وضعیت دائمی و لینک پنل |
+| `BACKUP_REPO` / `BACKUP_TOKEN` | بکاپ خودکار دیتابیس هر ۵ دقیقه و بازیابی هنگام شروع |
 
-## 📦 ریپوها
+## 📦 دیپلوی دائمی پیشنهادی
 
-- پنل: https://github.com/morymahrad-hue/config-panel
-- بکاپ دیتابیس (خصوصی): https://github.com/morymahrad-hue/panel-db
+برای پایداری واقعی، یک VPS با داکر و HTTPS بهترین گزینه است:
 
-## 🔐 نکته‌ی توکن
+```bash
+bash install.sh ghcr.io/morymahrad-hue/config-panel:latest
+```
 
-توکن `ghp_...` فعلی **را Revoke نکن** — موتور بکاپ خودکار است. اگر روزی خواستی عوضش کنی: توکن جدید بساز → Settings → Secrets → Actions → `BACKUP_TOKEN` را آپدیت کن → بعد توکن قبلی را حذف کن.
+یا با GitHub Actions و Secrets با نام‌های `VPS_HOST`، `VPS_USER`، `VPS_SSH_KEY` و متغیر `VPS_ENABLED=true`.
+
+## 🔐 امنیت
+
+توکن GitHub و رمزها را داخل ریپو قرار ندهید. توکنی که در گفت‌وگو یا جای عمومی افشا شده را باطل و دوباره بسازید.
