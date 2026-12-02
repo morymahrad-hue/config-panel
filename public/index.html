@@ -151,7 +151,7 @@ tr:hover td{background:rgba(91,124,250,.05)}
     <input id="lpass" type="password" autocomplete="current-password" placeholder="••••••••">
     <button id="lbtn" class="btn primary w100">ورود به پنل</button>
     <div id="lerr" class="err"></div>
-    <div class="hint">🔑 ورود پیش‌فرض: <b>admin</b> / <b>admin1234</b> — بعد از ورود از بخش تنظیمات رمز را عوض کنید.</div>
+    <div class="hint" id="lhint">🔑 نام کاربری پیش‌فرض <b>admin</b> است. اگر رمز پیش‌فرض (admin1234) هنوز فعال است، همان را وارد کنید و سپس از تنظیمات عوضش کنید.</div>
   </div>
 </div>
 
@@ -756,6 +756,19 @@ document.addEventListener('click', async e => {
 });
 
 /* ================= ورود / خروج ================= */
+async function loadLoginHint() {
+  const hint = $('#lhint');
+  if (!hint) return;
+  try {
+    const r = await fetch('/api/login-info', { cache: 'no-store' });
+    const info = await r.json();
+    hint.innerHTML = info.defaultPassword
+      ? '⚠️ رمز پیش‌فرض <b>admin1234</b> فعال است — وارد شوید و همین اول از <b>تنظیمات</b> رمز را عوض کنید.'
+      : '🔑 نام کاربری <b>' + esc(info.user || 'admin') + '</b> — رمز از سوی مدیر سامانه تعیین شده است.';
+  } catch (e) {
+    hint.innerHTML = '🔑 نام کاربری پیش‌فرض <b>admin</b> است.';
+  }
+}
 async function tryBoot() {
   try {
     const me = await api('/api/me');
@@ -789,6 +802,7 @@ $('#logoutBtn').addEventListener('click', async () => {
   $('#app').classList.add('hidden');
   $('#login').classList.remove('hidden');
 });
+loadLoginHint();
 tryBoot();
 </script>
 </body>

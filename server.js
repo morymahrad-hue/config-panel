@@ -543,6 +543,13 @@ route('GET', '/api/me', ctx => sendJSON(ctx.res, 200, {
   version: VERSION
 }));
 
+// عمومی و بدون داده حساس: صفحه ورود با آن هشدار «رمز پیش‌فرض» را نشان می‌دهد
+route('GET', '/api/login-info', ctx => sendJSON(ctx.res, 200, {
+  user: db.settings.adminUser,
+  title: db.settings.panelTitle,
+  defaultPassword: db.settings.adminPass === sha256('admin1234')
+}, { 'Cache-Control': 'no-store' }), { noauth: true });
+
 route('GET', '/api/stats', ctx => {
   const act = db.users.filter(activeUser);
   let cfgs = 0;
