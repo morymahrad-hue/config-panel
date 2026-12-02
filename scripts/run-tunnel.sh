@@ -440,12 +440,14 @@ trap 'log "دریافت سیگنال توقف"; kill_tunnel; exit 0' INT TERM
 start_panel || exit 1
 
 while true; do
-  # localtunnel با ساب‌دامنه ثابت اول است: آدرس پنل همیشه https://mahradpanel.loca.lt می‌ماند.
-  if try_localtunnel; then
+  # ترتیب بر اساس آزمون واقعی از شبکه گیت‌هاب:
+  #   Cloudflare → 200 ، localtunnel → 502 ، Serveo/localhost.run → در دسترس نیست
+  # اولویت با تونلی است که واقعاً سرویس می‌دهد.
+  if try_cloudflare; then
+    monitor_tunnel "$(cat "$TUNNEL_PID")" || true
+  elif try_localtunnel; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_serveo; then
-    monitor_tunnel "$(cat "$TUNNEL_PID")" || true
-  elif try_cloudflare; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_localhost_run; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true

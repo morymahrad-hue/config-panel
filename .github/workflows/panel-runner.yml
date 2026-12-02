@@ -76,7 +76,8 @@ jobs:
           nohup bash scripts/run-tunnel.sh > runner.log 2>&1 &
           echo $! > runner.pid
           echo "منتظر برقراری تونل..."
-          for i in $(seq 1 120); do
+          # هر تونل قبل از انتشار باید پاسخ 200 بدهد؛ برای همین زمان بیشتری صبر می‌کنیم.
+          for i in $(seq 1 300); do
             if [ -s .runtime/public-url ]; then break; fi
             if ! kill -0 "$(cat runner.pid)" 2>/dev/null; then break; fi
             sleep 1
