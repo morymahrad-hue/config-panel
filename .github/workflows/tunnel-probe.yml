@@ -8,7 +8,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  statuses: write
 
 jobs:
   probe:
@@ -75,42 +76,20 @@ jobs:
             fi
           fi
 
-      - name: ذخیره نتیجه در شاخه tunnel-probe
+      - name: ثبت نتیجه در commit status
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node - <<'NODE'
-          const token = process.env.GH_TOKEN;
-          const repo = process.env.GITHUB_REPOSITORY;
-          const branch = 'tunnel-probe';
-          const payload = {
-            checkedAt: new Date().toISOString(),
-            localtunnel: { url: process.env.URL || '', health: process.env.health_http || '' },
-            cloudflare: { url: process.env.CF_URL || '', health: process.env.CF_CODE || '' }
-          };
-          const api = `https://api.github.com/repos/${repo}/contents/panel-status.json`;
-          const headers = {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'User-Agent': 'tunnel-probe'
-          };
-          (async () => {
-            const cur = await fetch(`${api}?ref=${branch}`, { headers });
-            let sha;
-            if (cur.ok) sha = (await cur.json()).sha;
-            const body = {
-              message: 'probe result',
-              content: Buffer.from(JSON.stringify(payload, null, 2) + '\n').toString('base64'),
-              branch
-            };
-            if (sha) body.sha = sha;
-            const res = await fetch(api, {
-              method: 'PUT',
-              headers: { ...headers, 'Content-Type': 'application/json' },
-              body: JSON.stringify(body)
-            });
-            console.log('publish status:', res.status);
-            console.log(JSON.stringify(payload, null, 2));
-          })();
-          NODE
+          DESC_LT="lt:"$([ -n "${URL:-}" ] && echo "${URL#https://}")" h=${health_http:-none}"
+          DESC_CF="cf:"$([ -n "${CF_URL:-}" ] && echo "${CF_URL#https://}")" h=${CF_CODE:-none}"
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+            -f state=success -f context=probe-lt \
+            -f description="${DESC_LT:0:130}" \
+            -f target_url="${URL:-https://github.com}" >/dev/null || true
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+            -f state=success -f context=probe-cf \
+            -f description="${DESC_CF:0:130}" \
+            -f target_url="${CF_URL:-https://github.com}" >/dev/null || true
+          echo "LT=$DESC_LT"
+          echo "CF=$DESC_CF"
