@@ -1,39 +1,46 @@
 # 🔗 لینک‌های فعال — پنل کانفیگ ساز
 
-> ✅ تست اتصال واقعی از اینترنت عمومی پاس شد: VLESS+WS+TLS تا example.com (HTTP 200)
-> دامنه‌ی اصلی: serveo (جایگزین trycloudflare فیلترشده در ایران)
+> ✅ **تست اتصال واقعی VLESS+WS+TLS از روی دامنه‌ی گیت‌هاب پاس شد** (HTTP 200 از داخل تونل تا example.com)
 
 ---
 
-## 🖥 لینک پنل (اصلی)
+## 🖥 لینک پنل — دامنه‌ی گیت‌هاب (Codespaces)
 
-**https://4b026d959d8c5f0d-34-127-105-37.serveousercontent.com**
+**https://improved-potato-p7p79rxxrwvxcrqw-3000.app.github.dev**
 
 ورود: `admin` / `admin1234` (فوراً از ⚙️ تنظیمات عوضش کن)
 
-> ⚠️ اولین بازدید در مرورگر ممکن است صفحه‌ی هشدار رایگان serveo نشان داده شود — Continue بزن.
-
-## 🖥 لینک پنل (پشتیبان — خارج از ایران)
-
-**https://continues-mariah-knowledgestorm-thunder.trycloudflare.com**
-
----
-
-## 📱 سابسکریپشن (در کلاینت VPN → Subscription)
+## 📱 سابسکریپشن (v2rayNG / Streisand / v2rayN)
 
 ```
-https://4b026d959d8c5f0d-34-127-105-37.serveousercontent.com/s/6db5152c4ebcde5082f9a638
+https://improved-potato-p7p79rxxrwvxcrqw-3000.app.github.dev/s/b7698486d86929e93b8afe79
 ```
 
 ## ⚡ کانفیگ مستقیم VLESS
 
 ```
-vless://c597546e-bf6b-4ed8-9240-92be5debcf5e@4b026d959d8c5f0d-34-127-105-37.serveousercontent.com:443?encryption=none&security=tls&sni=4b026d959d8c5f0d-34-127-105-37.serveousercontent.com&fp=chrome&type=ws&host=4b026d959d8c5f0d-34-127-105-37.serveousercontent.com&path=%2Fmainws#testuser | Main VLESS
+vless://3e9ca2d5-632c-40d9-b16d-84d648cd2cfb@improved-potato-p7p79rxxrwvxcrqw-3000.app.github.dev:443?encryption=none&security=tls&sni=improved-potato-p7p79rxxrwvxcrqw-3000.app.github.dev&fp=chrome&type=ws&host=improved-potato-p7p79rxxrwvxcrqw-3000.app.github.dev&path=%2Fmainws#testuser | Main VLESS
 ```
-
-- Clash: `.../s/6db5152c4ebcde5082f9a638/clash`
-- sing-box: `.../s/6db5152c4ebcde5082f9a638/singbox`
 
 ---
 
-⏳ تونل‌ها موقتی‌اند (بدون اکانت) و تا باز بودن این نشست زنده‌اند. برای دائمی: push ریپو به GitHub (PUSH-GUIDE.md) یا ارسال HF_TOKEN برای دیپلوی Hugging Face.
+## ⏰ نکته‌ی مهم Codespaces
+
+- کداسپیس بعد از **۳۰ دقیقه بی‌کاری** خودش خاموش می‌شود (پیش‌فرض گیت‌هاب).
+- برای افزایش: **github.com/settings/codespaces** ← Default idle timeout ← تا ۲۴۰ دقیقه
+- بعد از هر خاموش/روشن، **همین URL برمی‌گردد** و پنل خودکار دوباره بالا می‌آید (postStart).
+- پنل روی دامنه `app.github.dev` است — این دامنه معمولاً از ایران باز می‌شود.
+
+## 🧪 تست‌شده
+
+| تست | نتیجه |
+|---|---|
+| سلامت پنل از دامنه گیت‌هاب | ✅ HTTP 200 |
+| هندشیک WebSocket | ✅ 101 |
+| احراز هویت VLESS | ✅ |
+| خروجی HTTP از داخل تونل (example.com) | ✅ 200 |
+| سابسکریپشن Base64 | ✅ |
+
+## 📦 ریپو
+
+https://github.com/morymahrad-hue/config-panel — شامل ۴ ورک‌فلوی Actions (CI ✓ / Docker→GHCR / Deploy VPS / Deploy HF) برای دیپلوی دائمی.

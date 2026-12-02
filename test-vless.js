@@ -20,7 +20,8 @@ if (!u) { console.log('SKIP: کاربر فعالی نیست'); process.exit(0); 
 const cfg = u.configs.find(c => c.inboundId === ib.id);
 if (!cfg) { console.log('SKIP: کانفیگ کاربر یافت نشد'); process.exit(0); }
 
-const uuidHex = cfg.secret.replace(/-/g, '');
+// UUID را می‌توان از متغیر محیطی override کرد (مثلاً برای تست یک سرور دیگر)
+const uuidHex = (process.env.UUID || cfg.secret).replace(/-/g, '');
 const uuidBuf = Buffer.from(uuidHex, 'hex');
 
 // هدر VLESS: ver | uuid(16 بایت، بدون طول) | addonLen | cmd | port | addrType | addr
