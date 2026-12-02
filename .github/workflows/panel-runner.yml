@@ -132,39 +132,9 @@ jobs:
       - name: انتشار آدرس زنده در Pages
         if: always()
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-        run: |
-          node - <<'NODE'
-          const fs = require('fs');
-          let host = '';
-          try { host = fs.readFileSync('.runtime/public-host', 'utf8').trim(); } catch (e) {}
-          if (!host) { console.log('هاست عمومی پیدا نشد؛ فایل وضعیت به‌روز نمی‌شود'); process.exit(0); }
-          const repo = process.env.REPO, token = process.env.GH_TOKEN;
-          const api = `https://api.github.com/repos/${repo}/contents/panel-status.json`;
-          const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'config-panel' };
-          const body = {
-            message: `status: ${host}`,
-            content: Buffer.from(JSON.stringify({
-              panelUrl: `https://${host}`,
-              panelName: 'پنل کانفیگ ساز',
-              updatedAt: new Date().toISOString(),
-              source: 'panel-runner'
-            }, null, 2) + '\n').toString('base64'),
-            branch: 'panel-status'
-          };
-          (async () => {
-            const r = await fetch(`${api}?ref=panel-status`, { headers });
-            if (r.ok) body.sha = (await r.json()).sha;
-            const p = await fetch(api, {
-              method: 'PUT',
-              headers: { ...headers, 'Content-Type': 'application/json' },
-              body: JSON.stringify(body)
-            });
-            if (p.ok) console.log(`وضعیت در شاخه panel-status ذخیره شد: https://${host}`);
-            else console.log(`ذخیره وضعیت ناموفق بود: HTTP ${p.status}`);
-          })().catch(e => console.log('ذخیره وضعیت ناموفق بود: ' + e.message));
-          NODE
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/publish-status.mjs
 
       - name: آپلود وضعیت
         if: always()
