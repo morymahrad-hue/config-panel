@@ -1,16 +1,8 @@
----
-title: Config Panel
-emoji: 🛰️
-colorFrom: indigo
-colorTo: cyan
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # 🛰️ پنل کانفیگ ساز
 
 پنل مدیریت کامل و فارسی برای ساخت و توزیع **کانفیگ‌های واقعی** با هسته **Xray** — شامل VLESS، VMess، Trojan و Shadowsocks، سابسکریپشن استاندارد، خروجی Clash و sing-box، QR و پنل ادمین RTL.
+
+> این پروژه فقط یک سایت استاتیک نیست؛ بک‌اند Node.js و هسته Xray دارد. بنابراین **GitHub Pages فقط صفحه وضعیت را میزبانی می‌کند** و پنل از طریق GitHub Actions، Docker/GHCR، VPS یا Hugging Face اجرا می‌شود.
 
 ## ✨ امکانات
 
@@ -23,82 +15,128 @@ pinned: false
   - `/s/<token>/clash` — YAML آماده برای Clash Meta / Mihomo
   - `/s/<token>/singbox` — JSON آماده برای sing-box / SFI / SFA
   - `/s/<token>/links` — لینک‌های خام
+  - `/s/<token>/info` — اطلاعات کاربر
   - هدرهای استاندارد `subscription-userinfo` و `profile-title`
 - **QR** برای همه کانفیگ‌ها و سابسکریپشن
 - **سرورهای خارجی**: هاست/پورت/SNI سرور واقعی خودت را ثبت کن و اینباندها را وصل کن
 - وضعیت و لاگ هسته Xray، ری‌استارت از پنل، دانلود `xray-config.json`
-- بدون هیچ وابستگی خارجی — فقط Node.js خالص (حتی npm لازم نیست)
+- بکاپ و بازیابی خودکار دیتابیس روی GitHub
+- بدون وابستگی runtime خارجی — فقط Node.js خالص
 
 ## 🚀 اجرای سریع (محلی)
 
 ```bash
 node server.js
+# یا
+npm start
+
 # پنل:  http://localhost:3000
 # ورود: admin / admin1234  ← بلافاصله عوضش کن
+```
+
+برای تغییر رمز ادمین از طریق محیط:
+
+```bash
+ADMIN_PASS='یک-رمز-قوی' node server.js
 ```
 
 برای کانفیگ واقعی محلی، باینری Xray را در پوشه `xray/` بگذار (در داکر خودکار انجام می‌شود):
 
 ```bash
+mkdir -p xray
 curl -fsSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
-unzip -o /tmp/xray.zip xray -d xray && chmod +x xray/xray
+unzip -o /tmp/xray.zip xray geoip.dat geosite.dat -d xray
+chmod +x xray/xray
 ```
 
 ## 🐳 داکر
 
 ```bash
+# اجرای مستقیم از GHCR
 docker compose up -d
+
+# یا بیلد محلی
+docker compose up -d --build
 ```
 
-## ☁️ دیپلوی با GitHub Actions
+ایمیج عمومی:
 
-### ۱) ساخت ریپو و پوش
-
-```bash
-cd config-panel
-git init -b main
-git add -A
-git commit -m "پنل کانفیگ ساز"
-git remote add origin https://github.com/<USERNAME>/<REPO>.git
-git push -u origin main
+```text
+ghcr.io/morymahrad-hue/config-panel:latest
+ghcr.io/morymahrad-hue/config-panel:v1.1.0
 ```
 
-### ۲) ورک‌فلوها
+## ☁️ انتشار دائمی با GitHub Actions
+
+ورک‌فلوها:
 
 | Workflow | فایل | کاری که می‌کند |
 |---|---|---|
-| CI | `ci.yml` | تست سینتکس + اجرا + چک سلامت و لاگین |
-| Build & Publish Docker | `docker-publish.yml` | بیلد ایمیج (شامل هسته Xray) و پوش به GHCR |
-| Deploy to VPS | `deploy-vps.yml` | SSH به سرور، pull ایمیج و آپدیت خودکار |
-| Deploy to Hugging Face | `deploy-hf.yml` | پوش ریپو به اسپیس رایگان HF (Docker) |
+| CI | `ci.yml` | تست سینتکس، اجرا، لاگین امن و Docker build |
+| Build & Publish Docker | `docker-publish.yml` | بیلد چندمعماری و پوش به GHCR |
+| Panel Runner | `panel-runner.yml` | اجرای پنل و Xray روی runner و انتشار با Serveo/localtunnel |
+| GitHub Pages | `index.html` + `pages/` | انتشار صفحه وضعیت روی GitHub Pages (legacy Pages از ریشه main) |
+| Deploy to VPS | `deploy-vps.yml` | دیپلوی خودکار ایمیج روی سرور با SSH |
+| Deploy to Hugging Face | `deploy-hf.yml` | انتشار روی HF Space با SDK داکر |
 
-### ۳) Secrets موردنیاز
+### انتشار سریع با Serveo
 
-**دیپلوی روی VPS (شخصی):**
+1. وارد [console.serveo.net](https://console.serveo.net) شوید و **Sign in with GitHub** را بزنید.
+2. یک کلید SSH Ed25519 بسازید:
+   ```bash
+   ssh-keygen -t ed25519 -C "config-panel-serveo" -f serveo_ed25519
+   ```
+3. محتوای `serveo_ed25519.pub` را در بخش SSH Keys کنسول Serveo ثبت کنید.
+4. در GitHub → Settings → Secrets and variables → Actions این Secretها را بسازید:
+
+   | Secret | مقدار |
+   |---|---|
+| `ADMIN_PASS` | رمز قوی ادمین پنل (اختیاری؛ در نبود آن از `ADMIN_PASS_SHA256` داخل workflow استفاده می‌شود) |
+| `ADMIN_PASS_SHA256` | جایگزین امن‌تر: هش SHA-256 رمز ادمین (اختیاری) |
+| `SERVEO_SSH_KEY` | محتوای کامل فایل خصوصی `serveo_ed25519` |
+   | `SERVEO_HOST` | نام هاست رزروشده؛ پیش‌فرض `mahradpanel` |
+   | `LT_SUBDOMAIN` | ساب‌دامنه localtunnel؛ پیش‌فرض `mahradpanel` |
+
+5. از تب Actions، ورک‌فلوی **Panel Runner** را اجرا کنید.
+
+اگر `SERVEO_SSH_KEY` تنظیم نشده باشد، Runner به‌ترتیب از **localtunnel** و **localhost.run** استفاده می‌کند. برای دیدن آدرس زنده، صفحه GitHub Pages ریپو یا لاگ Actions را ببینید.
+
+### پشتیبان‌گیری دیتابیس
+
+| Secret | مقدار |
+|---|---|
+| `BACKUP_REPO` | مثل `username/panel-db`؛ ترجیحاً خصوصی |
+| `BACKUP_TOKEN` | توکن GitHub با دسترسی خواندن/نوشتن محتوا |
+
+پنل هر ۵ دقیقه دیتابیس را بکاپ می‌گیرد و هنگام راه‌اندازی بازیابی می‌کند.
+
+### دیپلوی روی VPS
 
 | Secret | مقدار |
 |---|---|
 | `VPS_HOST` | آی‌پی یا دامنه سرور |
 | `VPS_USER` | کاربر SSH (معمولاً root) |
-| `VPS_SSH_KEY` | کلید خصوصی SSH (`cat ~/.ssh/id_ed25519`) |
+| `VPS_SSH_KEY` | کلید خصوصی SSH |
 | `VPS_PORT` | پورت SSH (اختیاری — پیش‌فرض 22) |
 | `VPS_GHCR_TOKEN` | توکن GHCR اگر پکیج خصوصی است (اختیاری) |
 
-> اگر پکیج خصوصی است، در GitHub → Packages → پکیج ایمیج → Package settings → Change visibility → Public کن تا سرور بدون لاگین pull کند.
+سپس Variable با نام `VPS_ENABLED=true` بسازید و ورک‌فلوی **Deploy to VPS** را اجرا کنید.
 
-**دیپلوی رایگان روی Hugging Face:**
+> برای pull بدون لاگین، پکیج GHCR را Public کنید یا `VPS_GHCR_TOKEN` را تنظیم کنید.
+
+### دیپلوی رایگان روی Hugging Face
 
 | Secret | مقدار |
 |---|---|
 | `HF_TOKEN` | توکن با دسترسی write از huggingface.co/settings/tokens |
-| `HF_SPACE` | `username/space-name` (اسپیس با SDK=Docker بساز) |
+| `HF_SPACE` | `username/space-name` |
 
-بعد از اولین push، از تب Actions می‌توانی همه ورک‌فلوها را دستی (workflow_dispatch) هم اجرا کنی.
+Variable با نام `HF_ENABLED=true` بسازید و ورک‌فلوی **Deploy to Hugging Face** را اجرا کنید.
 
-### ۴) نصب دستی روی VPS (بدون اکشن)
+### نصب دستی روی VPS (بدون اکشن)
 
 ```bash
-bash install.sh ghcr.io/<USERNAME>/<REPO>:latest
+bash install.sh ghcr.io/morymahrad-hue/config-panel:latest
 ```
 
 ## 🖥 اتصال به سرور واقعی
@@ -116,21 +154,25 @@ TARGET=public PUB_HOST=8443-xxxx.e2b.app node test-vless.js   # تست از مس
 
 ## 🔐 امنیت
 
-- رمز پیش‌فرض `admin1234` را فوراً از **تنظیمات** عوض کنید
+- رمز پیش‌فرض `admin1234` را فوراً از **تنظیمات** یا با `ADMIN_PASS` عوض کنید
 - پنل را پشت HTTPS (nginx/caddy/Cloudflare) نگه دارید
 - توکن ساب کلید همه کانفیگ‌های کاربر است؛ با **ریست توکن** بچرخانید
 - پورت SSH سرور را با فایروال محدود کنید و فقط 3000/8443 و 22 را باز بگذارید
+- توکن GitHub و رمزها را در کد commit نکنید؛ از GitHub Secrets استفاده کنید
 
 ## 📁 ساختار
 
-```
+```text
 server.js              ← کل بک‌اند (Node خالص)
 public/index.html      ← پنل ادمین (SPA فارسی RTL)
 public/qr.js           ← مولد QR (MIT)
 test-vless.js          ← تست end-to-end تونل VLESS
+scripts/run-tunnel.sh  ← اجرای پنل + Serveo/localtunnel + نگه‌بان
+pages/                 ← صفحه وضعیت GitHub Pages
+docs/                  ← مستندات و وضعیت انتشار
 xray/                  ← باینری هسته Xray (runtime)
 data/                  ← دیتابیس JSON و کانفیگ Xray (runtime)
-.github/workflows/     ← CI + بیلد داکر + دیپلوی VPS + دیپلوی HF
+.github/workflows/     ← CI + GHCR + Runner + Pages + VPS + HF
 Dockerfile / docker-compose.yml / install.sh
 ```
 

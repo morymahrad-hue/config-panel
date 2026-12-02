@@ -3,7 +3,8 @@
 # استفاده:  bash install.sh ghcr.io/USER/REPO:latest
 set -e
 
-IMAGE="${1:-ghcr.io/USER/REPO:latest}"
+IMAGE="${1:-ghcr.io/morymahrad-hue/config-panel:latest}"
+ADMIN_PASS="${ADMIN_PASS:-admin1234}"
 
 if ! command -v docker >/dev/null 2>&1; then
   echo "==> نصب Docker…"

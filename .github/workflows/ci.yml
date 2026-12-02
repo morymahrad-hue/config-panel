@@ -1,9 +1,13 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   smoke-test:
@@ -19,16 +23,33 @@ jobs:
         run: |
           node --check server.js
           node --check test-vless.js
+          bash -n scripts/run-tunnel.sh
 
       - name: اجرا و تست سلامت پنل
+        env:
+          ADMIN_PASS: ci-test-password
         run: |
-          node server.js &
-          sleep 3
+          node server.js > /tmp/panel-ci.log 2>&1 &
+          for i in $(seq 1 15); do
+            curl -sf http://127.0.0.1:3000/api/health && break
+            sleep 1
+          done
           curl -sf http://127.0.0.1:3000/api/health
           echo "health OK ✓"
-          curl -sf -X POST http://127.0.0.1:3000/api/login \
+          CODE=$(curl -s -o /tmp/login.json -w '%{http_code}' -X POST http://127.0.0.1:3000/api/login \
             -H 'Content-Type: application/json' \
-            -d '{"username":"admin","password":"admin1234"}'
+            -d '{"username":"admin","password":"ci-test-password"}')
+          test "$CODE" = "200"
           echo "login OK ✓"
           curl -sf http://127.0.0.1:3000/ | grep -q "پنل کانفیگ ساز"
           echo "UI OK ✓"
+          if curl -sf -X POST http://127.0.0.1:3000/api/login \
+            -H 'Content-Type: application/json' \
+            -d '{"username":"admin","password":"admin1234"}' | grep -q '"ok":true'; then
+            echo "default password should not work when ADMIN_PASS is set" >&2
+            exit 1
+          fi
+          echo "custom password OK ✓"
+
+      - name: تست Docker build
+        run: docker build -t config-panel:ci .

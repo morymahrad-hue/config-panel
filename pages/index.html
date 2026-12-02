@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل کانفیگ ساز — وضعیت انتشار</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%235b7cfa'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070b14;--card:#111a2e;--line:#1f2c4a;--txt:#e6edf7;--mut:#8ea0bf;--acc:#5b7cfa;--acc2:#22d3ee;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,'Segoe UI',sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#13234a,var(--bg) 55%);color:var(--txt);display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:760px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 24px 70px #0008}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800}.dot{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 20px #5b7cfa}
+.sub{color:var(--mut);line-height:2;margin:10px 0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}.item{background:#0b1224;border:1px solid var(--line);border-radius:14px;padding:16px}.label{color:var(--mut);font-size:12px}.value{font-size:18px;font-weight:700;margin-top:6px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.code{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0b1224;border:1px solid var(--line);padding:12px;border-radius:10px;word-break:break-all;flex:1;min-width:250px;color:#a5c0ff}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:9px 15px;color:var(--txt);text-decoration:none;background:#17233c;font-size:13px}.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#041224;font-weight:700;border:0}.btn:hover{filter:brightness(1.1)}
+.note{font-size:12px;color:var(--mut);line-height:2;margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand"><span class="dot"></span> پنل کانفیگ ساز</div>
+  <div class="sub">وضعیت انتشار خودکار ریپو و آدرس پنل مدیریت کانفیگ‌های Xray.</div>
+  <div class="grid">
+    <div class="item"><div class="label">وضعیت پنل زنده</div><div class="value" id="panelStatus">در حال بررسی…</div></div>
+    <div class="item"><div class="label">آخرین commit</div><div class="value" id="commit">—</div></div>
+    <div class="item"><div class="label">آخرین انتشار</div><div class="value" id="updated">—</div></div>
+  </div>
+  <div class="label">آدرس پنل</div>
+  <div class="row"><div class="code" id="panelUrl">—</div><a class="btn primary" id="openPanel" href="#" target="_blank" rel="noopener">باز کردن پنل</a></div>
+  <div class="row">
+    <a class="btn" href="https://github.com/morymahrad-hue/config-panel" target="_blank" rel="noopener">مشاهده ریپو</a>
+    <a class="btn" href="https://github.com/morymahrad-hue/config-panel/actions" target="_blank" rel="noopener">GitHub Actions</a>
+    <a class="btn" href="https://github.com/morymahrad-hue?tab=packages" target="_blank" rel="noopener">ایمیج GHCR</a>
+  </div>
+  <div class="note" id="note">این صفحه توسط GitHub Pages به‌صورت دائمی منتشر شده است. اگر آدرس پنل زنده تغییر کند، به‌صورت خودکار از روی آخرین اجرای موفق Actions به‌روز می‌شود. ورود پنل با نام کاربری <b>admin</b> و رمز تنظیم‌شده در Secret انجام می‌شود؛ رمز عمومی پیش‌فرض را فوراً تغییر دهید.</div>
+</main>
+<script>
+const REPO='morymahrad-hue/config-panel';
+const FALLBACK_URL='https://mahradpanel.loca.lt';
+const $=id=>document.getElementById(id);
+const set=(id,text,cls)=>{const e=$(id);e.textContent=text;if(cls)e.className='value '+cls;};
+async function get(url){const r=await fetch(url,{headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);return r.json();}
+function showUrl(url){url=(url||FALLBACK_URL).trim();$('panelUrl').textContent=url;$('openPanel').href=url;checkPanel(url);}
+async function liveUrlFromStatuses(){
+  const data=await get('https://api.github.com/repos/'+REPO+'/commits/main/status');
+  const statuses=data.statuses||[];
+  const hit=statuses.find(s=>s.context==='panel-url'&&s.target_url);
+  return hit?hit.target_url:'';
+}
+async function checkPanel(url){set('panelStatus','در حال بررسی…','warn');try{const c=new AbortController();const t=setTimeout(()=>c.abort(),7000);await fetch(url.replace(/\/$/,'')+'/api/health',{signal:c.signal,mode:'no-cors',cache:'no-store'});clearTimeout(t);set('panelStatus','آنلاین ✓','ok');}catch(e){set('panelStatus','فعلاً در دسترس نیست','bad');}}
+(async()=>{
+  try{
+    const repo=await get('https://api.github.com/repos/'+REPO);
+    $('commit').textContent=(repo.default_branch||'main')+' · '+(repo.pushed_at?new Date(repo.pushed_at).toLocaleString('fa-IR'):'—');
+    $('updated').textContent=repo.updated_at?new Date(repo.updated_at).toLocaleString('fa-IR'):'—';
+    const runs=await get('https://api.github.com/repos/'+REPO+'/actions/workflows/panel-runner.yml/runs?per_page=1&status=in_progress');
+    if(runs.workflow_runs&&runs.workflow_runs.length){$('updated').textContent=new Date(runs.workflow_runs[0].created_at).toLocaleString('fa-IR');}
+    let url=FALLBACK_URL;
+    try{const live=await liveUrlFromStatuses();if(live)url=live;}catch(e){}
+    if(url===FALLBACK_URL){try{const status=await get('https://raw.githubusercontent.com/'+REPO+'/main/docs/panel-status.json');if(status.panelUrl)url=status.panelUrl;}catch(e){}}
+    showUrl(url);
+  }catch(e){$('commit').textContent='—';$('updated').textContent='—';showUrl(FALLBACK_URL);}
+})();
+</script>
+</body>
+</html>

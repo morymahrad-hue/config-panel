@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
-   پنل کانفیگ ساز — نسخه 1.0.0
+   پنل کانفیگ ساز — نسخه 1.1.0
    پنل مدیریت کامل + ساخت کانفیگ واقعی با هسته Xray + سابسکریپشن
    بدون هیچ وابستگی خارجی — فقط Node.js خالص
 ===================================================================== */
@@ -12,20 +12,32 @@ const crypto = require('crypto');
 const os = require('os');
 const { spawn } = require('child_process');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const ROOT = __dirname;
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const XRAY_DIR = path.join(ROOT, 'xray');
-const XRAY_BIN = path.join(XRAY_DIR, 'xray');
+const XRAY_DIR = process.env.XRAY_DIR || path.join(ROOT, 'xray');
+const XRAY_BIN = process.env.XRAY_BIN || path.join(XRAY_DIR, 'xray');
 const XRAY_CONF = path.join(DATA_DIR, 'xray-config.json');
 const PORT = Number(process.env.PORT || 3000);
 const XRAY_PORT = Number(process.env.XRAY_PORT || 8443);
 const PROTOCOLS = ['vless', 'vmess', 'trojan', 'ss'];
+const ADMIN_PASS_ENV = process.env.ADMIN_PASS || '';
+const ADMIN_PASS_SHA256_ENV = String(process.env.ADMIN_PASS_SHA256 || '').trim().toLowerCase();
+const ADMIN_PASS_FORCE = /^(1|true|yes)$/i.test(process.env.ADMIN_PASS_FORCE || '');
+const INTERNAL_TOKEN = process.env.PANEL_INTERNAL_TOKEN || '';
+const PUBLIC_HOST_ENV = process.env.PUBLIC_HOST || '';
+const PANEL_URL_ENV = process.env.PANEL_URL || '';
 
 /* ---------------- ابزارها ---------------- */
 const sha256 = s => crypto.createHash('sha256').update(String(s)).digest('hex');
+
+function initialAdminHash() {
+  if (ADMIN_PASS_ENV) return sha256(ADMIN_PASS_ENV);
+  if (/^[a-f0-9]{64}$/.test(ADMIN_PASS_SHA256_ENV)) return ADMIN_PASS_SHA256_ENV;
+  return sha256('admin1234');
+}
 const rand = n => crypto.randomBytes(n).toString('hex');
 const b64 = s => Buffer.from(String(s), 'utf8').toString('base64');
 const uuid = () => crypto.randomUUID();
@@ -52,10 +64,10 @@ function loadDB() {
       version: VERSION,
       settings: {
         adminUser: 'admin',
-        adminPass: sha256(process.env.ADMIN_PASS || 'admin1234'),
+        adminPass: initialAdminHash(),
         panelTitle: 'پنل کانفیگ ساز',
-        publicHost: '',
-        panelUrl: '',
+        publicHost: PUBLIC_HOST_ENV,
+        panelUrl: PANEL_URL_ENV,
         detectedHost: '',
         createdAt: Date.now()
       },
@@ -69,7 +81,22 @@ function loadDB() {
     saveDB();
     console.log('[db] دیتابیس اولیه ساخته شد');
   }
+  applyEnvOverrides();
   sessions = db.sessions || {};
+}
+
+function applyEnvOverrides() {
+  if (!db || !db.settings) return;
+  // اگر دیتابیس هنوز رمز پیش‌فرض/ناامن دارد، هش محیطی را اعمال کن.
+  // با ADMIN_PASS_FORCE=1 می‌توان رمز محیطی را همیشه تحمیل کرد.
+  const desiredPassHash = ADMIN_PASS_ENV
+    ? sha256(ADMIN_PASS_ENV)
+    : (/^[a-f0-9]{64}$/.test(ADMIN_PASS_SHA256_ENV) ? ADMIN_PASS_SHA256_ENV : '');
+  if (desiredPassHash && (ADMIN_PASS_FORCE || db.settings.adminPass === sha256('admin1234'))) {
+    db.settings.adminPass = desiredPassHash;
+  }
+  if (PUBLIC_HOST_ENV) db.settings.publicHost = PUBLIC_HOST_ENV;
+  if (PANEL_URL_ENV) db.settings.panelUrl = PANEL_URL_ENV;
 }
 
 function genSecret(p) {
@@ -492,7 +519,23 @@ route('POST', '/api/logout', ctx => {
   sendJSON(ctx.res, 200, { ok: true });
 }, { noauth: true });
 
-route('GET', '/api/health', ctx => sendJSON(ctx.res, 200, { ok: true, version: VERSION, time: new Date().toISOString() }), { noauth: true });
+route('GET', '/api/health', ctx => sendJSON(ctx.res, 200, { ok: true, version: VERSION, time: new Date().toISOString() }, { 'Access-Control-Allow-Origin': '*' }), { noauth: true });
+
+route('POST', '/api/internal/public-url', ctx => {
+  if (!INTERNAL_TOKEN) return sendErr(ctx.res, 403, 'internal endpoint disabled');
+  const remote = String(ctx.req.socket.remoteAddress || '');
+  const local = remote === '127.0.0.1' || remote === '::1' || remote === '::ffff:127.0.0.1';
+  if (!local) return sendErr(ctx.res, 403, 'فقط از localhost');
+  if (String(ctx.req.headers['x-internal-token'] || '') !== INTERNAL_TOKEN) {
+    return sendErr(ctx.res, 401, 'توکن داخلی نامعتبر است');
+  }
+  const host = String(ctx.body.host || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  if (!host || !/^[A-Za-z0-9.-]+$/.test(host)) return sendErr(ctx.res, 400, 'هاست نامعتبر است');
+  db.settings.publicHost = host;
+  db.settings.panelUrl = 'https://' + host;
+  saveDB();
+  sendJSON(ctx.res, 200, { ok: true, publicHost: host, panelUrl: db.settings.panelUrl });
+}, { noauth: true });
 
 route('GET', '/api/me', ctx => sendJSON(ctx.res, 200, {
   username: db.settings.adminUser,
@@ -951,6 +994,7 @@ async function restoreFromGitHub() {
     const data = JSON.parse(Buffer.from(j.content, 'base64').toString('utf8'));
     if (data && data.users && data.settings && Array.isArray(data.inbounds)) {
       db = data;
+      applyEnvOverrides();
       sessions = db.sessions || {};
       backupSha = j.sha;
       lastBackupHash = sha256(JSON.stringify(db));
@@ -1020,7 +1064,7 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log('==============================================');
   console.log('  پنل کانفیگ ساز v' + VERSION);
   console.log('  پنل:  http://0.0.0.0:' + PORT);
-  console.log('  ورود: admin / admin1234  (بعد از ورود عوض کنید!)');
+  console.log('  ورود: ' + ((ADMIN_PASS_ENV || /^[a-f0-9]{64}$/.test(ADMIN_PASS_SHA256_ENV)) ? 'admin / (از ADMIN_PASS یا ADMIN_PASS_SHA256)' : 'admin / admin1234 (بعد از ورود عوض کنید!)'));
   console.log('  Xray: ' + (fs.existsSync(XRAY_BIN) ? ('پورت ' + XRAY_PORT) : 'نصب نشده'));
   console.log('==============================================');
 });
