@@ -319,6 +319,36 @@ try_localtunnel() {
   return 0
 }
 
+# تونل نام‌دار Cloudflare: آدرس ثابت روی دامنه خودتان (نیازمند CF_TUNNEL_TOKEN)
+try_cloudflare_named() {
+  [ -n "${CF_TUNNEL_TOKEN:-}" ] || return 1
+  local host="${CF_TUNNEL_HOST:-}"
+  if [ -z "$host" ]; then
+    log "CF_TUNNEL_TOKEN هست اما CF_TUNNEL_HOST تنظیم نشده"
+    return 1
+  fi
+  local bin
+  bin=$(find_cloudflared) || { log "cloudflared نصب نیست"; return 1; }
+
+  log "اتصال تونل نام‌دار Cloudflare (${host})..."
+  : >"$TUNNEL_LOG"
+  nohup "$bin" tunnel --no-autoupdate run --token "$CF_TUNNEL_TOKEN" >>"$TUNNEL_LOG" 2>&1 &
+  echo $! >"$TUNNEL_PID"
+
+  if ! wait_public_ok "$host" 12; then
+    log "تونل نام‌دار پاسخ نداد"; tail -12 "$TUNNEL_LOG" || true
+    kill_tunnel
+    return 1
+  fi
+
+  log "تونل نام‌دار متصل شد: https://${host}"
+  set_panel_url "$host" || true
+  printf '%s' "$host" >"$ROOT/.runtime/public-host"
+  printf 'https://%s\n' "$host" >"$ROOT/.runtime/public-url"
+  report_status "https://${host}" success 'پنل کانفیگ ساز — لینک دائمی'
+  return 0
+}
+
 try_cloudflare() {
   log "تلاش برای انتشار با Cloudflare Tunnel (quick tunnel)..."
   local bin host=""
@@ -443,7 +473,9 @@ while true; do
   # ترتیب بر اساس آزمون واقعی از شبکه گیت‌هاب:
   #   Cloudflare → 200 ، localtunnel → 502 ، Serveo/localhost.run → در دسترس نیست
   # اولویت با تونلی است که واقعاً سرویس می‌دهد.
-  if try_cloudflare; then
+  if try_cloudflare_named; then
+    monitor_tunnel "$(cat "$TUNNEL_PID")" || true
+  elif try_cloudflare; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_localtunnel; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true

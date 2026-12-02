@@ -2,9 +2,17 @@ name: Panel Runner (هاست دائمی رایگان)
 
 on:
   workflow_dispatch:
+    inputs:
+      reason:
+        description: 'دلیل اجرای دستی/زنجیره‌ای (اختیاری)'
+        required: false
+        default: 'manual'
   schedule:
-    # هر ۶ ساعت؛ هر اجرا حداکثر ۶ ساعت رانر را نگه می‌دارد.
-    - cron: '0 */6 * * *'
+    # سه بار در روز (۰۱:۱۷، ۰۹:۱۷، ۱۷:۱۷ UTC). GitHub اجرای زمان‌بندی‌شده را
+    # گاهی با تأخیر زیاد یا اصلاً اجرا می‌کند؛ برای همین هر اجرا ~۵ ساعت و ۴۰
+    # دقیقه زنده می‌ماند تا حتی با تأخیر، بین دو اجرا فاصله نیفتد. ساعت ۱۷:۱۷
+    # همان ۲۰:۴۷ تهران است.
+    - cron: '17 1,9,17 * * *'
 
 concurrency:
   # نام ثابت localtunnel فقط با یک تونل هم‌زمان قابل استفاده است؛ اجرای جدید
@@ -15,6 +23,7 @@ concurrency:
 permissions:
   contents: write   # فقط برای به‌روزرسانی شاخه وضعیت (panel-status)
   statuses: write
+  actions: write    # برای شروع اجرای بعدی (جانشینی خودکار)
 
 jobs:
   host:
@@ -34,6 +43,10 @@ jobs:
       BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
       BACKUP_PATH: ${{ secrets.BACKUP_PATH || 'db.json' }}
       BACKUP_BRANCH: ${{ secrets.BACKUP_BRANCH || 'main' }}
+      # تونل دائمی روی دامنه خودتان (اختیاری اما توصیه‌شده):
+      # CF_TUNNEL_TOKEN از داشبورد Cloudflare Zero Trust و CF_TUNNEL_HOST مثل panel.example.com
+      CF_TUNNEL_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
+      CF_TUNNEL_HOST: ${{ secrets.CF_TUNNEL_HOST }}
       SERVEO_SSH_KEY: ${{ secrets.SERVEO_SSH_KEY }}
       SERVEO_HOST: ${{ secrets.SERVEO_HOST || 'mahradpanel' }}
       SERVEO_USER: ${{ secrets.SERVEO_USER }}
@@ -116,13 +129,14 @@ jobs:
         run: node scripts/publish-status.mjs
 
       - name: نگه‌دارنده رانر
+        id: hold
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
-          # تا نزدیک سقف ۶ ساعت نگه می‌داریم؛ اجرای بعدیِ cron (هر ۶ ساعت)
-          # همین اجرا را کنار می‌زند و آدرس ثابت را از نو می‌گیرد.
-          for i in $(seq 1 355); do
+          # ۳۴۰ دقیقه نگه می‌داریم و سپس خودمان جانشین را شروع می‌کنیم؛
+          # به cron گیت‌هاب تکیه نمی‌کنیم (اجرای زمان‌بندی‌شده قابل اعتماد نیست).
+          for i in $(seq 1 340); do
             sleep 60
             if ! kill -0 "$(cat runner.pid)" 2>/dev/null; then
               echo "runner stopped; restarting it (last logs follow)"
@@ -136,6 +150,21 @@ jobs:
               node scripts/publish-status.mjs || true
             fi
           done
+
+      - name: شروع اجرای بعدی (جانشینی خودکار)
+        if: always() && (success() || cancelled() || steps.hold.outcome == 'success')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # رانر گیت‌هاب حداکثر ۶ ساعت است؛ پیش از پایان، اجرای بعدی را
+          # می‌فرستیم تا تونل به‌صورت زنجیره‌ای و بدون وقفه ادامه پیدا کند.
+          # روی GitHub همیشه فقط یک تونل هم‌زمان مجاز است، پس cancel-in-progress
+          # نسخه جدید، نسخه قدیمی را کنار می‌زند.
+          sleep 5
+          gh workflow run panel-runner.yml --ref main \
+            -f reason="auto-succession from ${GITHUB_RUN_ID}" \
+            && echo "اجرای بعدی ثبت شد" \
+            || echo "ثبت اجرای بعدی ناموفق بود (محدودیت توکن)"
 
       - name: خلاصه
         if: always()
