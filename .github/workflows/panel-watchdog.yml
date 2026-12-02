@@ -1,0 +1,66 @@
+name: Panel Watchdog (نگهبان پنل)
+
+# هر ۳۰ دقیقه آدرسی که منتشر شده را بررسی می‌کند؛ اگر پنل جواب ندهد یا
+# هیچ اجرای فعّالی وجود نداشته باشد، رانر را دوباره شروع می‌کند.
+# این حلقه، جای خالی بین اجراها را می‌بندد و خطاهایی مثل 1033 را کوتاه می‌کند.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: panel-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: بررسی نیاز به اجرای جدید
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          RUNNING=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/panel-runner.yml/runs?per_page=20" \
+            --jq '[.workflow_runs[]|select(.status=="in_progress" or .status=="queued" or .status=="waiting")]|length')
+          echo "runner_active=$RUNNING"
+          [ "$RUNNING" -gt 0 ] && { echo "رانر فعال است؛ کاری لازم نیست"; exit 0; }
+
+          URL=$(curl -fsSL --max-time 20 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/panel-status/panel-status.json?x=$(date +%s)" \
+            | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{console.log(JSON.parse(d).panelUrl||'')}catch(e){console.log('')}})")
+          echo "published=${URL:-none}"
+
+          CODE=000
+          if [ -n "${URL:-}" ]; then
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 \
+              -H 'bypass-tunnel-reminder: 1' -A 'panel-watchdog/1.0' \
+              "${URL%/}/api/health" || true)
+          fi
+          echo "health=$CODE"
+
+          if [ "$CODE" = "200" ]; then
+            echo "پنل سالم است و رانر هم فعال؛ پایان"
+            exit 0
+          fi
+
+          echo "پنل پاسخ نمی‌دهد (health=$CODE) و رانری فعال نیست → شروع اجرای جدید"
+          gh workflow run panel-runner.yml --ref main -f reason="watchdog: health=$CODE" \
+            && echo "اجرای جبرانی ثبت شد" \
+            || echo "ثبت اجرای جبرانی ناموفق بود"
+
+      - name: ثبت نتیجه
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state=success -f context=watchdog \
+            -f description="checked health=${CODE:-?}" \
+            -f target_url="https://github.com/${GITHUB_REPOSITORY}/actions" >/dev/null 2>&1 || true
