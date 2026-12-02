@@ -52,7 +52,7 @@ function loadDB() {
       version: VERSION,
       settings: {
         adminUser: 'admin',
-        adminPass: sha256('admin1234'),
+        adminPass: sha256(process.env.ADMIN_PASS || 'admin1234'),
         panelTitle: 'پنل کانفیگ ساز',
         publicHost: '',
         panelUrl: '',
@@ -922,6 +922,77 @@ server.on('upgrade', (req, clientSocket, head) => {
   upstream.on('close', kill);
 });
 
+/* ---------------- بکاپ/بازیابی خودکار دیتابیس روی گیت‌هاب ----------------
+   متغیرهای محیطی: BACKUP_REPO (user/repo) و BACKUP_TOKEN (توکن با دسترسی repo)
+   با هر ری‌استارت پنل، دیتابیس از ریپوی خصوصی بازیابی و هر ۵ دقیقه ذخیره می‌شود */
+const BACKUP_REPO = process.env.BACKUP_REPO || '';
+const BACKUP_TOKEN = process.env.BACKUP_TOKEN || '';
+const BACKUP_PATH = process.env.BACKUP_PATH || 'db.json';
+const BACKUP_BRANCH = process.env.BACKUP_BRANCH || 'main';
+let backupSha = null;
+let lastBackupHash = '';
+
+function ghApi(path, opts = {}) {
+  return fetch('https://api.github.com' + path, Object.assign({
+    headers: {
+      'Authorization': 'token ' + BACKUP_TOKEN,
+      'Accept': 'application/vnd.github+json',
+      'User-Agent': 'config-panel'
+    }
+  }, opts));
+}
+
+async function restoreFromGitHub() {
+  if (!BACKUP_REPO || !BACKUP_TOKEN) return;
+  try {
+    const r = await ghApi('/repos/' + BACKUP_REPO + '/contents/' + BACKUP_PATH + '?ref=' + BACKUP_BRANCH);
+    if (!r.ok) { pushLog('بازیابی: بکاپی در گیت‌هاب نیست — شروع تازه'); return; }
+    const j = await r.json();
+    const data = JSON.parse(Buffer.from(j.content, 'base64').toString('utf8'));
+    if (data && data.users && data.settings && Array.isArray(data.inbounds)) {
+      db = data;
+      sessions = db.sessions || {};
+      backupSha = j.sha;
+      lastBackupHash = sha256(JSON.stringify(db));
+      pushLog('✅ دیتابیس از بکاپ گیت‌هاب بازیابی شد (' + db.users.length + ' کاربر، ' + db.inbounds.length + ' اینباند)');
+      restartXray();
+    }
+  } catch (e) { pushLog('خطای بازیابی بکاپ: ' + e.message); }
+}
+
+async function backupToGitHub() {
+  if (!BACKUP_REPO || !BACKUP_TOKEN) return;
+  try {
+    const payload = JSON.stringify(db, null, 2);
+    const hash = sha256(payload);
+    if (hash === lastBackupHash) return; // تغییری نکرده
+    const body = {
+      message: 'auto-backup ' + new Date().toISOString(),
+      content: b64(payload),
+      branch: BACKUP_BRANCH
+    };
+    if (!backupSha) {
+      const r = await ghApi('/repos/' + BACKUP_REPO + '/contents/' + BACKUP_PATH + '?ref=' + BACKUP_BRANCH);
+      if (r.ok) backupSha = (await r.json()).sha;
+    }
+    if (backupSha) body.sha = backupSha;
+    const r = await ghApi('/repos/' + BACKUP_REPO + '/contents/' + BACKUP_PATH, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (r.ok) {
+      const j = await r.json();
+      backupSha = j.content && j.content.sha;
+      lastBackupHash = hash;
+      pushLog('💾 بکاپ دیتابیس روی گیت‌هاب ذخیره شد');
+    } else {
+      backupSha = null;
+      pushLog('خطای بکاپ گیت‌هاب: ' + r.status);
+    }
+  } catch (e) { pushLog('خطای بکاپ: ' + e.message); }
+}
+
 /* انقضای خودکار */
 setInterval(() => {
   let changed = false;
@@ -941,7 +1012,9 @@ setInterval(() => {
 }, 30000);
 
 loadDB();
+restoreFromGitHub();
 restartXray();
+setInterval(backupToGitHub, 5 * 60 * 1000);
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log('==============================================');
