@@ -155,6 +155,32 @@ find_cloudflared() {
 
 # آدرس نهاییِ نصب cloudflared در workflow دقیقاً همان جایی است که اینجا جست‌وجو می‌شود.
 
+# تأیید اینکه آدرس عمومی واقعاً سرویس می‌دهد (نه صفحه هشدار و نه 502)
+public_ok() {
+  local host="$1"
+  [ -n "$host" ] || return 1
+  curl -fsS --max-time 12 \
+    -H 'bypass-tunnel-reminder: 1' -A 'config-panel-health/1.0' \
+    "https://${host}/api/health" >/dev/null 2>&1
+}
+
+wait_public_ok() {
+  local host="$1" tries="${2:-6}" i
+  for i in $(seq 1 "$tries"); do
+    public_ok "$host" && return 0
+    sleep 5
+  done
+  return 1
+}
+
+# پاک کردن آدرس قبلی تا صفحه وضعیت هیچ‌وقت لینک مرده نشان ندهد
+clear_public_url() {
+  rm -f "$ROOT/.runtime/public-url" "$ROOT/.runtime/public-host"
+  if [ -n "${STATUS_REPO:-}" ] && [ -n "${STATUS_SHA:-}" ] && [ -n "${GITHUB_TOKEN:-}" ]; then
+    report_status "" pending 'در حال آماده‌سازی تونل جدید' || true
+  fi
+}
+
 kill_tunnel() {
   if [ -f "$TUNNEL_PID" ]; then
     local pid
@@ -216,6 +242,12 @@ try_serveo() {
     return 1
   fi
 
+  if ! wait_public_ok "$host" 6; then
+    log "Serveo آدرس داد اما پاسخ نداد؛ رد می‌شود"
+    kill_tunnel
+    return 1
+  fi
+
   log "Serveo متصل شد: https://${host}"
   set_panel_url "$host" || true
   printf '%s' "$host" >"$ROOT/.runtime/public-host"
@@ -271,6 +303,14 @@ try_localtunnel() {
     return 1
   fi
 
+  # localtunnel آدرس را فوراً می‌دهد اما گاهی چند ثانیه بعد 502 می‌شود؛
+  # فقط تونلی منتشر می‌شود که واقعاً جواب می‌دهد.
+  if ! wait_public_ok "$host" 6; then
+    log "localtunnel آدرس داد اما پاسخ نداد (502)؛ رد می‌شود"
+    kill_tunnel
+    return 1
+  fi
+
   log "localtunnel متصل شد: https://${host}"
   set_panel_url "$host" || true
   printf '%s' "$host" >"$ROOT/.runtime/public-host"
@@ -301,6 +341,12 @@ try_cloudflare() {
 
   if [ -z "$host" ]; then
     log "Cloudflare Tunnel متصل نشد"; tail -10 "$TUNNEL_LOG" || true
+    kill_tunnel
+    return 1
+  fi
+
+  if ! wait_public_ok "$host" 6; then
+    log "Cloudflare Tunnel آدرس داد اما پاسخ نداد؛ رد می‌شود"
     kill_tunnel
     return 1
   fi
@@ -344,6 +390,12 @@ try_localhost_run() {
     return 1
   fi
 
+  if ! wait_public_ok "$host" 6; then
+    log "localhost.run آدرس داد اما پاسخ نداد؛ رد می‌شود"
+    kill_tunnel
+    return 1
+  fi
+
   log "localhost.run متصل شد: https://${host}"
   set_panel_url "$host" || true
   printf '%s' "$host" >"$ROOT/.runtime/public-host"
@@ -367,15 +419,17 @@ monitor_tunnel() {
       return 1
     fi
     if [ -n "$host" ]; then
-      if curl -fsS --max-time 12 \
-        -H 'bypass-tunnel-reminder: 1' -A 'config-panel-health/1.0' \
-        "https://${host}/api/health" >/dev/null 2>&1; then
+      if public_ok "$host"; then
+        if [ "$failures" -gt 0 ]; then log "آدرس عمومی دوباره پاسخ داد"; fi
         failures=0
       else
-        # برخی شبکه‌ها TLS تونل را مسدود می‌کنند؛ فقط پس از چند خطا reconnect کن.
         failures=$((failures + 1))
-        log "آدرس عمومی پاسخ نمی‌دهد (تلاش ${failures}/3)"
-        if [ "$failures" -ge 3 ]; then return 1; fi
+        log "آدرس عمومی پاسخ نمی‌دهد (تلاش ${failures}/2)"
+        if [ "$failures" -ge 2 ]; then
+          log "آدرس مرده پاک می‌شود تا لینک اشتباه منتشر نماند"
+          clear_public_url
+          return 1
+        fi
       fi
     fi
   done
