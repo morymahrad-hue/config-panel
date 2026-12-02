@@ -226,48 +226,34 @@ try_serveo() {
 
 try_localtunnel() {
   log "تلاش برای انتشار با localtunnel..."
-  : >"$TUNNEL_LOG"
-  if [ -n "$LT_SUBDOMAIN" ]; then
-    nohup npx -y localtunnel --port "$PORT" --subdomain "$LT_SUBDOMAIN" >>"$TUNNEL_LOG" 2>&1 &
-  else
-    nohup npx -y localtunnel --port "$PORT" >>"$TUNNEL_LOG" 2>&1 &
-  fi
-  echo $! >"$TUNNEL_PID"
-
   local host=""
-  for _ in $(seq 1 60); do
-    host=$(extract_localtunnel_url)
-    [ -n "$host" ] && break
-    kill -0 "$(cat "$TUNNEL_PID")" 2>/dev/null || break
-    sleep 1
-  done
 
-  # اگر ساب‌دامنه در اختیار دیگری باشد، localtunnel یک نام تصادفی می‌دهد؛
-  # در این حالت دوباره با نام درخواستی تلاش می‌کنیم تا لینک ثابت حفظ شود.
-  if [ -n "$host" ] && [ -n "${LT_SUBDOMAIN:-}" ]; then
-    case "$host" in
-      "${LT_SUBDOMAIN}.loca.lt"|"${LT_SUBDOMAIN}.localtunnel.me") ;;
-      *)
-        log "نام ثابت ${LT_SUBDOMAIN} در دسترس نبود (${host})؛ تلاش مجدد..."
-        kill_tunnel
-        sleep 5
-        : >"$TUNNEL_LOG"
-        nohup npx -y localtunnel --port "$PORT" --subdomain "$LT_SUBDOMAIN" >>"$TUNNEL_LOG" 2>&1 &
-        echo $! >"$TUNNEL_PID"
-        host=""
-        for _ in $(seq 1 45); do
-          host=$(extract_localtunnel_url)
-          [ -n "$host" ] && break
-          kill -0 "$(cat "$TUNNEL_PID")" 2>/dev/null || break
-          sleep 1
-        done
-        ;;
-    esac
-  fi
-
-  if [ -z "$host" ] && [ -n "$LT_SUBDOMAIN" ]; then
-    log "ساب‌دامنه localtunnel در دسترس نبود؛ تلاش با آدرس تصادفی"
-    kill_tunnel
+  # نام ثابت فقط وقتی تبلیغ می‌شود که واقعاً گرفته شده باشد؛
+  # در غیر این صورت کاربر هر ۶ ساعت با لینک مرده روبه‌رو می‌شود.
+  if [ -n "${LT_SUBDOMAIN:-}" ]; then
+    for attempt in 1 2 3; do
+      : >"$TUNNEL_LOG"
+      nohup npx -y localtunnel --port "$PORT" --subdomain "$LT_SUBDOMAIN" >>"$TUNNEL_LOG" 2>&1 &
+      echo $! >"$TUNNEL_PID"
+      host=""
+      for _ in $(seq 1 45); do
+        host=$(extract_localtunnel_url)
+        [ -n "$host" ] && break
+        kill -0 "$(cat "$TUNNEL_PID")" 2>/dev/null || break
+        sleep 1
+      done
+      case "$host" in
+        "${LT_SUBDOMAIN}.loca.lt"|"${LT_SUBDOMAIN}.localtunnel.me") break ;;
+        *) log "تلاش ${attempt}/3: نام ثابت ${LT_SUBDOMAIN} گرفته نشد (${host:-بدون آدرس})"; host="" ;;
+      esac
+      kill_tunnel
+      sleep 5
+    done
+    if [ -z "$host" ]; then
+      log "نام ثابت ${LT_SUBDOMAIN} در دسترس نیست؛ ادامه با گزینه‌های دیگر (Cloudflare/Serveo)"
+      return 1
+    fi
+  else
     : >"$TUNNEL_LOG"
     nohup npx -y localtunnel --port "$PORT" >>"$TUNNEL_LOG" 2>&1 &
     echo $! >"$TUNNEL_PID"
