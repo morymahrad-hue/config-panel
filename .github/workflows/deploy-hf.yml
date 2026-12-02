@@ -1,6 +1,8 @@
-name: Deploy to Hugging Face Space
+name: Deploy to Hugging Face Space (دائمی ۲۴/۷)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   deploy:
@@ -10,6 +12,22 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: ساخت اسپیس (اگر وجود ندارد)
+        run: |
+          SPACE="${{ secrets.HF_SPACE }}"
+          RESP=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${{ secrets.HF_TOKEN }}" \
+            "https://huggingface.co/api/spaces/$SPACE")
+          if [ "$RESP" != "200" ]; then
+            echo "اسپیس وجود ندارد — ساخته می‌شود…"
+            curl -s -X POST "https://huggingface.co/api/spaces" \
+              -H "Authorization: Bearer ${{ secrets.HF_TOKEN }}" \
+              -H "Content-Type: application/json" \
+              -d "{\"name\":\"${SPACE#*/}\",\"sdk\":\"docker\",\"private\":false,\"space_hw\":{\"sku\":\"cpu-basic\"}}"
+            sleep 10
+          else
+            echo "اسپیس موجود است ✓"
+          fi
+
       - name: پوش به Hugging Face Space
         run: |
           git config user.name "github-actions[bot]"
@@ -17,3 +35,4 @@ jobs:
           git remote add hf "https://user:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/${{ secrets.HF_SPACE }}"
           git push -f hf HEAD:main
           echo "=== اسپیس آپدیت شد: https://huggingface.co/spaces/${{ secrets.HF_SPACE }} ==="
+          echo "=== لینک پنل: https://$(echo ${{ secrets.HF_SPACE }} | sed 's|/|-|').hf.space ==="
