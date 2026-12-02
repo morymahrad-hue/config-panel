@@ -32,6 +32,7 @@
     <a class="btn" href="https://github.com/morymahrad-hue/config-panel/actions" target="_blank" rel="noopener">GitHub Actions</a>
     <a class="btn" href="https://github.com/morymahrad-hue?tab=packages" target="_blank" rel="noopener">ایمیج GHCR</a>
   </div>
+  <div class="note" id="fresh"></div>
   <div class="note" id="note">این صفحه توسط GitHub Pages به‌صورت دائمی منتشر شده است. اگر آدرس پنل زنده تغییر کند، به‌صورت خودکار از روی آخرین اجرای موفق Actions به‌روز می‌شود. ورود پنل با نام کاربری <b>admin</b> و رمز تنظیم‌شده در Secret انجام می‌شود؛ رمز عمومی پیش‌فرض را فوراً تغییر دهید.</div>
 </main>
 <script>
@@ -40,7 +41,8 @@ const $=id=>document.getElementById(id);
 const set=(id,text,cls)=>{const e=$(id);e.textContent=text;if(cls)e.className='value '+cls;};
 async function get(url){const r=await fetch(url,{headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);return r.json();}
 function showUnknown(){$('panelUrl').textContent='در انتظار اولین اجرای موفق Runner';$('openPanel').href='#';$('openPanel').removeAttribute('target');set('panelStatus','نامشخص','warn');}
-function showUrl(url){url=(url||'').trim();if(!url)return showUnknown();$('panelUrl').textContent=url;$('openPanel').href=url;$('openPanel').setAttribute('target','_blank');checkPanel(url);}
+function showFresh(iso){const el=$('fresh');if(!el)return;if(!iso){el.textContent='';return;}const mins=Math.round((Date.now()-new Date(iso).getTime())/60000);el.innerHTML=mins<90?'آدرس بالا از آخرین اجرای موفق گرفته شده و سالم است.':'⚠️ آدرس ممکن است قدیمی باشد؛ اگر باز نشد چند دقیقه صبر کنید یا صفحه را دوباره باز کنید.';}
+function showUrl(url,updatedAt){url=(url||'').trim();if(!url)return showUnknown();$('panelUrl').textContent=url;$('openPanel').href=url;$('openPanel').setAttribute('target','_blank');showFresh(updatedAt);checkPanel(url);}
 async function liveUrlFromStatuses(){
   // آخرین وضعیت موفق روی تیپ main
   try{
@@ -67,10 +69,10 @@ async function checkPanel(url){set('panelStatus','در حال بررسی…','wa
     $('updated').textContent=repo.updated_at?new Date(repo.updated_at).toLocaleString('fa-IR'):'—';
     const runs=await get('https://api.github.com/repos/'+REPO+'/actions/workflows/panel-runner.yml/runs?per_page=1&status=in_progress');
     if(runs.workflow_runs&&runs.workflow_runs.length){$('updated').textContent=new Date(runs.workflow_runs[0].created_at).toLocaleString('fa-IR');}
-    let url='';
-    try{const status=await get('https://raw.githubusercontent.com/'+REPO+'/panel-status/panel-status.json?x='+Date.now());if(status&&status.panelUrl)url=status.panelUrl;}catch(e){}
+    let url='', updated='';
+    try{const status=await get('https://raw.githubusercontent.com/'+REPO+'/panel-status/panel-status.json?x='+Date.now());if(status&&status.panelUrl){url=status.panelUrl;updated=status.updatedAt||'';}}catch(e){}
     if(!url){try{url=await liveUrlFromStatuses();}catch(e){}}
-    showUrl(url);
+    showUrl(url,updated);
   }catch(e){$('commit').textContent='—';$('updated').textContent='—';showUrl('');}
 })();
 </script>
