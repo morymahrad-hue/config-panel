@@ -43,6 +43,9 @@ jobs:
           echo "login OK ✓"
           curl -sf http://127.0.0.1:3000/ | grep -q "پنل کانفیگ ساز"
           echo "UI OK ✓"
+          INFO=$(curl -sf http://127.0.0.1:3000/api/login-info)
+          echo "$INFO" | grep -q '"defaultPassword":false'
+          echo "login hint OK ✓"
           if curl -sf -X POST http://127.0.0.1:3000/api/login \
             -H 'Content-Type: application/json' \
             -d '{"username":"admin","password":"admin1234"}' | grep -q '"ok":true'; then
