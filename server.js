@@ -23,6 +23,7 @@ const XRAY_CONF = path.join(DATA_DIR, 'xray-config.json');
 const PORT = Number(process.env.PORT || 3000);
 const XRAY_PORT = Number(process.env.XRAY_PORT || 8443);
 const PROTOCOLS = ['vless', 'vmess', 'trojan', 'ss'];
+const ADMIN_USER_ENV = String(process.env.ADMIN_USER || '').trim();
 const ADMIN_PASS_ENV = process.env.ADMIN_PASS || '';
 const ADMIN_PASS_SHA256_ENV = String(process.env.ADMIN_PASS_SHA256 || '').trim().toLowerCase();
 const ADMIN_PASS_FORCE = /^(1|true|yes)$/i.test(process.env.ADMIN_PASS_FORCE || '');
@@ -63,7 +64,7 @@ function loadDB() {
     db = {
       version: VERSION,
       settings: {
-        adminUser: 'admin',
+        adminUser: ADMIN_USER_ENV || 'admin',
         adminPass: initialAdminHash(),
         panelTitle: 'پنل کانفیگ ساز',
         publicHost: PUBLIC_HOST_ENV,
@@ -95,6 +96,8 @@ function applyEnvOverrides() {
   if (desiredPassHash && (ADMIN_PASS_FORCE || db.settings.adminPass === sha256('admin1234'))) {
     db.settings.adminPass = desiredPassHash;
   }
+  // نام کاربری ادمین از محیط همیشه اعمال می‌شود (مقدار حساسی نیست).
+  if (ADMIN_USER_ENV) db.settings.adminUser = ADMIN_USER_ENV;
   if (PUBLIC_HOST_ENV) db.settings.publicHost = PUBLIC_HOST_ENV;
   if (PANEL_URL_ENV) db.settings.panelUrl = PANEL_URL_ENV;
 }

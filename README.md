@@ -43,10 +43,12 @@ npm start
 # ورود: admin / admin1234  ← بلافاصله عوضش کن
 ```
 
-برای تغییر رمز ادمین از طریق محیط:
+برای تغییر نام کاربری/رمز ادمین از طریق محیط:
 
 ```bash
-ADMIN_PASS='یک-رمز-قوی' node server.js
+ADMIN_USER=admin ADMIN_PASS='یک-رمز-قوی' node server.js
+# اعمال اجباری روی دیتابیس موجود:
+ADMIN_USER=admin ADMIN_PASS='یک-رمز-قوی' ADMIN_PASS_FORCE=1 node server.js
 ```
 
 برای کانفیگ واقعی محلی، باینری Xray را در پوشه `xray/` بگذار (در داکر خودکار انجام می‌شود):
