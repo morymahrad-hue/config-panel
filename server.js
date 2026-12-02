@@ -5,6 +5,7 @@
    بدون هیچ وابستگی خارجی — فقط Node.js خالص
 ===================================================================== */
 const http = require('http');
+const net = require('net');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -898,6 +899,27 @@ const server = http.createServer(async (req, res) => {
     const code = e.status || 500;
     try { sendErr(res, code, e.message || 'خطای سرور'); } catch (_) {}
   }
+});
+
+/* پروکسی WebSocket: آپگریدهای مسیر اینباندها به هسته Xray منتقل می‌شوند
+   تا یک دامنه/پورت واحد هم پنل و هم کانفیگ‌ها را سرو کند */
+server.on('upgrade', (req, clientSocket, head) => {
+  const upstream = net.connect(XRAY_PORT, '127.0.0.1', () => {
+    let raw = req.method + ' ' + req.url + ' HTTP/1.1\r\n';
+    for (let i = 0; i < req.rawHeaders.length; i += 2) {
+      raw += req.rawHeaders[i] + ': ' + req.rawHeaders[i + 1] + '\r\n';
+    }
+    raw += '\r\n';
+    upstream.write(raw);
+    if (head && head.length) upstream.write(head);
+    clientSocket.pipe(upstream);
+  });
+  upstream.pipe(clientSocket);
+  const kill = () => { try { clientSocket.destroy(); } catch (e) {} try { upstream.destroy(); } catch (e) {} };
+  upstream.on('error', kill);
+  clientSocket.on('error', kill);
+  clientSocket.on('close', kill);
+  upstream.on('close', kill);
 });
 
 /* انقضای خودکار */
