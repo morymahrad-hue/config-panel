@@ -2,6 +2,9 @@
   "name": "پنل کانفیگ ساز",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
   "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:1": {
+      "version": "latest"
+    },
     "ghcr.io/devcontainers/features/sshd:1": {
       "version": "latest"
     }
@@ -13,6 +16,6 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postCreateCommand": "bash .devcontainer/setup-xray.sh",
+  "postCreateCommand": "bash .devcontainer/setup-xray.sh || true",
   "postStartCommand": "bash .devcontainer/start-panel.sh"
 }

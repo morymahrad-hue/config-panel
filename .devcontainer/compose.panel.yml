@@ -1,0 +1,13 @@
+services:
+  panel:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: config-panel
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - panel-data:/app/data
+volumes:
+  panel-data:
