@@ -25,9 +25,11 @@ jobs:
       XRAY_PORT: 8443
       ADMIN_USER: admin
       # اگر Secret با نام ADMIN_PASS تنظیم شود، بر این هش پیش‌فرض اولویت دارد.
-      # هش مربوط به رمز تولیدشده در .secrets/admin-password.txt است.
-      ADMIN_PASS_SHA256: 331feffef9bb3500e8f1cc76b214e1ba338e7eb18820a9d21de0397a445006d7
+      # هشِ SHA-256 رمز فعلی پنل (رمز خام هرگز در ریپو ذخیره نمی‌شود).
+      ADMIN_PASS_SHA256: 382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177
       ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
+      # رمز محیطی همیشه بر رمز ذخیره‌شده در دیتابیس اولویت دارد.
+      ADMIN_PASS_FORCE: '1'
       BACKUP_REPO: ${{ secrets.BACKUP_REPO }}
       BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
       BACKUP_PATH: ${{ secrets.BACKUP_PATH || 'db.json' }}
