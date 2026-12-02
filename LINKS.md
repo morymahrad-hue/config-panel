@@ -1,22 +1,39 @@
-# 🔗 لینک‌های فعال — پنل کانفیگ ساز
+# 🔗 لینک دائمی — پنل کانفیگ ساز
 
-## 🖥 پنل روی دامنه‌ی گیت‌هاب (Codespaces)
+## 🖥 پنل (لینک ثابت — عوض نمی‌شود)
 
-**https://improved-potato-p7p79rxxrwvxcrqw-3000.app.github.dev**
+**https://mahradpanel.loca.lt**
 
-ورود: `admin` / `admin1234`
-کاربر فعلی: **mahrad** — سابسکریپشن:
+ورود: `admin` / `admin1234` ← از ⚙️ تنظیمات عوضش کن
+
+## 📱 سابسکریپشن کاربر mahrad
 
 ```
-https://improved-potato-p7p79rxxrwvxcrqw-3000.app.github.dev/s/51141e5d79ef15fe774b14c2
+https://mahradpanel.loca.lt/s/51141e5d79ef15fe774b14c2
 ```
 
-> ⚠️ کداسپیس دائمی نیست (سهمیه رایگان گیت‌هاب ≈ ۶۰ ساعت/ماه). لینک دائمی: Hugging Face Space — در انتظار HF_TOKEN.
+## ⚡ کانفیگ مستقیم VLESS (تست‌شده ✓)
 
-## 🗄 بکاپ دیتابیس
+```
+vless://e026f782-c9ca-4c88-bd3f-7313a9fbd43d@mahradpanel.loca.lt:443?encryption=none&security=tls&sni=mahradpanel.loca.lt&fp=chrome&type=ws&host=mahradpanel.loca.lt&path=%2Fmainws#mahrad | Main VLESS
+```
 
-ریپوی خصوصی `morymahrad-hue/panel-db` — پنل هر ۵ دقیقه خودکار بکاپ می‌گیرد و با هر راه‌اندازی بازیابی می‌کند (قابلیت جدید server.js با متغیرهای BACKUP_REPO/BACKUP_TOKEN).
+---
 
-## 📦 ریپو
+## 🛠 معماری دائمی
 
-https://github.com/morymahrad-hue/config-panel
+| جزء | نقش |
+|---|---|
+| GitHub Actions «Panel Runner» | هر ۶ ساعت رانر جدید → پنل ۲۴/۷ روشن (رایگان روی ریپوی عمومی) |
+| localtunnel `mahradpanel` | ساب‌دامنه‌ی ثابت — هر رانر همان URL را می‌گیرد |
+| ریپوی خصوصی `panel-db` | بکاپ خودکار هر ۵ دقیقه + بازیابی با هر راه‌اندازی |
+| نگه‌بان داخل ورک‌فلو | هر ۱ دقیقه: پنل مرده = استارت، تونل مرده = وصل مجدد |
+
+## 📦 ریپوها
+
+- پنل: https://github.com/morymahrad-hue/config-panel
+- بکاپ دیتابیس (خصوصی): https://github.com/morymahrad-hue/panel-db
+
+## 🔐 نکته‌ی توکن
+
+توکن `ghp_...` فعلی **را Revoke نکن** — موتور بکاپ خودکار است. اگر روزی خواستی عوضش کنی: توکن جدید بساز → Settings → Secrets → Actions → `BACKUP_TOKEN` را آپدیت کن → بعد توکن قبلی را حذف کن.
