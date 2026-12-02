@@ -7,9 +7,10 @@ on:
     - cron: '0 */6 * * *'
 
 concurrency:
-  # اجرای جدید جای قبلی را نمی‌گیرد تا در لحظه تحویل، پنل خاموش نشود.
+  # نام ثابت localtunnel فقط با یک تونل هم‌زمان قابل استفاده است؛ اجرای جدید
+  # اجرای قبلی را کنار می‌زند و همان آدرس ثابت را دوباره می‌گیرد.
   group: panel-hosting
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: write   # فقط برای به‌روزرسانی شاخه وضعیت (panel-status)
@@ -18,7 +19,7 @@ permissions:
 jobs:
   host:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 358
     env:
       PORT: 3000
       XRAY_PORT: 8443
@@ -116,8 +117,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
-          # تا نزدیک سقف ۶ ساعت (با حاشیه امن برای شروع کند) رانر را زنده نگه می‌داریم.
-          for i in $(seq 1 340); do
+          # تا نزدیک سقف ۶ ساعت نگه می‌داریم؛ اجرای بعدیِ cron (هر ۶ ساعت)
+          # همین اجرا را کنار می‌زند و آدرس ثابت را از نو می‌گیرد.
+          for i in $(seq 1 355); do
             sleep 60
             if ! kill -0 "$(cat runner.pid)" 2>/dev/null; then
               echo "runner stopped; last logs:"
