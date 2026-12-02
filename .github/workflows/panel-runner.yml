@@ -7,8 +7,9 @@ on:
     - cron: '0 */6 * * *'
 
 concurrency:
+  # اجرای جدید جای قبلی را نمی‌گیرد تا در لحظه تحویل، پنل خاموش نشود.
   group: panel-hosting
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write   # فقط برای به‌روزرسانی شاخه وضعیت (panel-status)
@@ -17,7 +18,7 @@ permissions:
 jobs:
   host:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 350
     env:
       PORT: 3000
       XRAY_PORT: 8443
@@ -99,16 +100,13 @@ jobs:
               -f description='پنل کانفیگ ساز — لینک زنده' >/dev/null
             echo "وضعیت ثبت شد: $URL"
           else
-            gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
-              -f state=failure \
-              -f context=panel-url \
-              -f description='تونل عمومی برقرار نشد' >/dev/null || true
-            echo "URL عمومی پیدا نشد"
+            # آدرس قبلی را پاک نکنیم: ممکن است اجرای قبلی هنوز زنده و در حال سرویس باشد.
+            echo "URL عمومی پیدا نشد — وضعیت موفق قبلی حفظ می‌شود"
           fi
 
       - name: نگه‌دارنده رانر
         run: |
-          # تا نزدیک سقف ۶ ساعت GitHub Actions زنده نگه می‌داریم.
+          # تا نزدیک سقف ۶ ساعت (با حاشیه امن برای شروع کند) رانر را زنده نگه می‌داریم.
           for i in $(seq 1 340); do
             sleep 60
             if ! kill -0 "$(cat runner.pid)" 2>/dev/null; then
