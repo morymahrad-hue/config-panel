@@ -36,6 +36,10 @@
 
 - `HF_TOKEN` و `HF_SPACE`
 
+## انتشار بدون حساب با Cloudflare Tunnel
+
+Runner اگر Secret با نام `SERVEO_SSH_KEY` تنظیم نشده باشد، ابتدا `cloudflared` را نصب می‌کند و با quick tunnel آدرسی مثل `https://xxxx.trycloudflare.com` می‌سازد؛ نیازی به حساب Cloudflare یا Secret نیست. این آدرس با هر اجرا تغییر می‌کند و به‌صورت خودکار در صفحه وضعیت Pages و commit status با context `panel-url` منتشر می‌شود.
+
 ## اتصال به Serveo با حساب GitHub
 
 1. وارد [console.serveo.net](https://console.serveo.net) شوید و **Sign in with GitHub** را بزنید.
@@ -44,7 +48,9 @@
 4. در بخش **Domains** هاست `mahradpanel` یا هاست دلخواه را رزرو کنید.
 5. اگر نام هاست متفاوت است، Secret با نام `SERVEO_HOST` را تنظیم کنید.
 
-> اگر `SERVEO_SSH_KEY` تنظیم نشده باشد، Runner به‌ترتیب از **localtunnel** و **localhost.run** استفاده می‌کند. لینک این سرویس‌ها ممکن است پس از هر اجرا تغییر کند.
+> اگر `SERVEO_SSH_KEY` تنظیم نشده باشد، Runner به‌ترتیب از **Cloudflare Tunnel (quick tunnel بدون حساب)**، **localhost.run** و در نهایت **localtunnel** استفاده می‌کند. لینک این سرویس‌ها ممکن است پس از هر اجرا تغییر کند.
+>
+> localtunnel پیش از نمایش پنل یک صفحه هشدار ضدفیشینگ با درخواست IP میزبان نشان می‌دهد؛ برای مرورگرها Cloudflare Tunnel یا Serveo انتخاب بهتری است.
 
 ## نکات امنیتی
 

@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write   # فقط برای به‌روزرسانی شاخه وضعیت (panel-status)
   statuses: write
 
 jobs:
@@ -53,6 +53,18 @@ jobs:
             chmod +x xray/xray
           fi
           ./xray/xray version | head -2
+
+      - name: نصب Cloudflare Tunnel (بدون حساب)
+        run: |
+          mkdir -p .runtime
+          if curl -fsSL --max-time 120 \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
+            -o .runtime/cloudflared; then
+            chmod +x .runtime/cloudflared
+            .runtime/cloudflared --version | head -1
+          else
+            echo "cloudflared دانلود نشد؛ تونل‌های جایگزین امتحان می‌شوند"
+          fi
 
       - name: اجرای پنل و تونل عمومی
         run: |
@@ -116,6 +128,43 @@ jobs:
           echo "=== panel.log ==="; tail -40 panel.log 2>/dev/null || true
           echo "=== tunnel.log ==="; tail -40 tunnel.log 2>/dev/null || true
           echo "=== public url ==="; cat .runtime/public-url 2>/dev/null || true
+
+      - name: انتشار آدرس زنده در Pages
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          let host = '';
+          try { host = fs.readFileSync('.runtime/public-host', 'utf8').trim(); } catch (e) {}
+          if (!host) { console.log('هاست عمومی پیدا نشد؛ فایل وضعیت به‌روز نمی‌شود'); process.exit(0); }
+          const repo = process.env.REPO, token = process.env.GH_TOKEN;
+          const api = `https://api.github.com/repos/${repo}/contents/panel-status.json`;
+          const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'config-panel' };
+          const body = {
+            message: `status: ${host}`,
+            content: Buffer.from(JSON.stringify({
+              panelUrl: `https://${host}`,
+              panelName: 'پنل کانفیگ ساز',
+              updatedAt: new Date().toISOString(),
+              source: 'panel-runner'
+            }, null, 2) + '\n').toString('base64'),
+            branch: 'panel-status'
+          };
+          (async () => {
+            const r = await fetch(`${api}?ref=panel-status`, { headers });
+            if (r.ok) body.sha = (await r.json()).sha;
+            const p = await fetch(api, {
+              method: 'PUT',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify(body)
+            });
+            if (p.ok) console.log(`وضعیت در شاخه panel-status ذخیره شد: https://${host}`);
+            else console.log(`ذخیره وضعیت ناموفق بود: HTTP ${p.status}`);
+          })().catch(e => console.log('ذخیره وضعیت ناموفق بود: ' + e.message));
+          NODE
 
       - name: آپلود وضعیت
         if: always()

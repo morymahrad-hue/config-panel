@@ -36,11 +36,11 @@
 </main>
 <script>
 const REPO='morymahrad-hue/config-panel';
-const FALLBACK_URL='https://mahradpanel.loca.lt';
 const $=id=>document.getElementById(id);
 const set=(id,text,cls)=>{const e=$(id);e.textContent=text;if(cls)e.className='value '+cls;};
 async function get(url){const r=await fetch(url,{headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);return r.json();}
-function showUrl(url){url=(url||FALLBACK_URL).trim();$('panelUrl').textContent=url;$('openPanel').href=url;checkPanel(url);}
+function showUnknown(){$('panelUrl').textContent='در انتظار اولین اجرای موفق Runner';$('openPanel').href='#';$('openPanel').removeAttribute('target');set('panelStatus','نامشخص','warn');}
+function showUrl(url){url=(url||'').trim();if(!url)return showUnknown();$('panelUrl').textContent=url;$('openPanel').href=url;$('openPanel').setAttribute('target','_blank');checkPanel(url);}
 async function liveUrlFromStatuses(){
   const data=await get('https://api.github.com/repos/'+REPO+'/commits/main/status');
   const statuses=data.statuses||[];
@@ -55,11 +55,11 @@ async function checkPanel(url){set('panelStatus','در حال بررسی…','wa
     $('updated').textContent=repo.updated_at?new Date(repo.updated_at).toLocaleString('fa-IR'):'—';
     const runs=await get('https://api.github.com/repos/'+REPO+'/actions/workflows/panel-runner.yml/runs?per_page=1&status=in_progress');
     if(runs.workflow_runs&&runs.workflow_runs.length){$('updated').textContent=new Date(runs.workflow_runs[0].created_at).toLocaleString('fa-IR');}
-    let url=FALLBACK_URL;
-    try{const live=await liveUrlFromStatuses();if(live)url=live;}catch(e){}
-    if(url===FALLBACK_URL){try{const status=await get('https://raw.githubusercontent.com/'+REPO+'/main/docs/panel-status.json');if(status.panelUrl)url=status.panelUrl;}catch(e){}}
+    let url='';
+    try{url=await liveUrlFromStatuses();}catch(e){}
+    if(!url){try{const status=await get('https://raw.githubusercontent.com/'+REPO+'/panel-status/panel-status.json');if(status&&status.panelUrl)url=status.panelUrl;}catch(e){}}
     showUrl(url);
-  }catch(e){$('commit').textContent='—';$('updated').textContent='—';showUrl(FALLBACK_URL);}
+  }catch(e){$('commit').textContent='—';$('updated').textContent='—';showUrl('');}
 })();
 </script>
 </body>
