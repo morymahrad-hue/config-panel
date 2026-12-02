@@ -104,7 +104,17 @@ jobs:
             echo "URL عمومی پیدا نشد — وضعیت موفق قبلی حفظ می‌شود"
           fi
 
+      - name: انتشار آدرس زنده در Pages (شروع)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/publish-status.mjs
+
       - name: نگه‌دارنده رانر
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           # تا نزدیک سقف ۶ ساعت (با حاشیه امن برای شروع کند) رانر را زنده نگه می‌داریم.
           for i in $(seq 1 340); do
@@ -116,6 +126,7 @@ jobs:
             fi
             if [ $((i % 10)) -eq 0 ]; then
               echo "[$(date -u +%H:%M:%S)] alive — $(cat .runtime/public-url 2>/dev/null || echo 'no public url')"
+              node scripts/publish-status.mjs || true
             fi
           done
 
