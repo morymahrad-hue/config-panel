@@ -2,6 +2,8 @@
 # اجرای پنل + انتشار عمومی با Serveo، Cloudflare Tunnel، localhost.run و localtunnel (fallback)
 # برای GitHub Actions و اجرای محلی طراحی شده است.
 set -u
+# بدون buffering تا آدرس تونل سریع‌تر در لاگ ظاهر شود
+export PYTHONUNBUFFERED=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
@@ -361,8 +363,8 @@ monitor_tunnel() {
       else
         # برخی شبکه‌ها TLS تونل را مسدود می‌کنند؛ فقط پس از چند خطا reconnect کن.
         failures=$((failures + 1))
-        log "آدرس عمومی پاسخ نمی‌دهد (تلاش ${failures}/5)"
-        if [ "$failures" -ge 5 ]; then return 1; fi
+        log "آدرس عمومی پاسخ نمی‌دهد (تلاش ${failures}/3)"
+        if [ "$failures" -ge 3 ]; then return 1; fi
       fi
     fi
   done
