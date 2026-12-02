@@ -81,15 +81,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DESC_LT="lt:"$([ -n "${URL:-}" ] && echo "${URL#https://}")" h=${health_http:-none}"
-          DESC_CF="cf:"$([ -n "${CF_URL:-}" ] && echo "${CF_URL#https://}")" h=${CF_CODE:-none}"
+          LT_HOST="${URL:-none}"; LT_HOST="${LT_HOST#https://}"
+          CF_HOST="${CF_URL:-none}"; CF_HOST="${CF_HOST#https://}"
+          DESC_LT="lt=${LT_HOST} h=${health_http:-none}"
+          DESC_CF="cf=${CF_HOST} h=${CF_CODE:-none}"
+          echo "LT: $DESC_LT"
+          echo "CF: $DESC_CF"
           gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
             -f state=success -f context=probe-lt \
-            -f description="${DESC_LT:0:130}" \
-            -f target_url="${URL:-https://github.com}" >/dev/null || true
+            -f description="$DESC_LT" -f target_url="${URL:-https://github.com}" >/dev/null 2>&1 || true
           gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
             -f state=success -f context=probe-cf \
-            -f description="${DESC_CF:0:130}" \
-            -f target_url="${CF_URL:-https://github.com}" >/dev/null || true
-          echo "LT=$DESC_LT"
-          echo "CF=$DESC_CF"
+            -f description="$DESC_CF" -f target_url="${CF_URL:-https://github.com}" >/dev/null 2>&1 || true
