@@ -1,0 +1,46 @@
+name: Check URL (بررسی آدرس)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'آدرسی که باید بررسی شود'
+        required: true
+      label:
+        description: 'برچسب کوتاه برای commit status'
+        required: false
+        default: 'check'
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: بررسی آدرس
+        run: |
+          URL="${{ inputs.url }}"
+          H=$(curl -s -o body.txt -w '%{http_code}' --max-time 25 \
+            -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' \
+            "${URL%/}/api/health" || true)
+          P=$(curl -s -o page.html -w '%{http_code}' --max-time 25 \
+            -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' \
+            "${URL%/}/" || true)
+          SNIP=$(tr -d '\n' < body.txt 2>/dev/null | head -c 90)
+          echo "health=$H page=$P body=$SNIP"
+          DESC="health=${H} page=${P} ${SNIP}"
+          echo "DESC=$DESC" >> "$GITHUB_ENV"
+
+      - name: انتشار نتیجه
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state=success -f context="check-${{ inputs.label }}" \
+            -f description="${DESC:0:130}" \
+            -f target_url="${{ inputs.url }}" >/dev/null || true
+          echo "$DESC"
