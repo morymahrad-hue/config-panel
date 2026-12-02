@@ -48,7 +48,7 @@ Runner اگر Secret با نام `SERVEO_SSH_KEY` تنظیم نشده باشد،
 4. در بخش **Domains** هاست `mahradpanel` یا هاست دلخواه را رزرو کنید.
 5. اگر نام هاست متفاوت است، Secret با نام `SERVEO_HOST` را تنظیم کنید.
 
-> اگر `SERVEO_SSH_KEY` تنظیم نشده باشد، Runner به‌ترتیب از **Cloudflare Tunnel (quick tunnel بدون حساب)**، **localhost.run** و در نهایت **localtunnel** استفاده می‌کند. لینک این سرویس‌ها ممکن است پس از هر اجرا تغییر کند.
+> ترتیب تونل‌ها: **localtunnel با نام ثابت `mahradpanel.loca.lt`** → Serveo → Cloudflare → localhost.run. اگر ساب‌دامنه ثابت آزاد باشد، لینک پنل بین اجراها تغییر نمی‌کند.
 >
 > localtunnel پیش از نمایش پنل یک صفحه هشدار ضدفیشینگ با درخواست IP میزبان نشان می‌دهد؛ برای مرورگرها Cloudflare Tunnel یا Serveo انتخاب بهتری است.
 

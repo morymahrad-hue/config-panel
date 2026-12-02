@@ -235,12 +235,35 @@ try_localtunnel() {
   echo $! >"$TUNNEL_PID"
 
   local host=""
-  for _ in $(seq 1 45); do
+  for _ in $(seq 1 60); do
     host=$(extract_localtunnel_url)
     [ -n "$host" ] && break
     kill -0 "$(cat "$TUNNEL_PID")" 2>/dev/null || break
     sleep 1
   done
+
+  # اگر ساب‌دامنه در اختیار دیگری باشد، localtunnel یک نام تصادفی می‌دهد؛
+  # در این حالت دوباره با نام درخواستی تلاش می‌کنیم تا لینک ثابت حفظ شود.
+  if [ -n "$host" ] && [ -n "${LT_SUBDOMAIN:-}" ]; then
+    case "$host" in
+      "${LT_SUBDOMAIN}.loca.lt"|"${LT_SUBDOMAIN}.localtunnel.me") ;;
+      *)
+        log "نام ثابت ${LT_SUBDOMAIN} در دسترس نبود (${host})؛ تلاش مجدد..."
+        kill_tunnel
+        sleep 5
+        : >"$TUNNEL_LOG"
+        nohup npx -y localtunnel --port "$PORT" --subdomain "$LT_SUBDOMAIN" >>"$TUNNEL_LOG" 2>&1 &
+        echo $! >"$TUNNEL_PID"
+        host=""
+        for _ in $(seq 1 45); do
+          host=$(extract_localtunnel_url)
+          [ -n "$host" ] && break
+          kill -0 "$(cat "$TUNNEL_PID")" 2>/dev/null || break
+          sleep 1
+        done
+        ;;
+    esac
+  fi
 
   if [ -z "$host" ] && [ -n "$LT_SUBDOMAIN" ]; then
     log "ساب‌دامنه localtunnel در دسترس نبود؛ تلاش با آدرس تصادفی"
@@ -358,7 +381,9 @@ monitor_tunnel() {
       return 1
     fi
     if [ -n "$host" ]; then
-      if curl -fsS --max-time 12 "https://${host}/api/health" >/dev/null 2>&1; then
+      if curl -fsS --max-time 12 \
+        -H 'bypass-tunnel-reminder: 1' -A 'config-panel-health/1.0' \
+        "https://${host}/api/health" >/dev/null 2>&1; then
         failures=0
       else
         # برخی شبکه‌ها TLS تونل را مسدود می‌کنند؛ فقط پس از چند خطا reconnect کن.
@@ -375,13 +400,14 @@ trap 'log "دریافت سیگنال توقف"; kill_tunnel; exit 0' INT TERM
 start_panel || exit 1
 
 while true; do
-  if try_serveo; then
+  # localtunnel با ساب‌دامنه ثابت اول است: آدرس پنل همیشه https://mahradpanel.loca.lt می‌ماند.
+  if try_localtunnel; then
+    monitor_tunnel "$(cat "$TUNNEL_PID")" || true
+  elif try_serveo; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_cloudflare; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_localhost_run; then
-    monitor_tunnel "$(cat "$TUNNEL_PID")" || true
-  elif try_localtunnel; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   else
     log "هیچ تونلی برقرار نشد؛ تلاش مجدد تا ۱۵ ثانیه دیگر"
