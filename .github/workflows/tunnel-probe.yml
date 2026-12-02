@@ -1,0 +1,116 @@
+name: Tunnel Probe (تست تونل دائمی)
+
+# ابزار عیب‌یابی: بررسی می‌کند که کدام سرویس تونل از رانر گیت‌هاب
+# واقعاً در دسترس است و آیا نام دائمی localtunnel (mahradpanel) آزاد است.
+# نتیجه در شاخه `tunnel-probe` ذخیره می‌شود: panel-status.json
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: اجرای سرور آزمایشی
+        run: |
+          PORT=3000 nohup node server.js > probe-panel.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:3000/api/health && break
+            sleep 1
+          done
+
+      - name: تست localtunnel با نام mahradpanel
+        run: |
+          : > probe-lt.log
+          nohup npx -y localtunnel --port 3000 --subdomain mahradpanel > probe-lt.log 2>&1 &
+          LT_PID=$!
+          URL=""
+          for i in $(seq 1 45); do
+            URL=$(grep -Eo 'https://[A-Za-z0-9.-]+\.(loca\.lt|localtunnel\.me)' probe-lt.log 2>/dev/null | tail -1 || true)
+            [ -n "$URL" ] && break
+            sleep 1
+          done
+          echo "extracted=$URL"
+          echo "URL=$URL" >> "$GITHUB_ENV"
+          echo "--- probe-lt.log ---"; cat probe-lt.log || true
+          if [ -n "$URL" ]; then
+            HOST=${URL#https://}
+            CODE=$(curl -s -o probe-http.txt -w '%{http_code}' --max-time 20 \
+              -H 'bypass-tunnel-reminder: 1' -H 'User-Agent: probe/1.0' \
+              "https://${HOST}/api/health" || true)
+            echo "health_http=$CODE" >> "$GITHUB_ENV"
+            echo "--- body ---"; head -c 300 probe-http.txt || true; echo
+          fi
+          echo "LT_PID=$LT_PID" >> "$GITHUB_ENV"
+
+      - name: تست Cloudflare quick tunnel
+        run: |
+          curl -fsSL --max-time 120 \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
+            -o cloudflared || true
+          chmod +x cloudflared 2>/dev/null || true
+          : > probe-cf.log
+          if [ -x cloudflared ]; then
+            nohup ./cloudflared tunnel --no-autoupdate --url http://127.0.0.1:3000 > probe-cf.log 2>&1 &
+            CF_URL=""
+            for i in $(seq 1 40); do
+              CF_URL=$(grep -Eo 'https://[A-Za-z0-9.-]+\.trycloudflare\.com' probe-cf.log 2>/dev/null | tail -1 || true)
+              [ -n "$CF_URL" ] && break
+              sleep 1
+            done
+            echo "CF_URL=$CF_URL" >> "$GITHUB_ENV"
+            if [ -n "$CF_URL" ]; then
+              CF_CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "${CF_URL}/api/health" || true)
+              echo "CF_CODE=$CF_CODE" >> "$GITHUB_ENV"
+            fi
+          fi
+
+      - name: ذخیره نتیجه در شاخه tunnel-probe
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node - <<'NODE'
+          const token = process.env.GH_TOKEN;
+          const repo = process.env.GITHUB_REPOSITORY;
+          const branch = 'tunnel-probe';
+          const payload = {
+            checkedAt: new Date().toISOString(),
+            localtunnel: { url: process.env.URL || '', health: process.env.health_http || '' },
+            cloudflare: { url: process.env.CF_URL || '', health: process.env.CF_CODE || '' }
+          };
+          const api = `https://api.github.com/repos/${repo}/contents/panel-status.json`;
+          const headers = {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'tunnel-probe'
+          };
+          (async () => {
+            const cur = await fetch(`${api}?ref=${branch}`, { headers });
+            let sha;
+            if (cur.ok) sha = (await cur.json()).sha;
+            const body = {
+              message: 'probe result',
+              content: Buffer.from(JSON.stringify(payload, null, 2) + '\n').toString('base64'),
+              branch
+            };
+            if (sha) body.sha = sha;
+            const res = await fetch(api, {
+              method: 'PUT',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify(body)
+            });
+            console.log('publish status:', res.status);
+            console.log(JSON.stringify(payload, null, 2));
+          })();
+          NODE
