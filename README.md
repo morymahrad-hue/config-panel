@@ -1,3 +1,12 @@
+---
+title: Config Panel
+emoji: 🛰️
+colorFrom: indigo
+colorTo: cyan
+sdk: docker
+app_port: 3000
+pinned: false
+---
 # 🛰️ پنل کانفیگ ساز
 
 پنل مدیریت کامل و فارسی برای ساخت و توزیع **کانفیگ‌های واقعی** با هسته **Xray** — شامل VLESS، VMess، Trojan و Shadowsocks، سابسکریپشن استاندارد، خروجی Clash و sing-box، QR و پنل ادمین RTL.
@@ -74,10 +83,14 @@ ghcr.io/morymahrad-hue/config-panel:v1.1.0
 |---|---|---|
 | CI | `ci.yml` | تست سینتکس، اجرا، لاگین امن و Docker build |
 | Build & Publish Docker | `docker-publish.yml` | بیلد چندمعماری و پوش به GHCR |
-| Panel Runner | `panel-runner.yml` | اجرای پنل و Xray روی runner و انتشار با Serveo/localtunnel |
+| Panel Runner | `panel-runner.yml` | اجرای پنل و Xray روی runner و انتشار با Cloudflare/Serveo/localhost.run/localtunnel |
 | GitHub Pages | `index.html` + `pages/` | انتشار صفحه وضعیت روی GitHub Pages (legacy Pages از ریشه main) |
 | Deploy to VPS | `deploy-vps.yml` | دیپلوی خودکار ایمیج روی سرور با SSH |
 | Deploy to Hugging Face | `deploy-hf.yml` | انتشار روی HF Space با SDK داکر |
+
+### Cloudflare Tunnel بدون حساب (پیشنهادی برای شروع)
+
+Runner به‌صورت خودکار آخرین باینری `cloudflared` را نصب می‌کند و با یک **quick tunnel** آدرس `https://<random>.trycloudflare.com` می‌سازد؛ نه حساب Cloudflare لازم است و نه Secret. اگر Serveo تنظیم نشده باشد، این گزینه اول است. آدرس در هر اجرا عوض می‌شود و صفحه وضعیت Pages خودکار آن را به‌روز می‌کند.
 
 ### انتشار سریع با Serveo
 
@@ -91,15 +104,17 @@ ghcr.io/morymahrad-hue/config-panel:v1.1.0
 
    | Secret | مقدار |
    |---|---|
-| `ADMIN_PASS` | رمز قوی ادمین پنل (اختیاری؛ در نبود آن از `ADMIN_PASS_SHA256` داخل workflow استفاده می‌شود) |
-| `ADMIN_PASS_SHA256` | جایگزین امن‌تر: هش SHA-256 رمز ادمین (اختیاری) |
-| `SERVEO_SSH_KEY` | محتوای کامل فایل خصوصی `serveo_ed25519` |
+   | `ADMIN_PASS` | رمز قوی ادمین پنل (اختیاری؛ در نبود آن از `ADMIN_PASS_SHA256` داخل workflow استفاده می‌شود) |
+   | `ADMIN_PASS_SHA256` | جایگزین امن‌تر: هش SHA-256 رمز ادمین (اختیاری) |
+   | `SERVEO_SSH_KEY` | محتوای کامل فایل خصوصی `serveo_ed25519` |
    | `SERVEO_HOST` | نام هاست رزروشده؛ پیش‌فرض `mahradpanel` |
    | `LT_SUBDOMAIN` | ساب‌دامنه localtunnel؛ پیش‌فرض `mahradpanel` |
 
 5. از تب Actions، ورک‌فلوی **Panel Runner** را اجرا کنید.
 
-اگر `SERVEO_SSH_KEY` تنظیم نشده باشد، Runner به‌ترتیب از **localtunnel** و **localhost.run** استفاده می‌کند. برای دیدن آدرس زنده، صفحه GitHub Pages ریپو یا لاگ Actions را ببینید.
+اگر `SERVEO_SSH_KEY` تنظیم نشده باشد، Runner به‌ترتیب از **Cloudflare Tunnel (بدون حساب)**، **localhost.run** و در نهایت **localtunnel** استفاده می‌کند. برای دیدن آدرس زنده، صفحه GitHub Pages ریپو یا لاگ Actions را ببینید.
+
+> **نکته درباره localtunnel:** این سرویس قبل از نمایش پنل، یک صفحه هشدار ضدفیشینگ نشان می‌دهد و از بازدیدکننده می‌خواهد IP میزبان تونل را وارد کند (برای هر IP هر ۷ روز یک‌بار). کلاینت‌های VPN و درخواست‌های غیرمرورگری این صفحه را نمی‌بینند، اما بازکردن پنل در مرورگر با Cloudflare Tunnel یا Serveo تجربه تمیزی دارد.
 
 ### پشتیبان‌گیری دیتابیس
 

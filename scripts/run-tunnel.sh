@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# اجرای پنل + انتشار عمومی با Serveo و localtunnel (fallback)
+# اجرای پنل + انتشار عمومی با Serveo، Cloudflare Tunnel، localhost.run و localtunnel (fallback)
 # برای GitHub Actions و اجرای محلی طراحی شده است.
 set -u
 
@@ -127,6 +127,24 @@ extract_localtunnel_url() {
     | tail -1 | sed -E 's#^https://##'
 }
 
+extract_trycloudflare_url() {
+  grep -Eo 'https://[A-Za-z0-9.-]+\.trycloudflare\.com' "$TUNNEL_LOG" 2>/dev/null \
+    | tail -1 | sed -E 's#^https://##'
+}
+
+find_cloudflared() {
+  local bin
+  if bin=$(command -v cloudflared 2>/dev/null); then
+    printf '%s' "$bin"; return 0
+  fi
+  for bin in "$ROOT/.runtime/cloudflared" "$ROOT/cloudflared" "$HOME/.local/bin/cloudflared"; do
+    [ -x "$bin" ] && { printf '%s' "$bin"; return 0; }
+  done
+  return 1
+}
+
+# آدرس نهاییِ نصب cloudflared در workflow دقیقاً همان جایی است که اینجا جست‌وجو می‌شود.
+
 kill_tunnel() {
   if [ -f "$TUNNEL_PID" ]; then
     local pid
@@ -139,6 +157,7 @@ kill_tunnel() {
   fi
   pkill -f 'serveo.net' 2>/dev/null || true
   pkill -f 'localtunnel' 2>/dev/null || true
+  pkill -f 'cloudflared tunnel' 2>/dev/null || true
 }
 
 try_serveo() {
@@ -241,6 +260,40 @@ try_localtunnel() {
   return 0
 }
 
+try_cloudflare() {
+  log "تلاش برای انتشار با Cloudflare Tunnel (quick tunnel)..."
+  local bin host=""
+  bin=$(find_cloudflared) || true
+  if [ -z "$bin" ]; then
+    log "cloudflared نصب نشد"
+    return 1
+  fi
+
+  : >"$TUNNEL_LOG"
+  nohup "$bin" tunnel --no-autoupdate --url "http://127.0.0.1:${PORT}" >>"$TUNNEL_LOG" 2>&1 &
+  echo $! >"$TUNNEL_PID"
+
+  for _ in $(seq 1 40); do
+    host=$(extract_trycloudflare_url)
+    [ -n "$host" ] && break
+    kill -0 "$(cat "$TUNNEL_PID")" 2>/dev/null || break
+    sleep 1
+  done
+
+  if [ -z "$host" ]; then
+    log "Cloudflare Tunnel متصل نشد"; tail -10 "$TUNNEL_LOG" || true
+    kill_tunnel
+    return 1
+  fi
+
+  log "Cloudflare Tunnel متصل شد: https://${host}"
+  set_panel_url "$host" || true
+  printf '%s' "$host" >"$ROOT/.runtime/public-host"
+  printf 'https://%s\n' "$host" >"$ROOT/.runtime/public-url"
+  report_status "https://${host}" success 'پنل کانفیگ ساز — لینک زنده'
+  return 0
+}
+
 try_localhost_run() {
   log "تلاش برای انتشار با localhost.run..."
   mkdir -p "$HOME/.ssh"
@@ -314,9 +367,11 @@ start_panel || exit 1
 while true; do
   if try_serveo; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
-  elif try_localtunnel; then
+  elif try_cloudflare; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_localhost_run; then
+    monitor_tunnel "$(cat "$TUNNEL_PID")" || true
+  elif try_localtunnel; then
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   else
     log "هیچ تونلی برقرار نشد؛ تلاش مجدد تا ۱۵ ثانیه دیگر"
