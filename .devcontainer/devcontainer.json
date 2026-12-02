@@ -1,0 +1,13 @@
+{
+  "name": "پنل کانفیگ ساز",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "پنل کانفیگ ساز",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup-xray.sh",
+  "postStartCommand": "bash .devcontainer/start-panel.sh"
+}
