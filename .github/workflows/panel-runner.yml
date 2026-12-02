@@ -1,0 +1,91 @@
+name: Panel Runner (هاست دائمی رایگان)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+concurrency:
+  group: panel-hosting
+  cancel-in-progress: true
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: بررسی آمادگی (کلید serveo ثبت شده؟)
+        run: |
+          if [ -z "${{ secrets.SERVEO_SSH_KEY }}" ]; then
+            echo "کلید serveo هنوز به Secrets اضافه نشده — این اجرا رد شد."
+            exit 0
+          fi
+
+      - name: نصب هسته Xray
+        run: |
+          curl -fsSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
+          unzip -o -q /tmp/xray.zip xray -d xray
+          chmod +x xray/xray
+
+      - name: آماده‌سازی کلید serveo
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SERVEO_SSH_KEY }}" > ~/.ssh/serveo_key
+          chmod 600 ~/.ssh/serveo_key
+          ssh-keyscan serveo.net >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: اجرای پنل + تونل ثابت + نگه‌بان (۵ ساعت و ۵۰ دقیقه)
+        run: |
+          set +e
+          PORT=3000 XRAY_PORT=8443 \
+          BACKUP_REPO="${{ secrets.BACKUP_REPO }}" \
+          BACKUP_TOKEN="${{ secrets.BACKUP_TOKEN }}" \
+          ADMIN_PASS="${{ secrets.ADMIN_PASS }}" \
+          node server.js > panel.log 2>&1 &
+          sleep 5
+
+          ssh -i ~/.ssh/serveo_key -o ServerAliveInterval=20 -o ServerAliveCountMax=3 \
+            -o ExitOnForwardFailure=yes -N \
+            -R mahradpanel:80:localhost:3000 serveo.net > tunnel.log 2>&1 &
+          sleep 8
+
+          # استخراج آدرس عمومی و ست‌کردن آن روی پنل
+          PUB=$(grep -oE 'https://[A-Za-z0-9.-]+serveousercontent\.com' tunnel.log | head -1 | sed 's|https://||')
+          echo "آدرس عمومی: $PUB"
+          if [ -n "$PUB" ]; then
+            curl -s -X POST localhost:3000/api/login -H 'Content-Type: application/json' \
+              -d '{"username":"admin","password":"admin1234"}' -c /tmp/ck >/dev/null
+            curl -s -X POST localhost:3000/api/settings -b /tmp/ck -H 'Content-Type: application/json' \
+              -d "{\"publicHost\":\"$PUB\",\"panelUrl\":\"https://$PUB\"}" >/dev/null
+          fi
+
+          # نگه‌بان: هر دقیقه چک می‌کند و در صورت مرگ، دوباره اجرا می‌کند
+          for i in $(seq 1 350); do
+            sleep 60
+            curl -s --max-time 5 localhost:3000/api/health >/dev/null 2>&1 || {
+              PORT=3000 XRAY_PORT=8443 BACKUP_REPO="${{ secrets.BACKUP_REPO }}" \
+              BACKUP_TOKEN="${{ secrets.BACKUP_TOKEN }}" ADMIN_PASS="${{ secrets.ADMIN_PASS }}" \
+              node server.js >> panel.log 2>&1 &
+            }
+            grep -q 'Forwarding' tunnel.log 2>/dev/null || {
+              ssh -i ~/.ssh/serveo_key -o ServerAliveInterval=20 -o ServerAliveCountMax=3 \
+                -o ExitOnForwardFailure=yes -N \
+                -R mahradpanel:80:localhost:3000 serveo.net >> tunnel.log 2>&1 &
+              sleep 8
+              NPUB=$(grep -oE 'https://[A-Za-z0-9.-]+serveousercontent\.com' tunnel.log | tail -1 | sed 's|https://||')
+              if [ -n "$NPUB" ] && [ "$NPUB" != "$PUB" ]; then
+                curl -s -X POST localhost:3000/api/settings -b /tmp/ck -H 'Content-Type: application/json' \
+                  -d "{\"publicHost\":\"$NPUB\",\"panelUrl\":\"https://$NPUB\"}" >/dev/null
+                PUB="$NPUB"
+              fi
+            }
+          done
+      - name: خلاصه
+        if: always()
+        run: |
+          echo "=== tunnel.log ==="; tail -5 tunnel.log 2>/dev/null || true
+          echo "=== panel.log ==="; tail -5 panel.log 2>/dev/null || true
