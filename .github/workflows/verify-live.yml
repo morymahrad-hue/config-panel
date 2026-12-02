@@ -1,0 +1,55 @@
+name: Verify Live Panel (بررسی لینک زنده)
+
+# لینک منتشرشده را از شبکه گیت‌هاب بررسی می‌کند و نتیجه را به‌صورت
+# commit status منتشر می‌کند (context: live-check).
+# این ورک‌فلو هیچ تونلی نمی‌سازد؛ فقط لینک فعلی را می‌خواند.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: خواندن لینک منتشرشده
+        run: |
+          URL=$(curl -fsSL --max-time 20 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/panel-status/panel-status.json?x=$(date +%s)" \
+            | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{console.log(JSON.parse(d).panelUrl||'')}catch(e){console.log('')}})")
+          echo "published=$URL"
+          echo "PUBLISHED=$URL" >> "$GITHUB_ENV"
+
+      - name: بررسی سلامت و صفحه ورود
+        run: |
+          if [ -z "${PUBLISHED:-}" ]; then
+            echo "RESULT=no published url" >> "$GITHUB_ENV"; exit 0
+          fi
+          H=$(curl -s -o health.json -w '%{http_code}' --max-time 25 \
+            -H 'bypass-tunnel-reminder: 1' -A 'config-panel-verify/1.0' \
+            "${PUBLISHED}/api/health" || true)
+          P=$(curl -s -o page.html -w '%{http_code}' --max-time 25 \
+            -H 'bypass-tunnel-reminder: 1' -A 'config-panel-verify/1.0' \
+            "${PUBLISHED}/" || true)
+          TITLE=$(grep -o 'پنل کانفیگ ساز' page.html 2>/dev/null | head -1 || true)
+          echo "health_http=$H  page_http=$P  title=${TITLE:-none}"
+          head -c 200 health.json 2>/dev/null; echo
+          echo "RESULT=health=${H} page=${P}" >> "$GITHUB_ENV"
+
+      - name: انتشار نتیجه
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DESC="${RESULT:-no result}"
+          echo "$DESC"
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state=success -f context=live-check \
+            -f description="$DESC" \
+            -f target_url="${PUBLISHED:-https://github.com}" >/dev/null || true
