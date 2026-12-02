@@ -132,6 +132,14 @@ extract_trycloudflare_url() {
     | tail -1 | sed -E 's#^https://##'
 }
 
+# localhost.run گاهی پیش از اتصال نام کاربری/آدرس پیش‌فرض را چاپ می‌کند؛
+# فقط ساب‌دامنه واقعیِ ساخته‌شده قابل استفاده است.
+extract_localhost_run_url() {
+  grep -Eo 'https://[A-Za-z0-9.-]+\.(lhr\.life|localhost\.run)' "$TUNNEL_LOG" 2>/dev/null \
+    | tail -1 | sed -E 's#^https://##' \
+    | grep -viE '^(www\.|admin\.|localhost\.run$|lhr\.life$)' || true
+}
+
 find_cloudflared() {
   local bin
   if bin=$(command -v cloudflared 2>/dev/null); then
@@ -310,7 +318,7 @@ try_localhost_run() {
       -p "$sport" -R "80:localhost:${PORT}" localhost.run >>"$TUNNEL_LOG" 2>&1 &
     echo $! >"$TUNNEL_PID"
     for _ in $(seq 1 30); do
-      host=$(grep -Eo 'https://[A-Za-z0-9.-]+\.(lhr\.life|localhost\.run)' "$TUNNEL_LOG" 2>/dev/null | tail -1 | sed -E 's#^https://##')
+      host=$(extract_localhost_run_url)
       [ -n "$host" ] && break
       kill -0 "$(cat "$TUNNEL_PID")" 2>/dev/null || break
       sleep 1
