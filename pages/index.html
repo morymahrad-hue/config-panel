@@ -42,10 +42,22 @@ async function get(url){const r=await fetch(url,{headers:{'Accept':'application/
 function showUnknown(){$('panelUrl').textContent='در انتظار اولین اجرای موفق Runner';$('openPanel').href='#';$('openPanel').removeAttribute('target');set('panelStatus','نامشخص','warn');}
 function showUrl(url){url=(url||'').trim();if(!url)return showUnknown();$('panelUrl').textContent=url;$('openPanel').href=url;$('openPanel').setAttribute('target','_blank');checkPanel(url);}
 async function liveUrlFromStatuses(){
-  const data=await get('https://api.github.com/repos/'+REPO+'/commits/main/status');
-  const statuses=data.statuses||[];
-  const hit=statuses.find(s=>s.context==='panel-url'&&s.target_url);
-  return hit?hit.target_url:'';
+  // آخرین وضعیت موفق روی تیپ main
+  try{
+    const data=await get('https://api.github.com/repos/'+REPO+'/commits/main/status');
+    const hit=(data.statuses||[]).find(s=>s.context==='panel-url'&&s.target_url);
+    if(hit)return hit.target_url;
+  }catch(e){}
+  // اگر تیپ main هنوز وضعیت ندارد، آخرین اجرای Runner را نگاه کن
+  const runs=await get('https://api.github.com/repos/'+REPO+'/actions/workflows/panel-runner.yml/runs?per_page=5');
+  for(const run of (runs.workflow_runs||[])){
+    try{
+      const st=await get('https://api.github.com/repos/'+REPO+'/commits/'+run.head_sha+'/status');
+      const hit=(st.statuses||[]).find(s=>s.context==='panel-url'&&s.target_url);
+      if(hit)return hit.target_url;
+    }catch(e){}
+  }
+  return '';
 }
 async function checkPanel(url){set('panelStatus','در حال بررسی…','warn');try{const c=new AbortController();const t=setTimeout(()=>c.abort(),7000);await fetch(url.replace(/\/$/,'')+'/api/health',{signal:c.signal,mode:'no-cors',cache:'no-store'});clearTimeout(t);set('panelStatus','آنلاین ✓','ok');}catch(e){set('panelStatus','فعلاً در دسترس نیست','bad');}}
 (async()=>{
