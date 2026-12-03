@@ -154,6 +154,24 @@ Runner به‌صورت خودکار آخرین باینری `cloudflared` را �
 
 Variable با نام `HF_ENABLED=true` بسازید و ورک‌فلوی **Deploy to Hugging Face** را اجرا کنید.
 
+### آدرس دائمی ۹۰+ روزه (تنها راه واقعی دائم)
+
+تونل‌های رایگان (localtunnel / trycloudflare / localhost.run / Serveo) **آدرس ثابت همراه با تضمین دسترس‌پذیری نمی‌دهند**؛ هر کدام ممکن است 502، قطعی یا خطای 1033 بدهد. برای «۹۰ روز بدون قطع و بدون تغییر آدرس» پنل باید روی سروری با IP ثابت و یک دامنه اجرا شود.
+
+**VPS با یک دستور (HTTPS خودکار + ری‌استارت خودکار):**
+
+```bash
+# روی سرور (Ubuntu/Debian با Docker)
+curl -fsSLO https://raw.githubusercontent.com/morymahrad-hue/config-panel/main/deploy-vps.sh
+sudo bash deploy-vps.sh panel.example.com
+```
+
+این اسکریپت کانتینر پنل را از GHCR بالا می‌آورد (restart always + healthcheck)، Caddy را برای HTTPS خودکار اجرا می‌کند، `PUBLIC_HOST`/`PANEL_URL` را روی دامنه ثابت می‌گذارد (تا لینک کانفیگ‌ها و سابسکریپشن‌ها همیشه روی همان دامنه باشد) و رمز ادمین تصادفی را در `/opt/config-panel/credentials.txt` نگه می‌دارد.
+
+پورت‌های لازم: **80/443** (پنل) و **8443** (VLESS/VMess/Trojan/SS). دامنه باید رکورد A به IP سرور داشته باشد.
+
+**Hugging Face Space (بدون سرور، آدرس ثابت):** README دارای `sdk: docker` و `app_port: 3000` است؛ با `HF_TOKEN` و `HF_SPACE` ساخته می‌شود و آدرس `https://<owner>-<space>.hf.space` ثابت می‌ماند. محدودیت: فقط پورت 3000 باز است، پس VLESS باید روی WebSocket باشد.
+
 ### نصب دستی روی VPS (بدون اکشن)
 
 ```bash
