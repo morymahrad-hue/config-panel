@@ -15,6 +15,9 @@ services:
       ADMIN_PASS_FORCE: ${ADMIN_PASS_FORCE:-}
       PORT: 3000
       XRAY_PORT: 8443
+      # آدرس عمومی ثابت: لینک کانفیگ‌ها و سابسکریپشن روی این هاست ساخته می‌شود
+      PUBLIC_HOST: ${PUBLIC_HOST:-}
+      PANEL_URL: ${PANEL_URL:-}
       BACKUP_REPO: ${BACKUP_REPO:-}
       BACKUP_TOKEN: ${BACKUP_TOKEN:-}
       BACKUP_PATH: ${BACKUP_PATH:-db.json}
