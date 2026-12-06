@@ -40,12 +40,18 @@ jobs:
         id: t
         run: |
           chmod +x scripts/test-cors.sh
-          if bash scripts/test-cors.sh "${{ steps.url.outputs.base }}" "${{ inputs.origin }}"; then
+          bash scripts/test-cors.sh "${{ steps.url.outputs.base }}" "${{ inputs.origin }}" | tee cors.txt
+          if grep -q '^RESULT: .* 0 failed' cors.txt; then
             echo "state=success" >> "$GITHUB_OUTPUT"; echo "msg=OK" >> "$GITHUB_OUTPUT"
           else
             echo "state=failure" >> "$GITHUB_OUTPUT"; echo "msg=CORS/backend problem" >> "$GITHUB_OUTPUT"
           fi
         continue-on-error: true
+
+      - name: نمایش نتیجه در صفحه اجرا
+        if: always()
+        run: |
+          { echo '### نتیجه تست CORS'; echo; echo '```'; cat cors.txt 2>/dev/null || echo 'اجرا نشد'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: انتشار نتیجه
         if: always()
