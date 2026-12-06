@@ -184,18 +184,28 @@ tr:hover td{background:rgba(91,124,250,.05)}
 <div id="modalBg" class="modal-bg hidden"><div class="modal" id="modalBox"></div></div>
 <div id="toast" class="toast hidden"></div>
 
-<script src="/qr.js"></script>
+<script src="qr.js"></script>
 <script>
 /* ================= اپ ادمین ================= */
+function rewireApiLinks(base) {
+  const b = base === undefined ? API_BASE : base;
+  document.querySelectorAll('[data-api-href]').forEach(a => { a.href = b + a.dataset.apiHref; });
+}
+document.addEventListener('DOMContentLoaded', rewireApiLinks);
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate = ts => ts ? new Date(ts).toLocaleDateString('fa-IR') + ' ' + new Date(ts).toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'}) : '∞';
 const protoBadge = p => '<span class="badge p-' + esc(p) + '">' + esc(p.toUpperCase()) + '</span>';
 
+/* میزبانِ فرانت می‌تواند روی GitHub Pages باشد؛ در آن حالت API_BASE آدرس بک‌اند است.
+   خالی = همان دامنه (وقتی همان سرور پنل را سرو می‌کند). */
+const API_BASE = (window.PANEL_API_BASE || '').replace(/\/+$/, '');
+
 async function api(p, opts = {}) {
-  const o = Object.assign({ headers: {} }, opts);
+  const o = Object.assign({ headers: {}, credentials: 'include' }, opts);
+  // اگر بعداً آدرس بک‌اند پیدا شد، از آن استفاده کن
   if (o.json) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.json); }
-  const r = await fetch(p, o);
+  const r = await (window.__panelFetch ? window.__panelFetch(p, o) : fetch(API_BASE + p, o));
   const t = await r.text();
   let d; try { d = JSON.parse(t); } catch (e) { d = { raw: t }; }
   if (!r.ok) throw new Error(d.error || ('خطا ' + r.status));
@@ -270,7 +280,7 @@ async dash() {
       <div class="row" style="margin-top:10px">
         <button class="btn sm" data-act="xrayRestart">♻️ ری‌استارت</button>
         <button class="btn sm" data-act="xrayLogs">📋 لاگ‌ها</button>
-        <a class="btn sm" href="/api/xray/config">⬇️ دانلود کانفیگ</a>
+        <a class="btn sm" href="#" data-api-href="/api/xray/config">⬇️ دانلود کانفیگ</a>
       </div>
       ${st.xray.lastError ? '<div class="mut" style="color:var(--bad);margin-top:8px">' + esc(st.xray.lastError) + '</div>' : ''}
     </div>
@@ -432,7 +442,7 @@ async settings() {
       <div class="spacer"></div>
       <button class="btn" data-act="xrayRestart">♻️ ری‌استارت</button>
       <button class="btn" data-act="xrayLogs">📋 لاگ‌ها</button>
-      <a class="btn" href="/api/xray/config">⬇️ دانلود xray-config.json</a>
+      <a class="btn" href="#" data-api-href="/api/xray/config">⬇️ دانلود xray-config.json</a>
     </div>
     ${xs.lastError ? '<div class="mut" style="color:var(--bad);margin-top:10px">' + esc(xs.lastError) + '</div>' : ''}
   </div>
@@ -760,7 +770,7 @@ async function loadLoginHint() {
   const hint = $('#lhint');
   if (!hint) return;
   try {
-    const r = await fetch('/api/login-info', { cache: 'no-store' });
+    const r = await fetch(API_BASE + '/api/login-info', { cache: 'no-store', credentials: 'include' });
     const info = await r.json();
     hint.innerHTML = info.defaultPassword
       ? '⚠️ رمز پیش‌فرض <b>admin1234</b> فعال است — وارد شوید و همین اول از <b>تنظیمات</b> رمز را عوض کنید.'
@@ -802,8 +812,77 @@ $('#logoutBtn').addEventListener('click', async () => {
   $('#app').classList.add('hidden');
   $('#login').classList.remove('hidden');
 });
-loadLoginHint();
-tryBoot();
+/* ================= حالت GitHub Pages ================= */
+/* وقتی همین فایل از لینک دائمی Pages باز شود، آدرس بک‌اند از panel-status.json خوانده می‌شود. */
+const STATUS_URL = window.PANEL_STATUS_URL || 'https://raw.githubusercontent.com/morymahrad-hue/config-panel/panel-status/panel-status.json';
+
+async function apiBaseFromStatus() {
+  try {
+    const r = await fetch(STATUS_URL + '?x=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return '';
+    const st = await r.json();
+    let u = String(st.panelUrl || st.panel_url || st.url || '').trim().replace(/\/+$/, '');
+    if (!u) return '';
+    return u;
+  } catch (e) { return ''; }
+}
+
+function showBanner(msg, bad) {
+  const el = document.createElement('div');
+  el.style.cssText = 'position:sticky;top:0;z-index:9;background:' + (bad ? '#7f1d1d' : '#0f2a4a') + ';color:#e6edf7;padding:10px 14px;font-size:13px;border-radius:10px;margin-bottom:12px;text-align:center';
+  el.textContent = msg;
+  document.body.prepend(el);
+  return el;
+}
+
+const IS_STATIC_HOST = location.protocol === 'https:' && /\.github\.io$/.test(location.hostname);
+
+(async function boot() {
+  if (IS_STATIC_HOST) {
+    let banner = showBanner('در حال یافتن بک‌اند پنل…');
+    let base = await apiBaseFromStatus();
+    if (!base) {
+      banner.remove();
+      loadLoginHintSoft();
+      return;
+    }
+    // تبدیل API_BASE از const به مقدار قابل استفاده: آدرس را روی window می‌گذاریم
+    // (API_BASE بالاتر const است، پس آدرس را به لایه fetch تزریق می‌کنیم)
+    window.PANEL_API_BASE = base;
+    const ok = await (async () => {
+      try { const r = await fetch(base + '/api/health', { cache: 'no-store' }); return r.ok; } catch (e) { return false; }
+    })();
+    banner.remove();
+    if (!ok) {
+      showBanner('⚠️ بک‌اند پنل در دسترس نیست. این صفحه دائم است و به‌محض بالا آمدن بک‌اند خودکار وصل می‌شود (هر ۳۰ ثانیه تلاش می‌کند).', true);
+      setInterval(async () => {
+        const b2 = await apiBaseFromStatus();
+        if (b2) { window.PANEL_API_BASE = b2; location.reload(); }
+      }, 30000);
+      loadLoginHintSoft();
+      return;
+    }
+    bindApiBase(base);
+    showBanner('✅ متصل به بک‌اند: ' + base.replace(/^https?:\/\//, ''));
+    loadLoginHint();
+    tryBoot();
+    return;
+  }
+  loadLoginHint();
+  tryBoot();
+})();
+
+/* از این پس درخواست‌ها با آدرس کامل بک‌اند انجام می‌شوند */
+function bindApiBase(base) {
+  window.__panelFetch = (p, o) => fetch(base + p, o);
+  // لینک دانلود کانفیگ و دیگر لینک‌های data-api-href هم باید به بک‌اند اشاره کنند
+  rewireApiLinks(base);
+}
+
+function loadLoginHintSoft() {
+  const hint = $('#lhint');
+  if (hint) hint.innerHTML = '🔑 نام کاربری <b>admin</b> — برای ورود، بک‌اند پنل باید فعال باشد.';
+}
 </script>
 </body>
 </html>

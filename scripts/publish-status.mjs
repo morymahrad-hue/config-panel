@@ -44,11 +44,15 @@ const headers = {
   'User-Agent': 'config-panel-publish'
 };
 
+/* آدرس دائمی فرانت روی GitHub Pages (فقط نمایش/لینک؛ بک‌اند همچنان روی تونل است) */
+const pagesBase = (process.env.PAGES_BASE || '').replace(/\/+$/, '');
+
 const content = {
   panelUrl: `https://${host}`,
   panelName: 'پنل کانفیگ ساز',
   updatedAt: new Date().toISOString(),
-  source: 'panel-runner'
+  source: 'panel-runner',
+  ...(pagesBase ? { pagesUrl: `${pagesBase}/panel/`, statusUrl: `${pagesBase}/` } : {})
 };
 
 try {
@@ -80,6 +84,28 @@ try {
   });
   if (put.ok) console.log(`وضعیت در شاخه ${branch} ذخیره شد: ${content.panelUrl}`);
   else console.log(`ذخیره وضعیت ناموفق بود: HTTP ${put.status}`);
+
+  /* همان وضعیت روی شاخه main در docs/panel-status.json هم نوشته می‌شود
+     تا اگر کاربر شاخه وضعیت را نداشته باشد، صفحه Pages همیشه آدرس درست را نشان دهد. */
+  const docsApi = `https://api.github.com/repos/${repo}/contents/docs/panel-status.json`;
+  try {
+    const cur = await fetch(`${docsApi}?ref=main`, { headers });
+    let dsha = null;
+    let same = false;
+    if (cur.ok) {
+      const j = await cur.json();
+      dsha = j.sha;
+      try {
+        const prev = JSON.parse(Buffer.from(j.content || '', 'base64').toString('utf8'));
+        same = prev && prev.panelUrl === content.panelUrl;
+      } catch (e) { /* بازنویسی */ }
+    }
+    if (!same) {
+      const dbody = { message: `status: ${host}`, content: Buffer.from(JSON.stringify(content, null, 2) + '\n').toString('base64'), branch: 'main' };
+      if (dsha) dbody.sha = dsha;
+      await fetch(docsApi, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(dbody) });
+    }
+  } catch (e) { /* اختیاری */ }
 } catch (e) {
   console.log('ذخیره وضعیت ناموفق بود: ' + e.message);
 }

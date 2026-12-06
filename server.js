@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
-   پنل کانفیگ ساز — نسخه 1.1.0
+   پنل کانفیگ ساز — نسخه 1.2.0
    پنل مدیریت کامل + ساخت کانفیگ واقعی با هسته Xray + سابسکریپشن
    بدون هیچ وابستگی خارجی — فقط Node.js خالص
 ===================================================================== */
@@ -12,7 +12,7 @@ const crypto = require('crypto');
 const os = require('os');
 const { spawn } = require('child_process');
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const ROOT = __dirname;
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
@@ -504,7 +504,9 @@ route('POST', '/api/login', ctx => {
     sessions[t] = { user: u, ts: Date.now() };
     db.sessions = sessions;
     saveDB();
-    ctx.res.setHeader('Set-Cookie', 'ptoken=' + t + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800');
+    // cross-site کوکی لازم است چون فرانت می‌تواند روی GitHub Pages باشد
+    const secure = /^https$/i.test(String(ctx.req.headers['x-forwarded-proto'] || '')) || !!ctx.req.headers['cf-connecting-ip'];
+    ctx.res.setHeader('Set-Cookie', 'ptoken=' + t + '; Path=/; HttpOnly; SameSite=' + (secure ? 'None' : 'Lax') + ';' + (secure ? ' Secure;' : '') + ' Max-Age=604800');
     return sendJSON(ctx.res, 200, { ok: true, username: u, title: db.settings.panelTitle });
   }
   lim.n++; lim.ts = now0(); loginFails[ctx.ip] = lim;
@@ -922,6 +924,32 @@ function serveStatic(req, res, url) {
   });
 }
 
+/* ---------------- CORS (فرانت روی GitHub Pages) ---------------- */
+/* وقتی ادمین پنل را از دامنه Pages باز می‌کند، درخواست‌ها cross-site هستند؛
+   با کوکی SameSite=None; Secure و ACAO دقیق روی Origin مجاز کار می‌کنند. */
+const PAGES_ORIGIN = process.env.PAGES_ORIGIN || '';
+
+function allowedOrigin(req) {
+  const origin = req.headers.origin || '';
+  if (!origin) return '';
+  const list = String(PAGES_ORIGIN).split(',').map(x => x.trim()).filter(Boolean);
+  if (list.length) return list.includes(origin) ? origin : '';
+  // پیش‌فرض: هر زیردامنه‌ی *.github.io و localhost
+  if (/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(origin)) return origin;
+  if (/^https?:\/\/localhost(:\d+)?$/i.test(origin)) return origin;
+  return '';
+}
+
+function applyCors(req, res) {
+  const o = allowedOrigin(req);
+  if (!o) return;
+  res.setHeader('Access-Control-Allow-Origin', o);
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,PUT,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Authorization');
+}
+
 /* ---------------- دیسپچر ---------------- */
 async function handleApi(req, res, url) {
   const p = url.pathname.replace(/\/+$/, '') || '/api';
@@ -943,6 +971,8 @@ async function handleApi(req, res, url) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://internal');
+    applyCors(req, res);
+    if (req.method === 'OPTIONS' && url.pathname.startsWith('/api/')) { res.writeHead(204); return res.end(); }
     const host = (req.headers.host || '').split(':')[0];
     if (host && !db.settings.publicHost && !db.settings.panelUrl) db.settings.detectedHost = host;
     if (url.pathname.startsWith('/s/')) return handleSub(req, res, url);
