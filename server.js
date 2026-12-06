@@ -446,8 +446,12 @@ function parseCookies(req) {
 
 const loginFails = {};
 function authOK(req) {
-  const t = parseCookies(req)['ptoken'];
-  if (!t) return false;
+  // توکن Bearer برای حالت فرانت روی GitHub Pages؛ چون کروم/سافاری کوکی
+  // SameSite=None را بلاک می‌کنند، این مسیر تضمینی است.
+  let t = '';
+  const auth = String(req.headers.authorization || '');
+  if (/^Bearer\s+/i.test(auth)) t = auth.replace(/^Bearer\s+/i, '').trim();
+  if (!t) t = parseCookies(req)['ptoken'];
   const s = sessions[t];
   if (!s) return false;
   if (Date.now() - s.ts > 7 * 86400000) { delete sessions[t]; saveDB(); return false; }
@@ -507,7 +511,7 @@ route('POST', '/api/login', ctx => {
     // cross-site کوکی لازم است چون فرانت می‌تواند روی GitHub Pages باشد
     const secure = /^https$/i.test(String(ctx.req.headers['x-forwarded-proto'] || '')) || !!ctx.req.headers['cf-connecting-ip'];
     ctx.res.setHeader('Set-Cookie', 'ptoken=' + t + '; Path=/; HttpOnly; SameSite=' + (secure ? 'None' : 'Lax') + ';' + (secure ? ' Secure;' : '') + ' Max-Age=604800');
-    return sendJSON(ctx.res, 200, { ok: true, username: u, title: db.settings.panelTitle });
+    return sendJSON(ctx.res, 200, { ok: true, username: u, title: db.settings.panelTitle, token: t });
   }
   lim.n++; lim.ts = now0(); loginFails[ctx.ip] = lim;
   return sendErr(ctx.res, 401, 'نام کاربری یا رمز عبور اشتباه است');
@@ -516,7 +520,8 @@ route('POST', '/api/login', ctx => {
 function now0() { return Date.now(); }
 
 route('POST', '/api/logout', ctx => {
-  const t = parseCookies(ctx.req)['ptoken'];
+  const auth = String(ctx.req.headers.authorization || '');
+  const t = /^Bearer\s+/i.test(auth) ? auth.replace(/^Bearer\s+/i, '').trim() : parseCookies(ctx.req)['ptoken'];
   if (t) delete sessions[t];
   db.sessions = sessions;
   saveDB();
