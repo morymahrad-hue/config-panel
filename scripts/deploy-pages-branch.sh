@@ -16,7 +16,8 @@ mkdir -p "$WORK/panel"
 cp public/index.html "$WORK/panel/index.html"
 cp public/qr.js "$WORK/panel/qr.js"
 # ۳) وضعیت هم‌ریشه — اولین منبعی که فرانت می‌خواند و روی خود دامنه سرو می‌شود
-if [ -f docs/panel-status.json ]; then cp docs/panel-status.json "$WORK/panel-status.json"; fi
+SRC="$PWD/panel-status.json"; [ -f "$SRC" ] || SRC="$PWD/docs/panel-status.json"
+if [ -f "$SRC" ]; then cp "$SRC" "$WORK/panel-status.json"; fi
 # ۴) پشتیبان ۴۰۴ برای مسیرهای ناشناخته (SPA-like): همان فرانت پنل
 cp public/index.html "$WORK/404.html"
 # ۵) جلوگیری از پردازش Jekyll
