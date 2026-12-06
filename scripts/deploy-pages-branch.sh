@@ -13,13 +13,13 @@ trap 'rm -rf "$WORK"' EXIT
 cp pages/index.html "$WORK/index.html"
 # ۲) خود پنل (فرانت ادمین) در زیرمسیر panel/
 mkdir -p "$WORK/panel"
-cp public/index.html "$WORK/panel/index.html"
-cp public/qr.js "$WORK/panel/qr.js"
+cp panel/index.html "$WORK/panel/index.html"
+cp panel/qr.js "$WORK/panel/qr.js"
 # ۳) وضعیت هم‌ریشه — اولین منبعی که فرانت می‌خواند و روی خود دامنه سرو می‌شود
 SRC="$PWD/panel-status.json"; [ -f "$SRC" ] || SRC="$PWD/docs/panel-status.json"
 if [ -f "$SRC" ]; then cp "$SRC" "$WORK/panel-status.json"; fi
 # ۴) پشتیبان ۴۰۴ برای مسیرهای ناشناخته (SPA-like): همان فرانت پنل
-cp public/index.html "$WORK/404.html"
+cp index.html "$WORK/404.html"
 # ۵) جلوگیری از پردازش Jekyll
 : > "$WORK/.nojekyll"
 
