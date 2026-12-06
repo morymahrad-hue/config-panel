@@ -1,0 +1,51 @@
+name: Publish permanent panel site (GitHub Pages)
+
+# سایت دائمی پنل را روی شاخه gh-pages منتشر می‌کند تا آدرس
+#   https://<owner>.github.io/<repo>/panel/
+# همیشه در دسترس باشد، مستقل از این‌که بک‌اند روی چه آدرسی است.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'pages/**'
+      - 'docs/panel-status.json'
+      - 'scripts/deploy-pages-branch.sh'
+      - '.github/workflows/publish-pages.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'   # همگام‌سازی روزانه وضعیت، حتی اگر push نباشد
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: انتشار روی شاخه gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PAGES_BRANCH: gh-pages
+        run: bash scripts/deploy-pages-branch.sh
+
+      - name: فعال‌سازی GitHub Pages (اگر فعال نشده باشد)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages" \
+            -f "source[branch]=gh-pages" -f "source[path]=/" 2>/dev/null || \
+          gh api -X PUT "repos/${{ github.repository }}/pages" \
+            -f "source[branch]=gh-pages" -f "source[path]=/" 2>/dev/null || true
+          gh api "repos/${{ github.repository }}/pages" --jq '.html_url' || true

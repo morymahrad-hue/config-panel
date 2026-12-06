@@ -201,10 +201,13 @@ const protoBadge = p => '<span class="badge p-' + esc(p) + '">' + esc(p.toUpperC
    خالی = همان دامنه (وقتی همان سرور پنل را سرو می‌کند). */
 const API_BASE = (window.PANEL_API_BASE || '').replace(/\/+$/, '');
 
+function IS_STATIC_HOST_FN() { return location.protocol === 'https:' && /\.github\.io$/i.test(location.hostname); }
+
 async function api(p, opts = {}) {
   const o = Object.assign({ headers: {}, credentials: 'include' }, opts);
   // اگر بعداً آدرس بک‌اند پیدا شد، از آن استفاده کن
   if (o.json) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.json); }
+  if (IS_STATIC_HOST_FN() && !window.__panelFetch) await ensureBase();
   const r = await (window.__panelFetch ? window.__panelFetch(p, o) : fetch(API_BASE + p, o));
   const t = await r.text();
   let d; try { d = JSON.parse(t); } catch (e) { d = { raw: t }; }
@@ -813,69 +816,66 @@ $('#logoutBtn').addEventListener('click', async () => {
   $('#login').classList.remove('hidden');
 });
 /* ================= حالت GitHub Pages ================= */
-/* وقتی همین فایل از لینک دائمی Pages باز شود، آدرس بک‌اند از panel-status.json خوانده می‌شود. */
-const STATUS_URL = window.PANEL_STATUS_URL || 'https://raw.githubusercontent.com/morymahrad-hue/config-panel/panel-status/panel-status.json';
+/* وقتی همین فایل از لینک دائمی Pages باز شود، آدرس بک‌اند از چند منبع خوانده می‌شود:
+   1) ?api= در آدرس   2) localStorage   3) panel-status.json روی همان دامنه (هم‌ریشه)
+   4) شاخه panel-status و docs روی main   5) آدرس ذخیره‌شده در خودِ مرورگر */
+const REPO_FULL = 'morymahrad-hue/config-panel';
+const STATUS_SOURCES = [
+  'panel-status.json',
+  '/config-panel/panel-status.json',
+  'https://api.github.com/repos/' + REPO_FULL + '/contents/panel-status.json?ref=panel-status',
+  'https://api.github.com/repos/' + REPO_FULL + '/contents/docs/panel-status.json?ref=main',
+  'https://raw.githubusercontent.com/' + REPO_FULL + '/panel-status/panel-status.json',
+  'https://cdn.jsdelivr.net/gh/' + REPO_FULL + '@panel-status/panel-status.json'
+];
 
-async function apiBaseFromStatus() {
-  try {
-    const r = await fetch(STATUS_URL + '?x=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return '';
-    const st = await r.json();
-    let u = String(st.panelUrl || st.panel_url || st.url || '').trim().replace(/\/+$/, '');
-    if (!u) return '';
-    return u;
-  } catch (e) { return ''; }
+function readCachedBase() {
+  try { return localStorage.getItem('panelApiBase') || ''; } catch (e) { return ''; }
+}
+function cacheBase(b) { try { localStorage.setItem('panelApiBase', b); } catch (e) {} }
+
+function parseStatus(d) {
+  if (!d) return '';
+  let obj = d;
+  if (typeof d === 'string') { try { obj = JSON.parse(d); } catch (e) { return ''; } }
+  // پاسخ contents API
+  if (obj.content) { try { obj = JSON.parse(atob(String(obj.content).replace(/\s/g, ''))); } catch (e) { return ''; } }
+  return String((obj && (obj.panelUrl || obj.panel_url || obj.url)) || '').trim().replace(/\/+$/, '');
 }
 
-function showBanner(msg, bad) {
+async function discoverBase() {
+  const q = new URLSearchParams(location.search).get('api');
+  if (q) { cacheBase(q.replace(/\/+$/, '')); return q.replace(/\/+$/, ''); }
+  for (const src of STATUS_SOURCES) {
+    try {
+      const r = await fetch(src + (src.includes('?') ? '&' : '?') + 'x=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) continue;
+      const b = parseStatus(await r.text());
+      if (b) { cacheBase(b); return b; }
+    } catch (e) { /* منبع بعدی */ }
+  }
+  return readCachedBase();
+}
+
+async function healthy(base) {
+  try {
+    const r = await fetch(base + '/api/health', { cache: 'no-store' });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+function showBanner(msg, kind) {
+  const old = document.getElementById('p-banner'); if (old) old.remove();
   const el = document.createElement('div');
-  el.style.cssText = 'position:sticky;top:0;z-index:9;background:' + (bad ? '#7f1d1d' : '#0f2a4a') + ';color:#e6edf7;padding:10px 14px;font-size:13px;border-radius:10px;margin-bottom:12px;text-align:center';
+  el.id = 'p-banner';
+  const bg = kind === 'bad' ? '#7f1d1d' : kind === 'ok' ? '#064e3b' : '#0f2a4a';
+  el.style.cssText = 'position:sticky;top:0;z-index:9;background:' + bg + ';color:#e6edf7;padding:10px 14px;font-size:13px;border-radius:10px;margin:8px;text-align:center;font-family:Tahoma';
   el.textContent = msg;
   document.body.prepend(el);
-  return el;
 }
 
-const IS_STATIC_HOST = location.protocol === 'https:' && /\.github\.io$/.test(location.hostname);
-
-(async function boot() {
-  if (IS_STATIC_HOST) {
-    let banner = showBanner('در حال یافتن بک‌اند پنل…');
-    let base = await apiBaseFromStatus();
-    if (!base) {
-      banner.remove();
-      loadLoginHintSoft();
-      return;
-    }
-    // تبدیل API_BASE از const به مقدار قابل استفاده: آدرس را روی window می‌گذاریم
-    // (API_BASE بالاتر const است، پس آدرس را به لایه fetch تزریق می‌کنیم)
-    window.PANEL_API_BASE = base;
-    const ok = await (async () => {
-      try { const r = await fetch(base + '/api/health', { cache: 'no-store' }); return r.ok; } catch (e) { return false; }
-    })();
-    banner.remove();
-    if (!ok) {
-      showBanner('⚠️ بک‌اند پنل در دسترس نیست. این صفحه دائم است و به‌محض بالا آمدن بک‌اند خودکار وصل می‌شود (هر ۳۰ ثانیه تلاش می‌کند).', true);
-      setInterval(async () => {
-        const b2 = await apiBaseFromStatus();
-        if (b2) { window.PANEL_API_BASE = b2; location.reload(); }
-      }, 30000);
-      loadLoginHintSoft();
-      return;
-    }
-    bindApiBase(base);
-    showBanner('✅ متصل به بک‌اند: ' + base.replace(/^https?:\/\//, ''));
-    loadLoginHint();
-    tryBoot();
-    return;
-  }
-  loadLoginHint();
-  tryBoot();
-})();
-
-/* از این پس درخواست‌ها با آدرس کامل بک‌اند انجام می‌شوند */
 function bindApiBase(base) {
   window.__panelFetch = (p, o) => fetch(base + p, o);
-  // لینک دانلود کانفیگ و دیگر لینک‌های data-api-href هم باید به بک‌اند اشاره کنند
   rewireApiLinks(base);
 }
 
@@ -883,6 +883,48 @@ function loadLoginHintSoft() {
   const hint = $('#lhint');
   if (hint) hint.innerHTML = '🔑 نام کاربری <b>admin</b> — برای ورود، بک‌اند پنل باید فعال باشد.';
 }
+
+/* ورود/خروج و همه درخواست‌ها خودشان تلاش می‌کنند بک‌اند تازه را پیدا کنند */
+async function ensureBase() {
+  if (window.__panelBase) return window.__panelBase;
+  const b = await discoverBase();
+  window.__panelBase = b || '';
+  if (b) bindApiBase(b);
+  return window.__panelBase;
+}
+
+const IS_STATIC_HOST = location.protocol === 'https:' && /\.github\.io$/i.test(location.hostname);
+
+(async function boot() {
+  if (!IS_STATIC_HOST) { loadLoginHint(); tryBoot(); return; }
+
+  showBanner('در حال اتصال به بک‌اند پنل…', 'info');
+  let base = await discoverBase();
+
+  // اگر آدرسی پیدا نشد، از همان دامنه (در صورت پروکسی/سرو مستقیم) امتحان کن
+  if (!base) base = location.origin;
+
+  if (await healthy(base)) {
+    window.__panelBase = base;
+    bindApiBase(base);
+    showBanner('✅ متصل به بک‌اند: ' + base.replace(/^https?:\/\//, ''), 'ok');
+    loadLoginHint(); tryBoot(); return;
+  }
+
+  window.__panelBase = base;
+  bindApiBase(base);
+  showBanner('⚠️ بک‌اند پنل موقتاً در دسترس نیست — این صفحه دائمی است و خودکار وصل می‌شود (هر ۳۰ ثانیه).', 'bad');
+  loadLoginHintSoft();
+  setInterval(async () => {
+    const b = await discoverBase();
+    const candidate = b || window.__panelBase;
+    if (candidate && await healthy(candidate)) {
+      window.__panelBase = candidate; bindApiBase(candidate);
+      showBanner('✅ اتصال برقرار شد؛ در حال بارگذاری…', 'ok');
+      setTimeout(() => location.reload(), 800);
+    }
+  }, 30000);
+})();
 </script>
 </body>
 </html>
