@@ -18,6 +18,8 @@ services:
       # آدرس عمومی ثابت: لینک کانفیگ‌ها و سابسکریپشن روی این هاست ساخته می‌شود
       PUBLIC_HOST: ${PUBLIC_HOST:-}
       PANEL_URL: ${PANEL_URL:-}
+      # Origin مجاز برای فرانت GitHub Pages (با کاما جدا می‌شود)
+      PAGES_ORIGIN: ${PAGES_ORIGIN:-}
       BACKUP_REPO: ${BACKUP_REPO:-}
       BACKUP_TOKEN: ${BACKUP_TOKEN:-}
       BACKUP_PATH: ${BACKUP_PATH:-db.json}
