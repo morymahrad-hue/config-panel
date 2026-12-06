@@ -465,6 +465,51 @@ monitor_tunnel() {
   done
 }
 
+
+# ---------- تونل‌های موازی: چند آدرس همزمان، فرانت خودش سالم‌ترین را انتخاب می‌کند ----------
+# بعضی ISPها (از جمله ایران) دامنه‌هایی مثل loca.lt را بلاک می‌کنند؛ پس فقط یک آدرس
+# کافی نیست. اینجا حداکثر ۳ آدرس سالم جمع می‌کنیم و همه را در panel-status.json می‌نویسیم.
+
+EXTRA_HOSTS_FILE="$ROOT/.runtime/public-hosts"
+
+reset_hosts() { : > "$EXTRA_HOSTS_FILE"; }
+
+add_host() {
+  local h="$1"
+  [ -n "$h" ] || return 0
+  grep -qxF "$h" "$EXTRA_HOSTS_FILE" 2>/dev/null && return 0
+  printf '%s\n' "$h" >> "$EXTRA_HOSTS_FILE"
+  log "آدرس سالم اضافه شد: https://$h"
+}
+
+# تونل cloudflare را به‌عنوان آدرس مکمل بالا می‌آورد (اگر از قبل نبود)
+start_cloudflare_extra() {
+  local bin host=""
+  bin=$(find_cloudflared) || true
+  [ -n "$bin" ] || return 1
+  nohup "$bin" tunnel --no-autoupdate --url "http://127.0.0.1:${PORT}" >>"$TUNNEL_LOG.extra" 2>&1 &
+  echo $! >"${TUNNEL_PID}.extra"
+  for _ in $(seq 1 30); do
+    host=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$TUNNEL_LOG.extra" 2>/dev/null | tail -1 | sed 's|https://||')
+    [ -n "$host" ] && break
+    sleep 1
+  done
+  [ -n "$host" ] || return 1
+  if wait_public_ok "$host" 6; then
+    add_host "$host"
+  else
+    log "آدرس مکمل Cloudflare پاسخ نداد"
+  fi
+}
+
+kill_extra_tunnels() {
+  if [ -f "${TUNNEL_PID}.extra" ]; then
+    pkill -P "$(cat "${TUNNEL_PID}.extra" 2>/dev/null)" 2>/dev/null || true
+    kill "$(cat "${TUNNEL_PID}.extra" 2>/dev/null)" 2>/dev/null || true
+    rm -f "${TUNNEL_PID}.extra"
+  fi
+}
+
 trap 'log "دریافت سیگنال توقف"; kill_tunnel; exit 0' INT TERM
 
 start_panel || exit 1
@@ -473,20 +518,34 @@ while true; do
   # ترتیب بر اساس آزمون واقعی از شبکه گیت‌هاب:
   #   Cloudflare → 200 ، localtunnel → 502 ، Serveo/localhost.run → در دسترس نیست
   # اولویت با تونلی است که واقعاً سرویس می‌دهد.
+  reset_hosts
   if try_cloudflare_named; then
+    add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
+    # آدرس مکمل: اگر ISP کاربر trycloudflare را باز کند، مسیر دوم هم آماده است
+    start_cloudflare_extra || true
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_cloudflare; then
+    add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
+    # یک تونل Cloudflare دوم با نام متفاوت تا اگر یکی بلاک شد، دیگری کار کند
+    start_cloudflare_extra || true
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_localtunnel; then
+    add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
+    # loca.lt در ایران بلاک است؛ Cloudflare را به‌عنوان مسیر دوم بالا می‌آوریم
+    log "آدرس loca.lt انتخاب شد؛ بالا آوردن مسیر جایگزین Cloudflare برای ISPهایی که آن را بلاک می‌کنند"
+    start_cloudflare_extra || true
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_serveo; then
+    add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_localhost_run; then
+    add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   else
     log "هیچ تونلی برقرار نشد؛ تلاش مجدد تا ۱۵ ثانیه دیگر"
     sleep 15
   fi
+  kill_extra_tunnels
   kill_tunnel
   sleep 3
 done

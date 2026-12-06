@@ -32,6 +32,16 @@ if (!token || !repo) {
 }
 
 const host = readHost();
+
+/* همه آدرس‌های سالم (اصلی + جایگزین) — فرانت هر کدام را باز کند کار می‌کند */
+function readAltHosts() {
+  try {
+    return fs.readFileSync('.runtime/public-hosts', 'utf8')
+      .split('\n').map(x => x.trim()).filter(Boolean)
+      .map(h => 'https://' + h.replace(/^https?:\/\//, ''))
+      .filter(u => u !== 'https://' + host);
+  } catch (e) { return []; }
+}
 if (!host) {
   console.log('آدرس عمومی پیدا نشد؛ فایل وضعیت به‌روز نمی‌شود');
   process.exit(0);
@@ -49,6 +59,7 @@ const pagesBase = (process.env.PAGES_BASE || '').replace(/\/+$/, '');
 
 const content = {
   panelUrl: `https://${host}`,
+  ...(readAltHosts().length ? { altUrls: readAltHosts() } : {}),
   panelName: 'پنل کانفیگ ساز',
   updatedAt: new Date().toISOString(),
   source: 'panel-runner',
@@ -63,7 +74,8 @@ try {
     sha = j.sha;
     try {
       const prev = JSON.parse(Buffer.from(j.content || '', 'base64').toString('utf8'));
-      if (prev && prev.panelUrl === content.panelUrl) {
+      const sameAlts = JSON.stringify((prev && prev.altUrls) || []) === JSON.stringify(content.altUrls || []);
+      if (prev && prev.panelUrl === content.panelUrl && sameAlts) {
         console.log(`وضعیت بدون تغییر است: ${content.panelUrl}`);
         process.exit(0);
       }
