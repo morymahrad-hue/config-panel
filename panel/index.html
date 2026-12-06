@@ -205,6 +205,8 @@ function IS_STATIC_HOST_FN() { return location.protocol === 'https:' && /\.githu
 
 async function api(p, opts = {}) {
   const o = Object.assign({ headers: {}, credentials: 'include' }, opts);
+  // توکن Bearer (کوکی cross-site در کروم/سافاری بلاک می‌شود)
+  try { const tk = localStorage.getItem('panelToken'); if (tk) o.headers['Authorization'] = 'Bearer ' + tk; } catch (e) {}
   // اگر بعداً آدرس بک‌اند پیدا شد، از آن استفاده کن
   if (o.json) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.json); }
   if (IS_STATIC_HOST_FN() && !window.__panelFetch) await ensureBase();
@@ -811,6 +813,7 @@ async function doLogin() {
   $('#lbtn').disabled = true;
   try {
     const r = await api('/api/login', { method: 'POST', json: { username: $('#luser').value, password: $('#lpass').value } });
+    if (r.token) { try { localStorage.setItem('panelToken', r.token); } catch (e) {} }
     $('#hTitle').textContent = r.title || 'پنل کانفیگ ساز';
     $('#hUser').textContent = '👤 ' + r.username;
     $('#login').classList.add('hidden');
@@ -842,6 +845,7 @@ async function doLogin() {
 }
 $('#logoutBtn').addEventListener('click', async () => {
   try { await api('/api/logout', { method: 'POST', json: {} }); } catch (e) {}
+  try { localStorage.removeItem('panelToken'); } catch (e) {}
   $('#app').classList.add('hidden');
   $('#login').classList.remove('hidden');
 });
