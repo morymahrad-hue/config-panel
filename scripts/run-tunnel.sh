@@ -484,17 +484,23 @@ add_host() {
 
 # تونل cloudflare را به‌عنوان آدرس مکمل بالا می‌آورد (اگر از قبل نبود)
 start_cloudflare_extra() {
-  local bin host=""
+  local bin host="" extra_log="$ROOT/tunnel-extra.log"
   bin=$(find_cloudflared) || true
   [ -n "$bin" ] || return 1
-  nohup "$bin" tunnel --no-autoupdate --url "http://127.0.0.1:${PORT}" >>"$TUNNEL_LOG.extra" 2>&1 &
+  : >"$extra_log"
+  nohup "$bin" tunnel --no-autoupdate --url "http://127.0.0.1:${PORT}" >>"$extra_log" 2>&1 &
   echo $! >"${TUNNEL_PID}.extra"
-  for _ in $(seq 1 30); do
-    host=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$TUNNEL_LOG.extra" 2>/dev/null | tail -1 | sed 's|https://||')
+  for _ in $(seq 1 35); do
+    host=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$extra_log" 2>/dev/null | tail -1 | sed 's|https://||')
     [ -n "$host" ] && break
+    kill -0 "$(cat "${TUNNEL_PID}.extra" 2>/dev/null)" 2>/dev/null || break
     sleep 1
   done
-  [ -n "$host" ] || return 1
+  if [ -z "$host" ]; then
+    log "آدرس مکمل: Cloudflare دوم آدرس نداد"
+    tail -5 "$extra_log" 2>/dev/null || true
+    return 1
+  fi
   if wait_public_ok "$host" 6; then
     add_host "$host"
   else
