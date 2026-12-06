@@ -106,6 +106,18 @@ jobs:
           echo
           echo "=== public url ==="
           cat .runtime/public-url 2>/dev/null || true
+          echo "=== all healthy hosts ==="
+          cat .runtime/public-hosts 2>/dev/null || true
+          {
+            echo '### تونل‌های سالم'
+            echo '```'
+            cat .runtime/public-hosts 2>/dev/null || echo '(none)'
+            echo '```'
+            echo '### لاگ تونل پنل'
+            echo '```'
+            tail -40 runner.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: ثبت وضعیت لینک زنده
         if: always()
