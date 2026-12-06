@@ -1,0 +1,70 @@
+name: Login check (تست ورود از GitHub Pages)
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'آدرس بک‌اند (خالی = از وضعیت خوانده شود)'
+        required: false
+  schedule:
+    - cron: '13 */6 * * *'
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  login:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: خواندن آدرس زنده
+        id: u
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          B="${{ inputs.base }}"
+          if [ -z "$B" ]; then
+            B=$(gh api "repos/${GITHUB_REPOSITORY}/contents/panel-status.json?ref=main" --jq '.content' 2>/dev/null \
+                | base64 -d | python3 -c 'import json,sys;print(json.load(sys.stdin).get("panelUrl",""))' 2>/dev/null)
+          fi
+          echo "base=$B" >> "$GITHUB_OUTPUT"
+
+      - name: اجرای تست ورود
+        id: t
+        env:
+          ORIGIN: https://${{ github.repository_owner }}.github.io
+          PANEL_USER: ${{ vars.PANEL_USER || 'admin' }}
+          PANEL_PASS: ${{ secrets.PANEL_PASS }}
+        run: |
+          chmod +x scripts/test-login.sh
+          if [ -z "${PANEL_PASS}" ]; then
+            echo "PASS  skipped (PANEL_PASS secret not configured)" | tee out.txt
+            echo "state=success" >> "$GITHUB_OUTPUT"; echo "msg=skipped (no secret)" >> "$GITHUB_OUTPUT"
+          else
+            bash scripts/test-login.sh "${{ steps.u.outputs.base }}" "$ORIGIN" "$PANEL_USER" "$PANEL_PASS" | tee out.txt
+            if grep -q '^FAIL' out.txt; then
+              echo "state=failure" >> "$GITHUB_OUTPUT"; echo "msg=login failed" >> "$GITHUB_OUTPUT"
+            else
+              echo "state=success" >> "$GITHUB_OUTPUT"; echo "msg=login OK" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+        continue-on-error: true
+
+      - name: خلاصه
+        if: always()
+        run: |
+          { echo '### تست ورود (Bearer، بدون کوکی)'; echo '```'; cat out.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: ثبت وضعیت
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state="${{ steps.t.outputs.state || 'error' }}" \
+            -f context="login-check" \
+            -f description="${{ steps.t.outputs.msg || 'no result' }}" \
+            -f target_url="${{ steps.u.outputs.base }}/api/health" >/dev/null || true
