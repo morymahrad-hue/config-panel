@@ -121,6 +121,16 @@ jobs:
             echo "URL عمومی پیدا نشد — وضعیت موفق قبلی حفظ می‌شود"
           fi
 
+      - name: انتظار برای تونل مکمل (تا ۳ دقیقه)
+        if: always()
+        run: |
+          for i in $(seq 1 36); do
+            n=$(wc -l < .runtime/public-hosts 2>/dev/null || echo 0)
+            if [ "${n:-0}" -ge 2 ]; then echo "تعداد آدرس سالم: $n"; break; fi
+            sleep 5
+          done
+          echo "=== همه آدرس‌های سالم ==="; cat .runtime/public-hosts 2>/dev/null || true
+
       - name: انتشار آدرس زنده در Pages (شروع)
         if: always()
         env:
