@@ -534,6 +534,7 @@ while true; do
   #   Cloudflare → 200 ، localtunnel → 502 ، Serveo/localhost.run → در دسترس نیست
   # اولویت با تونلی است که واقعاً سرویس می‌دهد.
   reset_hosts
+  # ترتیب: Cloudflare اول (در ایران باز است)؛ loca.lt فقط آخرین گزینه
   if try_cloudflare_named; then
     add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
     # آدرس مکمل: اگر ISP کاربر trycloudflare را باز کند، مسیر دوم هم آماده است
