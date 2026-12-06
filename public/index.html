@@ -868,27 +868,52 @@ function readCachedBase() {
 }
 function cacheBase(b) { try { localStorage.setItem('panelApiBase', b); } catch (e) {} }
 
-function parseStatus(d) {
-  if (!d) return '';
+function parseStatusAll(d) {
+  if (!d) return [];
   let obj = d;
-  if (typeof d === 'string') { try { obj = JSON.parse(d); } catch (e) { return ''; } }
-  // پاسخ contents API
-  if (obj.content) { try { obj = JSON.parse(atob(String(obj.content).replace(/\s/g, ''))); } catch (e) { return ''; } }
-  return String((obj && (obj.panelUrl || obj.panel_url || obj.url)) || '').trim().replace(/\/+$/, '');
+  if (typeof d === 'string') { try { obj = JSON.parse(d); } catch (e) { return []; } }
+  if (obj.content) { try { obj = JSON.parse(atob(String(obj.content).replace(/\s/g, ''))); } catch (e) { return []; } }
+  if (!obj) return [];
+  const raw = [];
+  if (obj.panelUrl || obj.panel_url || obj.url) raw.push(obj.panelUrl || obj.panel_url || obj.url);
+  (obj.altUrls || []).forEach(u => raw.push(u));
+  return raw
+    .map(u => String(u || '').trim().replace(/\/+$/, ''))
+    .filter(u => /^https?:\/\//.test(u))
+    .filter((u, i, a) => a.indexOf(u) === i);
 }
 
+function parseStatus(d) {
+  const all = parseStatusAll(d);
+  return all[0] || '';
+}
+
+/* همه آدرس‌های کاندید را از همه منابع جمع می‌کند، سپس از دید همین کاربر
+   هر کدام را تست می‌کند و اولین آدرسی که واقعاً جواب دهد برمی‌گردد.
+   این کار بلاک بودن یک دامنه (مثلاً loca.lt در ایران) را بی‌اثر می‌کند. */
 async function discoverBase() {
   const q = new URLSearchParams(location.search).get('api');
-  if (q) { cacheBase(q.replace(/\/+$/, '')); return q.replace(/\/+$/, ''); }
+  if (q) { const b = q.replace(/\/+$/, ''); cacheBase(b); return b; }
+
+  const candidates = [];
+  const push = list => list.forEach(u => { if (!candidates.includes(u)) candidates.push(u); });
+
+  const cached = readCachedBase();
+  if (cached) candidates.push(cached);
+
   for (const src of STATUS_SOURCES) {
     try {
       const r = await fetch(src + (src.includes('?') ? '&' : '?') + 'x=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) continue;
-      const b = parseStatus(await r.text());
-      if (b) { cacheBase(b); return b; }
+      const all = parseStatusAll(await r.text());
+      if (all.length) { push(all); break; }   // اولین منبعی که داده دارد کافی است
     } catch (e) { /* منبع بعدی */ }
   }
-  return readCachedBase();
+
+  for (const c of candidates) {
+    if (await healthy(c)) { cacheBase(c); return c; }
+  }
+  return cached || candidates[0] || '';
 }
 
 async function healthy(base) {
@@ -915,6 +940,27 @@ function showBanner(msg, kind) {
 function bindApiBase(base) {
   window.__panelFetch = (p, o) => fetch(base + p, o);
   rewireApiLinks(base);
+}
+
+/* اگر بک‌اند از این شبکه بلاک باشد، همه آدرس‌های جایگزین را نشان بده */
+async function renderAltLinks() {
+  if (document.getElementById('p-alts')) return;
+  const list = [];
+  for (const src of STATUS_SOURCES) {
+    try {
+      const r = await fetch(src + (src.includes('?') ? '&' : '?') + 'x=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) continue;
+      parseStatusAll(await r.text()).forEach(u => { if (!list.includes(u)) list.push(u); });
+      if (list.length) break;
+    } catch (e) {}
+  }
+  if (!list.length) return;
+  const box = document.createElement('div');
+  box.id = 'p-alts';
+  box.style.cssText = 'margin:8px;padding:12px;border:1px solid #1f2c4a;border-radius:10px;background:#0b1224;font-size:13px;font-family:Tahoma';
+  box.innerHTML = '<div style="margin-bottom:8px;color:#8ea0bf">آدرس‌های موجود بک‌اند — هر کدام برای شبکهٔ شما باز شد، همان را استفاده کنید:</div>' +
+    list.map(u => '<div style="margin:4px 0"><a style="color:#22d3ee" target="_blank" rel="noopener" href="' + u + '/api/health">' + u + '</a></div>').join('');
+  document.body.appendChild(box);
 }
 
 function loadLoginHintSoft() {
@@ -951,7 +997,8 @@ const IS_STATIC_HOST = location.protocol === 'https:' && /\.github\.io$/i.test(l
 
   window.__panelBase = base;
   bindApiBase(base);
-  showBanner('⚠️ بک‌اند پنل موقتاً در دسترس نیست — این صفحه دائمی است و خودکار وصل می‌شود (هر ۳۰ ثانیه).', 'bad');
+  showBanner('⚠️ هیچ‌کدام از آدرس‌های بک‌اند از شبکهٔ شما پاسخ نداد (ممکن است دامنه‌ای مثل loca.lt بلاک باشد). صفحه دائمی است و هر ۳۰ ثانیه خودکار تلاش می‌کند.', 'bad');
+  renderAltLinks();
   loadLoginHintSoft();
   setInterval(async () => {
     const b = await discoverBase();
