@@ -1,0 +1,59 @@
+name: CORS check (تست اتصال مرورگر)
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'آدرس بک‌اند'
+        required: true
+      origin:
+        description: 'Origin فرانت (مثلاً https://morymahrad-hue.github.io)'
+        required: false
+        default: 'https://morymahrad-hue.github.io'
+  schedule:
+    - cron: '41 */3 * * *'
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  cors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: خواندن آدرس زنده از وضعیت
+        id: url
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BASE="${{ inputs.base }}"
+          if [ -z "$BASE" ]; then
+            BASE=$(gh api "repos/${GITHUB_REPOSITORY}/contents/panel-status.json?ref=main" --jq '.content' 2>/dev/null | base64 -d | python3 -c 'import json,sys;print(json.load(sys.stdin).get("panelUrl",""))' 2>/dev/null)
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "بررسی: $BASE"
+
+      - name: اجرای تست CORS
+        id: t
+        run: |
+          chmod +x scripts/test-cors.sh
+          if bash scripts/test-cors.sh "${{ steps.url.outputs.base }}" "${{ inputs.origin }}"; then
+            echo "state=success" >> "$GITHUB_OUTPUT"; echo "msg=OK" >> "$GITHUB_OUTPUT"
+          else
+            echo "state=failure" >> "$GITHUB_OUTPUT"; echo "msg=CORS/backend problem" >> "$GITHUB_OUTPUT"
+          fi
+        continue-on-error: true
+
+      - name: انتشار نتیجه
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state="${{ steps.t.outputs.state || 'error' }}" \
+            -f context="cors-check" \
+            -f description="${{ steps.t.outputs.msg || 'no result' }}" \
+            -f target_url="${{ steps.url.outputs.base }}/api/health" >/dev/null || true
