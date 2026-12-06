@@ -910,6 +910,11 @@ async function discoverBase() {
     } catch (e) { /* منبع بعدی */ }
   }
 
+  // دامنه‌های بلاک‌شده در ایران را آخر صف بگذار (loca.lt / locut.us / serveo)
+  const BLOCKED = /(^|\.)(loca\.lt|localtunnel\.me|serveo\.net|lhr\.life|localhost\.run)$/i;
+  const rank = u => (BLOCKED.test(new URL(u).hostname) ? 1 : 0);
+  candidates.sort((a, b) => rank(a) - rank(b));
+
   for (const c of candidates) {
     if (await healthy(c)) { cacheBase(c); return c; }
   }
