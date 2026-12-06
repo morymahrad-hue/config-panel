@@ -508,6 +508,15 @@ start_cloudflare_extra() {
   fi
 }
 
+publish_status_now() {
+  [ -n "${GITHUB_TOKEN:-}" ] || return 0
+  [ -n "${GITHUB_REPOSITORY:-}" ] || return 0
+  command -v node >/dev/null 2>&1 || return 0
+  ( cd "$ROOT" && GITHUB_TOKEN="$GITHUB_TOKEN" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" \
+      PAGES_BASE="${PAGES_BASE:-}" node scripts/publish-status.mjs >>"$ROOT/.runtime/publish.log" 2>&1 ) || true
+  log "وضعیت (همراه آدرس‌های جایگزین) منتشر شد"
+}
+
 kill_extra_tunnels() {
   if [ -f "${TUNNEL_PID}.extra" ]; then
     pkill -P "$(cat "${TUNNEL_PID}.extra" 2>/dev/null)" 2>/dev/null || true
@@ -529,23 +538,28 @@ while true; do
     add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
     # آدرس مکمل: اگر ISP کاربر trycloudflare را باز کند، مسیر دوم هم آماده است
     start_cloudflare_extra || true
+    publish_status_now
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_cloudflare; then
     add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
     # یک تونل Cloudflare دوم با نام متفاوت تا اگر یکی بلاک شد، دیگری کار کند
     start_cloudflare_extra || true
+    publish_status_now
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_localtunnel; then
     add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
     # loca.lt در ایران بلاک است؛ Cloudflare را به‌عنوان مسیر دوم بالا می‌آوریم
     log "آدرس loca.lt انتخاب شد؛ بالا آوردن مسیر جایگزین Cloudflare برای ISPهایی که آن را بلاک می‌کنند"
     start_cloudflare_extra || true
+    publish_status_now
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_serveo; then
     add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
+    publish_status_now
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   elif try_localhost_run; then
     add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
+    publish_status_now
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
   else
     log "هیچ تونلی برقرار نشد؛ تلاش مجدد تا ۱۵ ثانیه دیگر"

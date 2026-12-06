@@ -84,6 +84,10 @@ jobs:
           fi
 
       - name: اجرای پنل و تونل عمومی
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PAGES_BASE: ${{ vars.PAGES_BASE || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
         run: |
           chmod +x scripts/run-tunnel.sh
           nohup bash scripts/run-tunnel.sh > runner.log 2>&1 &
