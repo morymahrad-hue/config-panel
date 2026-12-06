@@ -85,9 +85,9 @@ try {
   if (put.ok) console.log(`وضعیت در شاخه ${branch} ذخیره شد: ${content.panelUrl}`);
   else console.log(`ذخیره وضعیت ناموفق بود: HTTP ${put.status}`);
 
-  /* همان وضعیت روی شاخه main در docs/panel-status.json هم نوشته می‌شود
+  /* همان وضعیت روی شاخه main در panel-status.json ریشه هم نوشته می‌شود
      تا اگر کاربر شاخه وضعیت را نداشته باشد، صفحه Pages همیشه آدرس درست را نشان دهد. */
-  const docsApi = `https://api.github.com/repos/${repo}/contents/docs/panel-status.json`;
+  const docsApi = `https://api.github.com/repos/${repo}/contents/panel-status.json`;
   try {
     const cur = await fetch(`${docsApi}?ref=main`, { headers });
     let dsha = null;
