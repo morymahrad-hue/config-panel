@@ -23,15 +23,25 @@ jobs:
       - name: بررسی آدرس
         run: |
           URL="${{ inputs.url }}"
-          H=$(curl -s -o body.txt -w '%{http_code}' --max-time 25 \
-            -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' \
-            "${URL%/}/api/health" || true)
-          P=$(curl -s -o page.html -w '%{http_code}' --max-time 25 \
-            -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' \
-            "${URL%/}/" || true)
+          # اگر آدرس خودش فایل است (json/js/...) مستقیم همان را بخوان؛
+          # در غیر این صورت صفحه + مسیر سلامت پنل را هم امتحان کن.
+          case "$URL" in
+            *.json|*.js|*.txt|*.html)
+              P=$(curl -s -o page.html -w '%{http_code}' --max-time 25 \
+                -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' "${URL%/}" || true)
+              H=- ;;
+            *)
+              H=$(curl -s -o body.txt -w '%{http_code}' --max-time 25 \
+                -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' \
+                "${URL%/}/api/health" || true)
+              P=$(curl -s -o page.html -w '%{http_code}' --max-time 25 \
+                -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' \
+                "${URL%/}/" || true) ;;
+          esac
           SNIP=$(tr -d '\n' < body.txt 2>/dev/null | head -c 90)
+          BODY=$(tr -d '\n' < page.html 2>/dev/null | head -c 120)
           echo "health=$H page=$P body=$SNIP"
-          DESC="health=${H} page=${P} ${SNIP}"
+          DESC="health=${H} page=${P} ${SNIP}${BODY}"
           echo "DESC=$DESC" >> "$GITHUB_ENV"
 
       - name: انتشار نتیجه
