@@ -208,7 +208,16 @@ async function api(p, opts = {}) {
   // اگر بعداً آدرس بک‌اند پیدا شد، از آن استفاده کن
   if (o.json) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.json); }
   if (IS_STATIC_HOST_FN() && !window.__panelFetch) await ensureBase();
-  const r = await (window.__panelFetch ? window.__panelFetch(p, o) : fetch(API_BASE + p, o));
+  let r;
+  try {
+    r = await (window.__panelFetch ? window.__panelFetch(p, o) : fetch(API_BASE + p, o));
+  } catch (netErr) {
+    // «Failed to fetch» یعنی بک‌اند در دسترس نیست یا CORS اجازه نمی‌دهد
+    window.__panelLastNetError = Date.now();
+    const e = new Error('ارتباط با بک‌اند پنل برقرار نشد. لینک دائمی سالم است؛ در حال تلاش خودکار برای اتصال…');
+    e.isNetwork = true;
+    throw e;
+  }
   const t = await r.text();
   let d; try { d = JSON.parse(t); } catch (e) { d = { raw: t }; }
   if (!r.ok) throw new Error(d.error || ('خطا ' + r.status));
@@ -807,7 +816,28 @@ async function doLogin() {
     $('#login').classList.add('hidden');
     $('#app').classList.remove('hidden');
     setView('dash');
-  } catch (e) { $('#lerr').textContent = e.message; }
+  } catch (e) {
+    $('#lerr').textContent = e.message;
+    if (e.isNetwork) {
+      // تلاش خودکار برای اتصال مجدد
+      let left = 10;
+      const timer = setInterval(async () => {
+        left -= 1;
+        $('#lerr').textContent = e.message + ' (' + left + ' ثانیه)';
+        if (left > 0) return;
+        clearInterval(timer);
+        const base = await discoverBase();
+        if (base && await healthy(base)) {
+          window.__panelBase = base; bindApiBase(base);
+          $('#lerr').textContent = '';
+          showBanner('✅ اتصال برقرار شد.', 'ok');
+          location.reload();
+        } else {
+          left = 10;
+        }
+      }, 1000);
+    }
+  }
   $('#lbtn').disabled = false;
 }
 $('#logoutBtn').addEventListener('click', async () => {
@@ -870,7 +900,11 @@ function showBanner(msg, kind) {
   el.id = 'p-banner';
   const bg = kind === 'bad' ? '#7f1d1d' : kind === 'ok' ? '#064e3b' : '#0f2a4a';
   el.style.cssText = 'position:sticky;top:0;z-index:9;background:' + bg + ';color:#e6edf7;padding:10px 14px;font-size:13px;border-radius:10px;margin:8px;text-align:center;font-family:Tahoma';
-  el.textContent = msg;
+  el.textContent = msg + ' ';
+  const a = document.createElement('a');
+  a.href = 'diag.html'; a.textContent = '🩺 عیب‌یابی';
+  a.style.cssText = 'color:#22d3ee;margin-inline-start:8px;text-decoration:underline';
+  el.appendChild(a);
   document.body.prepend(el);
 }
 
