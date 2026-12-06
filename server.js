@@ -526,6 +526,13 @@ route('POST', '/api/logout', ctx => {
 
 route('GET', '/api/health', ctx => sendJSON(ctx.res, 200, { ok: true, version: VERSION, time: new Date().toISOString() }, { 'Access-Control-Allow-Origin': '*' }), { noauth: true });
 
+/* آدرس عمومی خود پنل — فرانت روی GitHub Pages از همین‌جا هم می‌تواند بک‌اند را پیدا کند */
+route('GET', '/api/panel-status', ctx => {
+  const host = db.settings.publicHost || db.settings.detectedHost || '';
+  const url = db.settings.panelUrl || (host ? 'https://' + host : '');
+  sendJSON(ctx.res, 200, { panelUrl: url, panelName: db.settings.panelTitle || 'پنل کانفیگ ساز', updatedAt: new Date().toISOString(), source: 'backend' }, { 'Access-Control-Allow-Origin': '*' });
+}, { noauth: true });
+
 route('POST', '/api/internal/public-url', ctx => {
   if (!INTERNAL_TOKEN) return sendErr(ctx.res, 403, 'internal endpoint disabled');
   const remote = String(ctx.req.socket.remoteAddress || '');
@@ -934,8 +941,9 @@ function allowedOrigin(req) {
   if (!origin) return '';
   const list = String(PAGES_ORIGIN).split(',').map(x => x.trim()).filter(Boolean);
   if (list.length) return list.includes(origin) ? origin : '';
-  // پیش‌فرض: هر زیردامنه‌ی *.github.io و localhost
+  // پیش‌فرض: هر زیردامنه‌ی *.github.io، دامنه سفارشی Pages و localhost
   if (/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(origin)) return origin;
+  if (/^https:\/\/(www\.)?lgtm\.github\.io$/i.test(origin)) return origin;
   if (/^https?:\/\/localhost(:\d+)?$/i.test(origin)) return origin;
   return '';
 }

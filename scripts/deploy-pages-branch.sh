@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# انتشار سایت دائمی روی شاخه gh-pages (بدون نیاز به تنظیمات Pages در مخزن)
+#   bash scripts/deploy-pages-branch.sh
+# خروجی: https://<owner>.github.io/<repo>/
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+BRANCH="${PAGES_BRANCH:-gh-pages}"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+# ۱) صفحه اصلی سایت (وضعیت) و ریدایرکت ریشه
+cp pages/index.html "$WORK/index.html"
+# ۲) خود پنل (فرانت ادمین) در زیرمسیر panel/
+mkdir -p "$WORK/panel"
+cp public/index.html "$WORK/panel/index.html"
+cp public/qr.js "$WORK/panel/qr.js"
+# ۳) وضعیت هم‌ریشه — اولین منبعی که فرانت می‌خواند و روی خود دامنه سرو می‌شود
+if [ -f docs/panel-status.json ]; then cp docs/panel-status.json "$WORK/panel-status.json"; fi
+# ۴) پشتیبان ۴۰۴ برای مسیرهای ناشناخته (SPA-like): همان فرانت پنل
+cp public/index.html "$WORK/404.html"
+# ۵) جلوگیری از پردازش Jekyll
+: > "$WORK/.nojekyll"
+
+cd "$WORK"
+git init -q
+git checkout -q -b "$BRANCH"
+git add -A
+git -c user.name="config-panel" -c user.email="actions@users.noreply.github.com" \
+    commit -qm "pages: permanent panel site"
+git push -f "https://x-access-token:${GITHUB_TOKEN:?GITHUB_TOKEN لازم است}@github.com/${GITHUB_REPOSITORY:?GITHUB_REPOSITORY لازم است}.git" "$BRANCH:$BRANCH"
+
+echo "✅ سایت روی شاخه $BRANCH منتشر شد:"
+echo "   https://${GITHUB_REPOSITORY%%/*}.github.io/${GITHUB_REPOSITORY##*/}/panel/"
