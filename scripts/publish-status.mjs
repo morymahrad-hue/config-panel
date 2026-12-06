@@ -75,7 +75,9 @@ try {
     try {
       const prev = JSON.parse(Buffer.from(j.content || '', 'base64').toString('utf8'));
       const sameAlts = JSON.stringify((prev && prev.altUrls) || []) === JSON.stringify(content.altUrls || []);
-      if (prev && prev.panelUrl === content.panelUrl && sameAlts) {
+      // اگر آدرس جایگزین اضافه شده، حتماً بنویس (حتی اگر primary تغییر نکرده باشد)
+      const gainedAlts = (content.altUrls || []).length > ((prev && prev.altUrls) || []).length;
+      if (prev && prev.panelUrl === content.panelUrl && sameAlts && !gainedAlts) {
         console.log(`وضعیت بدون تغییر است: ${content.panelUrl}`);
         process.exit(0);
       }
