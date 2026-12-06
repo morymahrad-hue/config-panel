@@ -1,6 +1,8 @@
 {
-  "panelUrl": "https://reno-vertical-screenshot-cms.trycloudflare.com",
+  "panelUrl": "https://mahradpanel.loca.lt",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-06T08:52:24.071Z",
-  "source": "panel-runner"
+  "updatedAt": "2026-12-06T14:18:00.601Z",
+  "source": "panel-runner",
+  "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
+  "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
 }
