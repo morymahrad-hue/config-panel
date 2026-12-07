@@ -543,6 +543,22 @@ route('POST', '/api/logout', ctx => {
 
 route('GET', '/api/health', ctx => sendJSON(ctx.res, 200, { ok: true, version: VERSION, time: new Date().toISOString() }, { 'Access-Control-Allow-Origin': '*' }), { noauth: true });
 
+/* وضعیت پایداری — بدون احراز هویت، فقط اطلاعات غیرحساس.
+   این مسیر برای تشخیص این است که بکاپ دیتابیس واقعاً تنظیم شده یا نه. */
+route('GET', '/api/persist-status', ctx => {
+  const configured = !!(BACKUP_REPO && BACKUP_TOKEN);
+  const lastLines = xrayState.logs.filter(l => /بکاپ|bازیابی|بازیابی/.test(l)).slice(-4);
+  sendJSON(ctx.res, 200, {
+    configured,
+    repo: configured ? BACKUP_REPO : '',
+    branch: BACKUP_BRANCH,
+    path: BACKUP_PATH,
+    lastBackupHash: lastBackupHash ? 'set' : 'none',
+    backupSha: backupSha ? 'set' : 'none',
+    recent: lastLines
+  }, { 'Access-Control-Allow-Origin': '*' });
+}, { noauth: true });
+
 /* آدرس عمومی خود پنل — فرانت روی GitHub Pages از همین‌جا هم می‌تواند بک‌اند را پیدا کند */
 route('GET', '/api/panel-status', ctx => {
   const host = db.settings.publicHost || db.settings.detectedHost || '';
