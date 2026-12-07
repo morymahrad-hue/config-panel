@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://mahradpanel.loca.lt",
+  "panelUrl": "https://cowboy-action-timeline-mic.trycloudflare.com",
+  "altUrls": [
+    "https://performance-ocean-constantly-spot.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-07T17:23:31.160Z",
+  "updatedAt": "2026-12-07T17:39:54.842Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
