@@ -65,7 +65,8 @@ start_panel() {
     ADMIN_PASS="$ADMIN_PASS" ADMIN_PASS_SHA256="$ADMIN_PASS_SHA256" \
     PANEL_INTERNAL_TOKEN="$INTERNAL_TOKEN" \
     BACKUP_REPO="${BACKUP_REPO:-}" BACKUP_TOKEN="${BACKUP_TOKEN:-}" \
-    BACKUP_PATH="${BACKUP_PATH:-db.json}" BACKUP_BRANCH="${BACKUP_BRANCH:-main}" \
+    BACKUP_PATH="${BACKUP_PATH:-panel-db.json}" BACKUP_BRANCH="${BACKUP_BRANCH:-panel-data}" \
+    STABLE_HOST="${STABLE_HOST:-}" \
     nohup node "$ROOT/server.js" >>"$PANEL_LOG" 2>&1 &
   echo $! >"$PANEL_PID"
   for _ in $(seq 1 30); do

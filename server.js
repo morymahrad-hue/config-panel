@@ -1153,6 +1153,7 @@ loadDB();
 restoreFromGitHub();
 restartXray();
 setInterval(backupToGitHub, 5 * 60 * 1000);
+setTimeout(backupToGitHub, 8000);   // اولین بکاپ بلافاصله پس از بالا آمدن
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log('==============================================');
