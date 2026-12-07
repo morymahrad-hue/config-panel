@@ -810,6 +810,7 @@ route('GET', '/api/settings', ctx => sendJSON(ctx.res, 200, {
   adminUser: db.settings.adminUser,
   panelTitle: db.settings.panelTitle,
   publicHost: db.settings.publicHost,
+  stableHost: db.settings.stableHost || '',
   panelUrl: db.settings.panelUrl,
   detectedHost: db.settings.detectedHost,
   xrayPort: XRAY_PORT,
@@ -829,6 +830,7 @@ route('POST', '/api/settings', ctx => {
       delete db.settings.stableHostWarning;
     }
   }
+  if ('stableHost' in b) db.settings.stableHost = String(b.stableHost || '').trim();
   if ('panelUrl' in b) db.settings.panelUrl = String(b.panelUrl || '').trim();
   saveDB();
   sendJSON(ctx.res, 200, { ok: true });
@@ -896,32 +898,37 @@ function subHeaders(u) {
 }
 
 function handleSub(req, res, url) {
-  const m = url.pathname.match(/^\/s\/([a-f0-9]{16,64})(?:\/(clash|singbox|links|info))?$/);
+  /* مسیرهای سابسکریپشن:
+       /s/<token>/                     → پایه (هاست از تنظیمات)
+       /s/<token>/<format>             → links | info | clash | singbox
+       /s/<token>/<gateway>/           → همان پایه، ولی هاست = دامنه دروازه
+       /s/<token>/<gateway>/<format>   → هاست دامنه + فرمت مشخص
+     قالب دروازه اجازه می‌دهد لینک کاربر هرگز عوض نشود و همیشه به تونل سالم برسد. */
+  const m = url.pathname.match(/^\/s\/([a-f0-9]{16,64})(?:\/([a-z0-9.-]+))?(?:\/(clash|singbox|links|info))?$/i);
   if (!m) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('not found'); }
   const u = db.users.find(x => x.token === m[1]);
   if (!u) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('not found'); }
-  // دروازه: اگر بخش دوم یک دامنه باشد، آدرس‌های تولیدشده باید همان دامنه را داشته باشند
-  /* بخش دوم می‌تواند یکی از این دو باشد:
-       - نام فرمت: links | info | clash | singbox  → انتخاب خروجی
-       - دامنه دروازه: panel.example.com           → هاست پایدار
-     قبلاً این دو قاطی می‌شدند و /s/<token>/links کل لینک‌ها را با هاست «links» می‌ساخت. */
+
   const FORMATS = ['links', 'info', 'clash', 'singbox'];
   let gateway = m[2] || '';
   let inlineFmt = '';
   if (gateway && FORMATS.includes(gateway.toLowerCase()) && !m[3]) {
-    inlineFmt = gateway.toLowerCase();
+    inlineFmt = gateway.toLowerCase();   // /s/<token>/links  ← فرمت، نه دامنه
     gateway = '';
   }
   global.__subHostOverride = (gateway && /\.[a-z]/i.test(gateway) && !FORMATS.includes(gateway.toLowerCase()))
     ? gateway.replace(/^https?:\/\//, '').replace(/\/+$/, '')
     : '';
+
   if (!activeUser(u)) {
+    global.__subHostOverride = '';
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('CONFIG_EXPIRED_OR_DISABLED');
   }
   const links = activeConfigsFor(u).map(x => x.link);
   const H = subHeaders(u);
   const fmt = m[3] || inlineFmt || '';
+  global.__subHostOverride = '';   // فقط هنگام ساخت لینک‌ها لازم بود
   if (fmt === 'clash') {
     res.writeHead(200, Object.assign({ 'Content-Type': 'text/yaml; charset=utf-8', 'Content-Disposition': 'attachment; filename="clash.yaml"' }, H));
     return res.end(genClash(u));

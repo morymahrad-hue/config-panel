@@ -16,6 +16,9 @@ mkdir -p "$WORK/panel"
 cp panel/index.html "$WORK/panel/index.html"
 cp panel/qr.js "$WORK/panel/qr.js"
 cp panel/diag.html "$WORK/panel/diag.html" 2>/dev/null || true
+cp panel/gw.html "$WORK/panel/gw.html" 2>/dev/null || true
+# کپی هم‌ریشه برای /panel/panel-status.json
+if [ -f "$WORK/panel-status.json" ]; then cp "$WORK/panel-status.json" "$WORK/panel/panel-status.json"; fi
 # ۳) وضعیت هم‌ریشه — اولین منبعی که فرانت می‌خواند و روی خود دامنه سرو می‌شود
 SRC="$PWD/panel-status.json"; [ -f "$SRC" ] || SRC="$PWD/docs/panel-status.json"
 if [ -f "$SRC" ]; then cp "$SRC" "$WORK/panel-status.json"; fi
