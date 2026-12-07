@@ -545,6 +545,11 @@ route('GET', '/api/health', ctx => sendJSON(ctx.res, 200, { ok: true, version: V
 
 /* وضعیت پایداری — بدون احراز هویت، فقط اطلاعات غیرحساس.
    این مسیر برای تشخیص این است که بکاپ دیتابیس واقعاً تنظیم شده یا نه. */
+route('GET', '/api/persist-ok', ctx => sendJSON(ctx.res, 200, {
+  ok: !!backupSha,
+  cfg: !!(BACKUP_REPO && BACKUP_TOKEN)
+}, { 'Access-Control-Allow-Origin': '*' }), { noauth: true });
+
 route('GET', '/api/persist-status', ctx => {
   const configured = !!(BACKUP_REPO && BACKUP_TOKEN);
   const lastLines = xrayState.logs.filter(l => /بکاپ|bازیابی|بازیابی/.test(l)).slice(-4);
