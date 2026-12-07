@@ -50,6 +50,10 @@ jobs:
       # CF_TUNNEL_TOKEN از داشبورد Cloudflare Zero Trust و CF_TUNNEL_HOST مثل panel.example.com
       CF_TUNNEL_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
       CF_TUNNEL_HOST: ${{ secrets.CF_TUNNEL_HOST }}
+      STABLE_HOST: ${{ secrets.CF_TUNNEL_HOST }}
+      # توکن خود اکشن برای پشتیبان‌گیری در همان مخزن (مسیر جایگزین پایدار)
+      PANEL_FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
       SERVEO_SSH_KEY: ${{ secrets.SERVEO_SSH_KEY }}
       SERVEO_HOST: ${{ secrets.SERVEO_HOST || 'mahradpanel' }}
       SERVEO_USER: ${{ secrets.SERVEO_USER }}
