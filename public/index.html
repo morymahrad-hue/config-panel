@@ -436,6 +436,8 @@ async settings() {
       <label>عنوان پنل</label><input id="sTitle" value="${esc(s.panelTitle)}">
       <label>هاست عمومی کانفیگ‌ها (خالی = خودکار)</label><input id="sPubHost" class="ltr" value="${esc(s.publicHost)}" placeholder="vpn.example.com">
       <label>آدرس پایه سابسکریپشن (خالی = خودکار)</label><input id="sPanelUrl" class="ltr" value="${esc(s.panelUrl)}" placeholder="https://panel.example.com">
+      <label>دامنه ثابت کانفیگ‌ها (پایدار — اختیاری)</label><input id="sStableHost" class="ltr" value="${esc(s.stableHost || '')}" placeholder="panel.example.com">
+      <div class="hint" style="font-size:12px;color:#8ea0bf">اگر پر شود، لینک کانفیگ‌ها همیشه این دامنه را می‌گیرد و با تغییر تونل عوض نمی‌شود.</div>
       <div class="mut" style="margin-top:8px">هاست فعلی شناسایی‌شده: <span class="code">${esc(s.detectedHost || '—')}</span></div>
       <button class="btn primary" id="sSave" style="margin-top:14px">💾 ذخیره</button>
     </div>
@@ -521,7 +523,7 @@ function afterRender(v) {
   if (v === 'settings') {
     $('#sSave').addEventListener('click', async () => {
       try {
-        await api('/api/settings', { method: 'POST', json: { panelTitle: $('#sTitle').value, publicHost: $('#sPubHost').value, panelUrl: $('#sPanelUrl').value } });
+        await api('/api/settings', { method: 'POST', json: { panelTitle: $('#sTitle').value, publicHost: $('#sPubHost').value, panelUrl: $('#sPanelUrl').value, stableHost: ($('#sStableHost') || {}).value || '' } });
         $('#hTitle').textContent = $('#sTitle').value || 'پنل کانفیگ ساز';
         toast('✅ تنظیمات ذخیره شد'); setView('settings');
       } catch (e) { toast(e.message, true); }

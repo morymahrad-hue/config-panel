@@ -39,10 +39,13 @@ jobs:
       ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
       # رمز محیطی همیشه بر رمز ذخیره‌شده در دیتابیس اولویت دارد.
       ADMIN_PASS_FORCE: '1'
-      BACKUP_REPO: ${{ secrets.BACKUP_REPO }}
-      BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
-      BACKUP_PATH: ${{ secrets.BACKUP_PATH || 'db.json' }}
-      BACKUP_BRANCH: ${{ secrets.BACKUP_BRANCH || 'main' }}
+      # پایداری دیتابیس بدون هیچ Secret اضافه: با همان توکن خود اکشن،
+      # db.json در شاخه panel-data ذخیره و در هر ری‌استارت بازیابی می‌شود.
+      # UUID/توکن کاربران ثابت می‌ماند => کانفیگ‌ها با هر چرخه رانر نمی‌میرند.
+      BACKUP_REPO: ${{ secrets.BACKUP_REPO || github.repository }}
+      BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN || secrets.GITHUB_TOKEN }}
+      BACKUP_PATH: ${{ secrets.BACKUP_PATH || 'panel-db.json' }}
+      BACKUP_BRANCH: ${{ secrets.BACKUP_BRANCH || 'panel-data' }}
       # تونل دائمی روی دامنه خودتان (اختیاری اما توصیه‌شده):
       # CF_TUNNEL_TOKEN از داشبورد Cloudflare Zero Trust و CF_TUNNEL_HOST مثل panel.example.com
       CF_TUNNEL_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
