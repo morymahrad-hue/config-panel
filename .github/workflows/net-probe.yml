@@ -1,0 +1,14 @@
+name: Net probe (دسترسی شبکه رانر)
+on: { workflow_dispatch: {} }
+permissions: { contents: read, statuses: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          node --version
+          bash scripts/probe-gh.sh
+          echo '--- curl ---'; curl -s -o /dev/null -w 'curl api.github.com → %{http_code}\n' https://api.github.com/rate_limit
