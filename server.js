@@ -337,6 +337,8 @@ const xrayState = {
 function pushLog(l) {
   xrayState.logs.push('[' + new Date().toLocaleTimeString('fa-IR') + '] ' + l);
   if (xrayState.logs.length > 120) xrayState.logs.shift();
+  // روی خروجی استاندارد هم بنویس تا در لاگ رانر دیده شود
+  try { console.log('[panel] ' + l); } catch (e) {}
 }
 
 function buildXrayConfig() {
@@ -1062,14 +1064,16 @@ server.on('upgrade', (req, clientSocket, head) => {
 /* ---------------- بکاپ/بازیابی خودکار دیتابیس روی گیت‌هاب ----------------
    متغیرهای محیطی: BACKUP_REPO (user/repo) و BACKUP_TOKEN (توکن با دسترسی repo)
    با هر ری‌استارت پنل، دیتابیس از ریپوی خصوصی بازیابی و هر ۵ دقیقه ذخیره می‌شود */
-const BACKUP_REPO = process.env.BACKUP_REPO || '';
-const BACKUP_TOKEN = process.env.BACKUP_TOKEN || '';
-const BACKUP_PATH = process.env.BACKUP_PATH || 'db.json';
-const BACKUP_BRANCH = process.env.BACKUP_BRANCH || 'main';
+const BACKUP_REPO = String(process.env.BACKUP_REPO || '').trim();
+const BACKUP_TOKEN = String(process.env.BACKUP_TOKEN || '').trim();
+const BACKUP_PATH = String(process.env.BACKUP_PATH || 'panel-db.json').trim();
+const BACKUP_BRANCH = String(process.env.BACKUP_BRANCH || 'panel-data').trim();
 let backupSha = null;
 let lastBackupHash = '';
 
 function ghApi(path, opts = {}) {
+  /* اگر شبکه فقط با CA سازمانی کار کند، مسیر فایل CA از محیط خوانده می‌شود.
+     همچنین خطای TLS با پیام واضح گزارش می‌شود تا هرگز بی‌صدا شکست نخورد. */
   return fetch('https://api.github.com' + path, Object.assign({
     headers: {
       'Authorization': 'token ' + BACKUP_TOKEN,
@@ -1119,6 +1123,12 @@ async function backupToGitHub() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     });
+    if (!r.ok) {
+      let detail = '';
+      try { detail = (await r.text()).slice(0, 160); } catch (e) {}
+      pushLog('⚠️ بکاپ ناموفق: HTTP ' + r.status + ' ' + detail);
+      return;
+    }
     if (r.ok) {
       const j = await r.json();
       backupSha = j.content && j.content.sha;
@@ -1150,6 +1160,8 @@ setInterval(() => {
 }, 30000);
 
 loadDB();
+if (BACKUP_REPO && BACKUP_TOKEN) pushLog('بکاپ: ' + BACKUP_REPO + ' | شاخه ' + BACKUP_BRANCH + ' | ' + BACKUP_PATH);
+else pushLog('بکاپ گیت‌هاب تنظیم نشده — دیتابیس موقتی است');
 restoreFromGitHub();
 restartXray();
 setInterval(backupToGitHub, 5 * 60 * 1000);
