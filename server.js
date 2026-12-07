@@ -553,9 +553,8 @@ route('GET', '/api/persist-status', ctx => {
     repo: configured ? BACKUP_REPO : '',
     branch: BACKUP_BRANCH,
     path: BACKUP_PATH,
-    lastBackupHash: lastBackupHash ? 'set' : 'none',
-    backupSha: backupSha ? 'set' : 'none',
-    recent: lastLines
+    ok: !!backupSha,
+    recent: lastLines.map(l => l.replace(/^\[[^\]]*\]\s*/, '')).join(' | ')
   }, { 'Access-Control-Allow-Origin': '*' });
 }, { noauth: true });
 
