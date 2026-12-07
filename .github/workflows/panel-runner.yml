@@ -139,6 +139,24 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: بررسی بکاپ دیتابیس
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== لاگ پنل (بکاپ) ==="
+          grep -iE 'بکاپ|backup|بازیابی' panel.log 2>/dev/null | tail -10 || echo '(لاگی نیست)'
+          {
+            echo '### وضعیت بکاپ دیتابیس'
+            echo '```'
+            grep -iE 'بکاپ|backup|بازیابی' panel.log 2>/dev/null | tail -10 || echo '(لاگی نیست)'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "=== env ==="
+          echo "REPO=${{ secrets.BACKUP_REPO || github.repository }} BRANCH=${{ secrets.BACKUP_BRANCH || 'panel-data' }} PATH=${{ secrets.BACKUP_PATH || 'panel-db.json' }}"
+          gh api "repos/${{ github.repository }}/contents/${{ secrets.BACKUP_PATH || 'panel-db.json' }}?ref=${{ secrets.BACKUP_BRANCH || 'panel-data' }}" --jq '"backup size: \(.size)"' 2>/dev/null || echo 'backup: not found yet'
+
       - name: ثبت وضعیت لینک زنده
         if: always()
         env:
