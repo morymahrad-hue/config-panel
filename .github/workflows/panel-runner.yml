@@ -86,6 +86,23 @@ jobs:
             echo "cloudflared دانلود نشد؛ تونل‌های جایگزین امتحان می‌شوند"
           fi
 
+      - name: آماده‌سازی شاخه پایداری دیتابیس
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BR="${{ secrets.BACKUP_BRANCH || 'panel-data' }}"
+          # اگر شاخه نیست، با یک فایل راهنما بساز (API contents فقط روی شاخه موجود می‌نویسد)
+          if ! gh api "repos/${{ github.repository }}/branches/$BR" >/dev/null 2>&1; then
+            SHA=$(gh api "repos/${{ github.repository }}/git/ref/heads/main" --jq '.object.sha')
+            gh api -X POST "repos/${{ github.repository }}/git/refs" \
+              -f "ref=refs/heads/$BR" -f "sha=$SHA" >/dev/null 2>&1 || true
+            echo "شاخه $BR ساخته شد"
+          else
+            echo "شاخه $BR از قبل موجود است"
+          fi
+
       - name: اجرای پنل و تونل عمومی
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
