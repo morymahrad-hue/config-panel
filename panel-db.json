@@ -45,13 +45,31 @@
       ],
       "expiredNotified": false,
       "createdAt": 1796668459946
+    },
+    {
+      "id": "u_c6075fa8d275",
+      "username": "Mahrad",
+      "token": "70999ca0bc1c0ff3334cb0e7",
+      "enabled": true,
+      "expiresAt": null,
+      "trafficGB": 1000000,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "37030e4b-d548-4ad0-89fd-ca026be28a19",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796670353511
     }
   ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796670331059
+      "ts": 1796670358683
     }
   }
 }
