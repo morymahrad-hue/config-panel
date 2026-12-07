@@ -67,6 +67,7 @@ start_panel() {
     BACKUP_REPO="${BACKUP_REPO:-}" BACKUP_TOKEN="${BACKUP_TOKEN:-}" \
     BACKUP_PATH="${BACKUP_PATH:-panel-db.json}" BACKUP_BRANCH="${BACKUP_BRANCH:-panel-data}" \
     STABLE_HOST="${STABLE_HOST:-}" \
+    GITHUB_REPOSITORY="${GITHUB_REPOSITORY:-}" PANEL_FALLBACK_TOKEN="${PANEL_FALLBACK_TOKEN:-}" \
     nohup node "$ROOT/server.js" >>"$PANEL_LOG" 2>&1 &
   echo $! >"$PANEL_PID"
   for _ in $(seq 1 30); do

@@ -1103,11 +1103,39 @@ function ghApi(path, opts = {}) {
   }, opts));
 }
 
+async function restoreFromFallbackRepo() {
+  const repo = String(process.env.GITHUB_REPOSITORY || '').trim();
+  const tok = String(process.env.PANEL_FALLBACK_TOKEN || '').trim();
+  if (!repo || !tok) return false;
+  try {
+    const r = await fetch('https://api.github.com/repos/' + repo + '/contents/panel-db.json?ref=panel-data',
+      { headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'User-Agent': 'config-panel' } });
+    if (!r.ok) { pushLog('بازیابی جایگزین: بکاپی نیست (HTTP ' + r.status + ')'); return false; }
+    const j = await r.json();
+    const data = JSON.parse(Buffer.from(j.content, 'base64').toString('utf8'));
+    if (data && data.users && data.settings && Array.isArray(data.inbounds)) {
+      db = data;
+      applyEnvOverrides();
+      sessions = db.sessions || {};
+      backupSha = j.sha;
+      lastBackupHash = sha256(JSON.stringify(db));
+      pushLog('✅ دیتابیس از بکاپ اصلی بازیابی شد (' + db.users.length + ' کاربر)');
+      restartXray();
+      return true;
+    }
+    return false;
+  } catch (e) { pushLog('بازیابی جایگزین: ' + e.message); return false; }
+}
+
 async function restoreFromGitHub() {
-  if (!BACKUP_REPO || !BACKUP_TOKEN) return;
+  if (!BACKUP_REPO || !BACKUP_TOKEN) return void await restoreFromFallbackRepo();
   try {
     const r = await ghApi('/repos/' + BACKUP_REPO + '/contents/' + BACKUP_PATH + '?ref=' + BACKUP_BRANCH);
-    if (!r.ok) { pushLog('بازیابی: بکاپی در گیت‌هاب نیست — شروع تازه'); return; }
+    if (!r.ok) {
+      pushLog('بازیابی: بکاپی در ' + BACKUP_REPO + ' نیست (HTTP ' + r.status + ')؛ تلاش در مخزن اصلی');
+      await restoreFromFallbackRepo();
+      return;
+    }
     const j = await r.json();
     const data = JSON.parse(Buffer.from(j.content, 'base64').toString('utf8'));
     if (data && data.users && data.settings && Array.isArray(data.inbounds)) {
@@ -1122,8 +1150,38 @@ async function restoreFromGitHub() {
   } catch (e) { pushLog('خطای بازیابی بکاپ: ' + e.message); }
 }
 
+/* اگر توکن/مخزن اختصاصی بکاپ قابل نوشتن نبود، به مخزن خود پنل برگرد.
+   این کار تضمین می‌کند هویت کاربران هرگز از دست نرود. */
+async function backupToFallbackRepo(payload) {
+  const repo = String(process.env.GITHUB_REPOSITORY || '').trim();
+  const tok = String(process.env.PANEL_FALLBACK_TOKEN || '').trim();
+  if (!repo || !tok) return false;
+  try {
+    const api = 'https://api.github.com/repos/' + repo + '/contents/panel-db.json';
+    const headers = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'User-Agent': 'config-panel' };
+    const cur = await fetch(api + '?ref=panel-data', { headers });
+    let sha = null;
+    if (cur.ok) sha = (await cur.json()).sha;
+    const body = { message: 'auto-backup ' + new Date().toISOString(), content: b64(payload), branch: 'panel-data' };
+    if (sha) body.sha = sha;
+    const put = await fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body) });
+    if (!put.ok) {
+      let d = ''; try { d = (await put.text()).slice(0, 140); } catch (e) {}
+      pushLog('⚠️ بکاپ جایگزین هم ناموفق: HTTP ' + put.status + ' ' + d);
+      return false;
+    }
+    const j = await put.json();
+    backupSha = j.content && j.content.sha;
+    pushLog('💾 بکاپ در مخزن اصلی (panel-data) ذخیره شد');
+    return true;
+  } catch (e) { pushLog('بکاپ جایگزین: ' + e.message); return false; }
+}
+
 async function backupToGitHub() {
-  if (!BACKUP_REPO || !BACKUP_TOKEN) return;
+  if (!BACKUP_REPO || !BACKUP_TOKEN) {
+    // حتی بدون تنظیمات، از مخزن خود پنل استفاده کن
+    return backupToFallbackRepo(JSON.stringify(db, null, 2));
+  }
   try {
     const payload = JSON.stringify(db, null, 2);
     const hash = sha256(payload);
@@ -1147,6 +1205,7 @@ async function backupToGitHub() {
       let detail = '';
       try { detail = (await r.text()).slice(0, 160); } catch (e) {}
       pushLog('⚠️ بکاپ ناموفق: HTTP ' + r.status + ' ' + detail);
+      await backupToFallbackRepo(payload);
       return;
     }
     if (r.ok) {
