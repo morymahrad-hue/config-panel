@@ -47,6 +47,8 @@ jobs:
       # CF_TUNNEL_TOKEN از داشبورد Cloudflare Zero Trust و CF_TUNNEL_HOST مثل panel.example.com
       CF_TUNNEL_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
       CF_TUNNEL_HOST: ${{ secrets.CF_TUNNEL_HOST }}
+      # اگر دامنه ثابت تعریف شده باشد، لینک کانفیگ‌ها همیشه همان دامنه را می‌گیرد
+      STABLE_HOST: ${{ secrets.CF_TUNNEL_HOST }}
       SERVEO_SSH_KEY: ${{ secrets.SERVEO_SSH_KEY }}
       SERVEO_HOST: ${{ secrets.SERVEO_HOST || 'mahradpanel' }}
       SERVEO_USER: ${{ secrets.SERVEO_USER }}

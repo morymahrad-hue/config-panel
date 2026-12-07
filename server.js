@@ -99,6 +99,8 @@ function applyEnvOverrides() {
   // نام کاربری ادمین از محیط همیشه اعمال می‌شود (مقدار حساسی نیست).
   if (ADMIN_USER_ENV) db.settings.adminUser = ADMIN_USER_ENV;
   if (PUBLIC_HOST_ENV) db.settings.publicHost = PUBLIC_HOST_ENV;
+  const STABLE_HOST_ENV = String(process.env.STABLE_HOST || '').trim();
+  if (STABLE_HOST_ENV && !/\.github\.io$/i.test(STABLE_HOST_ENV)) db.settings.stableHost = STABLE_HOST_ENV;
   if (PANEL_URL_ENV) db.settings.panelUrl = PANEL_URL_ENV;
 }
 
@@ -184,7 +186,15 @@ function resolveEndpoint(ib) {
       path: ib.path || '/'
     };
   }
-  const host = ib.host || s.publicHost || transformHost(s.detectedHost || '127.0.0.1');
+  /* آدرس پایدار: اگر PUBLIC_HOST روی یک دامنه ثابت تنظیم شده باشد (مثلاً دامنه Pages)،
+     کانفیگ همان دامنه را می‌گیرد و ترافیک از مسیر WebSocket/CDN عبور می‌کند.
+     در غیر این صورت آدرس تونل فعلی استفاده می‌شود. */
+  /* نکته مهم: دامنه باید واقعاً ترافیک WebSocket را به پنل برساند.
+     دامنه‌های github.io فقط فایل استاتیک می‌دهند و کانفیگ روی آن‌ها کار نمی‌کند؛
+     پس هرگز به‌عنوان هاست کانفیگ استفاده نمی‌شوند. */
+  const stableRaw = String(s.stableHost || '').trim();
+  const stable = /\.github\.io$/i.test(stableRaw) ? '' : stableRaw;
+  const host = global.__subHostOverride || ib.host || stable || s.publicHost || transformHost(s.detectedHost || '127.0.0.1');
   const behindTunnel = /^\d+-/.test(host); // پشت پروکسی TLS (مثل پیش‌نمایش)
   const port = behindTunnel ? 443 : (ib.publicPort || 443);
   return { host, port, sni: ib.sni || host, security: ib.security || 'tls', path: ib.path || '/' };
@@ -810,6 +820,15 @@ route('POST', '/api/settings', ctx => {
   const b = ctx.body;
   if ('panelTitle' in b) db.settings.panelTitle = String(b.panelTitle).slice(0, 60) || 'پنل کانفیگ ساز';
   if ('publicHost' in b) db.settings.publicHost = String(b.publicHost || '').trim();
+  if ('stableHost' in b) {
+    const v = String(b.stableHost || '').trim();
+    db.settings.stableHost = v;
+    if (/\.github\.io$/i.test(v)) {
+      db.settings.stableHostWarning = 'دامنه github.io فقط فایل استاتیک می‌دهد و ترافیک WebSocket را عبور نمی‌دهد؛ کانفیگ‌ها روی آن وصل نمی‌شوند. برای دامنه ثابت از تونل نام‌دار Cloudflare یا VPS استفاده کنید.';
+    } else {
+      delete db.settings.stableHostWarning;
+    }
+  }
   if ('panelUrl' in b) db.settings.panelUrl = String(b.panelUrl || '').trim();
   saveDB();
   sendJSON(ctx.res, 200, { ok: true });
@@ -881,13 +900,28 @@ function handleSub(req, res, url) {
   if (!m) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('not found'); }
   const u = db.users.find(x => x.token === m[1]);
   if (!u) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('not found'); }
+  // دروازه: اگر بخش دوم یک دامنه باشد، آدرس‌های تولیدشده باید همان دامنه را داشته باشند
+  /* بخش دوم می‌تواند یکی از این دو باشد:
+       - نام فرمت: links | info | clash | singbox  → انتخاب خروجی
+       - دامنه دروازه: panel.example.com           → هاست پایدار
+     قبلاً این دو قاطی می‌شدند و /s/<token>/links کل لینک‌ها را با هاست «links» می‌ساخت. */
+  const FORMATS = ['links', 'info', 'clash', 'singbox'];
+  let gateway = m[2] || '';
+  let inlineFmt = '';
+  if (gateway && FORMATS.includes(gateway.toLowerCase()) && !m[3]) {
+    inlineFmt = gateway.toLowerCase();
+    gateway = '';
+  }
+  global.__subHostOverride = (gateway && /\.[a-z]/i.test(gateway) && !FORMATS.includes(gateway.toLowerCase()))
+    ? gateway.replace(/^https?:\/\//, '').replace(/\/+$/, '')
+    : '';
   if (!activeUser(u)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('CONFIG_EXPIRED_OR_DISABLED');
   }
   const links = activeConfigsFor(u).map(x => x.link);
   const H = subHeaders(u);
-  const fmt = m[2] || '';
+  const fmt = m[3] || inlineFmt || '';
   if (fmt === 'clash') {
     res.writeHead(200, Object.assign({ 'Content-Type': 'text/yaml; charset=utf-8', 'Content-Disposition': 'attachment; filename="clash.yaml"' }, H));
     return res.end(genClash(u));
