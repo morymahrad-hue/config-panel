@@ -8,7 +8,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: probe
+        id: p
         run: |
-          node --version
-          bash scripts/probe-gh.sh
-          echo '--- curl ---'; curl -s -o /dev/null -w 'curl api.github.com → %{http_code}\n' https://api.github.com/rate_limit
+          set +e
+          NODE=$(node --version)
+          N=$(node -e 'fetch("https://api.github.com/rate_limit",{headers:{"User-Agent":"probe"}}).then(r=>console.log("OK"+r.status)).catch(e=>console.log("ERR "+e.message+" / "+(e.cause&&e.cause.message||"")))')
+          C=$(curl -s -o /dev/null -w '%{http_code}' https://api.github.com/rate_limit)
+          echo "node=$NODE fetch=$N curl=$C"
+          D="node $NODE | fetch: $N | curl: $C"
+          echo "desc=$D" >> "$GITHUB_OUTPUT"
+
+      - name: publish status
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state=success -f context=net-probe \
+            -f description="${{ steps.p.outputs.desc }}" >/dev/null || true
