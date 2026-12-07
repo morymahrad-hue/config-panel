@@ -1,0 +1,52 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "adminUser": "admin",
+    "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
+    "panelTitle": "پنل کانفیگ ساز",
+    "publicHost": "",
+    "panelUrl": "",
+    "detectedHost": "127.0.0.1",
+    "createdAt": 1796668459946
+  },
+  "inbounds": [
+    {
+      "id": "ib_262139e1692d",
+      "name": "Main VLESS",
+      "protocol": "vless",
+      "port": 8443,
+      "path": "/mainws",
+      "sni": "",
+      "security": "tls",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "اینباند پیش‌فرض",
+      "enabled": true,
+      "createdAt": 1796668459946
+    }
+  ],
+  "users": [
+    {
+      "id": "u_056dd63a19d6",
+      "username": "demo",
+      "token": "f626e935d90de91c1d29ca2e",
+      "enabled": true,
+      "expiresAt": null,
+      "trafficGB": 0,
+      "note": "کاربر نمونه",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "87a9f785-32ff-45a1-a118-ce6748efd503",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796668459946
+    }
+  ],
+  "servers": [],
+  "sessions": {}
+}
