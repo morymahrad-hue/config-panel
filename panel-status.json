@@ -1,7 +1,7 @@
 {
-  "panelUrl": "https://mahradpanel.loca.lt",
+  "panelUrl": "https://camel-title-upc-measurement.trycloudflare.com",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-07T15:33:11.186Z",
+  "updatedAt": "2026-12-07T17:12:28.796Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
