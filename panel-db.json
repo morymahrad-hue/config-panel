@@ -27,7 +27,26 @@
       "createdAt": 1796668459946
     }
   ],
-  "users": [],
+  "users": [
+    {
+      "id": "u_72e1edbc19c3",
+      "username": "laptopmahrad",
+      "token": "b6741e7bc8a53df08dfd83e5",
+      "enabled": true,
+      "expiresAt": 1799301178654,
+      "trafficGB": 100,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "f7f41f96-9ee9-4a15-9ea9-c26c8fe453be",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796709178654
+    }
+  ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
@@ -40,7 +59,7 @@
     },
     "b00daf834d71df536f38b1c0ff2f11f0b3b62db4ded5f85c": {
       "user": "admin",
-      "ts": 1796709065387
+      "ts": 1796709229312
     }
   }
 }
