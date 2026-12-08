@@ -27,53 +27,20 @@
       "createdAt": 1796668459946
     }
   ],
-  "users": [
-    {
-      "id": "u_d68713afca38",
-      "username": "Mahrad",
-      "token": "714c36c2b0fb9ada19a0e437",
-      "enabled": true,
-      "expiresAt": null,
-      "trafficGB": 99999,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "f019772c-0a07-4991-853a-7a44a1c538d2",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796707267011
-    },
-    {
-      "id": "u_71fcb91d69dd",
-      "username": "Mahrad2",
-      "token": "31cf0bf65d27ec8b9a7caec4",
-      "enabled": true,
-      "expiresAt": 1799300726285,
-      "trafficGB": 999,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "e6cfd925-c23d-41f4-bd4a-c9fff7ff2d00",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796708726285
-    }
-  ],
+  "users": [],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796708744363
+      "ts": 1796708860435
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
       "ts": 1796708141691
+    },
+    "b00daf834d71df536f38b1c0ff2f11f0b3b62db4ded5f85c": {
+      "user": "admin",
+      "ts": 1796709065387
     }
   }
 }
