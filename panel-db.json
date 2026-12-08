@@ -41,42 +41,63 @@
       "note": "",
       "enabled": true,
       "createdAt": 1796706577955
+    },
+    {
+      "id": "ib_5a7d12386e61",
+      "name": "MAIN TROJAN",
+      "protocol": "trojan",
+      "port": 8445,
+      "path": "/96c4a2c6ddce",
+      "sni": "",
+      "security": "tls",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "",
+      "enabled": true,
+      "createdAt": 1796707245559
     }
   ],
   "users": [
     {
-      "id": "u_a75ef2f43b3c",
+      "id": "u_d68713afca38",
       "username": "Mahrad",
-      "token": "454d46d6616ccfcb9cec01f2",
+      "token": "714c36c2b0fb9ada19a0e437",
       "enabled": true,
-      "expiresAt": 1799296178934,
-      "trafficGB": 100,
-      "note": "تست",
+      "expiresAt": null,
+      "trafficGB": 99999,
+      "note": "",
       "configs": [
         {
           "inboundId": "ib_262139e1692d",
-          "secret": "3fe77b2a-bb9a-4f3f-a514-b26fa0643085",
+          "secret": "f019772c-0a07-4991-853a-7a44a1c538d2",
           "enabled": true
         },
         {
           "inboundId": "ib_8f2f67b0dae8",
-          "secret": "7da257b7-a03d-4deb-9ff1-ffe2c6b81c2f",
+          "secret": "4803c565-8392-4956-9d21-f0b28e6e9440",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_5a7d12386e61",
+          "secret": "44c57b845c59e73d",
           "enabled": true
         }
       ],
       "expiredNotified": false,
-      "createdAt": 1796704178934
+      "createdAt": 1796707267011
     }
   ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796704244617
+      "ts": 1796707270305
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
-      "ts": 1796706980166
+      "ts": 1796707142409
     }
   }
 }
