@@ -25,6 +25,22 @@
       "note": "اینباند پیش‌فرض",
       "enabled": true,
       "createdAt": 1796668459946
+    },
+    {
+      "id": "ib_8f2f67b0dae8",
+      "name": "Main VMEES",
+      "protocol": "vmess",
+      "port": 8444,
+      "path": "/019144f6b6fd",
+      "sni": "",
+      "security": "tls",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "",
+      "enabled": true,
+      "createdAt": 1796706577955
     }
   ],
   "users": [
@@ -41,6 +57,11 @@
           "inboundId": "ib_262139e1692d",
           "secret": "3fe77b2a-bb9a-4f3f-a514-b26fa0643085",
           "enabled": true
+        },
+        {
+          "inboundId": "ib_8f2f67b0dae8",
+          "secret": "7da257b7-a03d-4deb-9ff1-ffe2c6b81c2f",
+          "enabled": true
         }
       ],
       "expiredNotified": false,
@@ -53,9 +74,9 @@
       "user": "admin",
       "ts": 1796704244617
     },
-    "f139baa97dc218f4086aa9a19cac142caaf20b02742de50e": {
+    "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
-      "ts": 1796706276799
+      "ts": 1796706731349
     }
   }
 }
