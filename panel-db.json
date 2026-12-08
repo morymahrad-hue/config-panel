@@ -66,17 +66,40 @@
       ],
       "expiredNotified": false,
       "createdAt": 1796720833066
+    },
+    {
+      "id": "u_b4e1f2527147",
+      "username": "nepnti",
+      "token": "6432d8e55b0a0ff161226397",
+      "enabled": true,
+      "expiresAt": null,
+      "trafficGB": 400,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "2e961f43-11c6-4f3f-b9ed-fb3a90ab5df0",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_ba5c5918b591",
+          "secret": "5df2c883-a35a-4a50-8e76-32b8e721f282",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796721517337
     }
   ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796721341236
+      "ts": 1796721387367
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
-      "ts": 1796708141691
+      "ts": 1796721549154
     },
     "b00daf834d71df536f38b1c0ff2f11f0b3b62db4ded5f85c": {
       "user": "admin",
