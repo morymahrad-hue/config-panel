@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "recent-boots-mouse-dance.trycloudflare.com",
-    "panelUrl": "https://recent-boots-mouse-dance.trycloudflare.com",
+    "publicHost": "civilian-monitored-mapping-farming.trycloudflare.com",
+    "panelUrl": "https://civilian-monitored-mapping-farming.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -47,29 +47,29 @@
       "createdAt": 1796707267011
     },
     {
-      "id": "u_250e3bbef5ac",
-      "username": "mahradlaptop",
-      "token": "1340424a410d69644b466e1b",
+      "id": "u_71fcb91d69dd",
+      "username": "Mahrad2",
+      "token": "31cf0bf65d27ec8b9a7caec4",
       "enabled": true,
-      "expiresAt": 1799300116808,
-      "trafficGB": 100,
+      "expiresAt": 1799300726285,
+      "trafficGB": 999,
       "note": "",
       "configs": [
         {
           "inboundId": "ib_262139e1692d",
-          "secret": "3c1b0a66-38ff-44a1-b236-445c2f28d09f",
+          "secret": "e6cfd925-c23d-41f4-bd4a-c9fff7ff2d00",
           "enabled": true
         }
       ],
       "expiredNotified": false,
-      "createdAt": 1796708116808
+      "createdAt": 1796708726285
     }
   ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796707606584
+      "ts": 1796708744363
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
