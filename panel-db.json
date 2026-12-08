@@ -25,38 +25,6 @@
       "note": "اینباند پیش‌فرض",
       "enabled": true,
       "createdAt": 1796668459946
-    },
-    {
-      "id": "ib_8f2f67b0dae8",
-      "name": "Main VMEES",
-      "protocol": "vmess",
-      "port": 8444,
-      "path": "/019144f6b6fd",
-      "sni": "",
-      "security": "tls",
-      "publicPort": 443,
-      "tlsOnServer": false,
-      "serverId": null,
-      "host": "",
-      "note": "",
-      "enabled": true,
-      "createdAt": 1796706577955
-    },
-    {
-      "id": "ib_5a7d12386e61",
-      "name": "MAIN TROJAN",
-      "protocol": "trojan",
-      "port": 8445,
-      "path": "/96c4a2c6ddce",
-      "sni": "",
-      "security": "tls",
-      "publicPort": 443,
-      "tlsOnServer": false,
-      "serverId": null,
-      "host": "",
-      "note": "",
-      "enabled": true,
-      "createdAt": 1796707245559
     }
   ],
   "users": [
@@ -73,27 +41,35 @@
           "inboundId": "ib_262139e1692d",
           "secret": "f019772c-0a07-4991-853a-7a44a1c538d2",
           "enabled": true
-        },
-        {
-          "inboundId": "ib_8f2f67b0dae8",
-          "secret": "4803c565-8392-4956-9d21-f0b28e6e9440",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_5a7d12386e61",
-          "secret": "44c57b845c59e73d",
-          "enabled": true
         }
       ],
       "expiredNotified": false,
       "createdAt": 1796707267011
+    },
+    {
+      "id": "u_d26b4b5ee6ff",
+      "username": "Laptop",
+      "token": "37ba9ce417934312c1f7f58f",
+      "enabled": true,
+      "expiresAt": null,
+      "trafficGB": 9999999,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "c896b446-2e46-42b1-8a3c-8d1b8d219412",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796707589790
     }
   ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796707270305
+      "ts": 1796707606584
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
