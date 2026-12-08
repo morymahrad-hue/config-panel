@@ -25,27 +25,25 @@
       "note": "اینباند پیش‌فرض",
       "enabled": true,
       "createdAt": 1796668459946
+    },
+    {
+      "id": "ib_ba5c5918b591",
+      "name": "MAIN VMEES",
+      "protocol": "vmess",
+      "port": 8443,
+      "path": "/auto",
+      "sni": "",
+      "security": "tls",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "",
+      "enabled": true,
+      "createdAt": 1796720523409
     }
   ],
   "users": [
-    {
-      "id": "u_72e1edbc19c3",
-      "username": "laptopmahrad",
-      "token": "b6741e7bc8a53df08dfd83e5",
-      "enabled": true,
-      "expiresAt": 1799301178654,
-      "trafficGB": 100,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "f7f41f96-9ee9-4a15-9ea9-c26c8fe453be",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796709178654
-    },
     {
       "id": "u_1ba825d7c8e3",
       "username": "Mahrad",
@@ -59,6 +57,11 @@
           "inboundId": "ib_262139e1692d",
           "secret": "268258de-a03d-45df-a14d-7ee27d4f5516",
           "enabled": true
+        },
+        {
+          "inboundId": "ib_ba5c5918b591",
+          "secret": "36e70847-12d9-4e25-ae4b-8dbcd1764140",
+          "enabled": true
         }
       ],
       "expiredNotified": false,
@@ -69,7 +72,7 @@
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796720422471
+      "ts": 1796720775807
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
