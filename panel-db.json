@@ -25,49 +25,9 @@
       "note": "اینباند پیش‌فرض",
       "enabled": true,
       "createdAt": 1796668459946
-    },
-    {
-      "id": "ib_ba5c5918b591",
-      "name": "MAIN VMEES",
-      "protocol": "vmess",
-      "port": 8443,
-      "path": "/auto",
-      "sni": "",
-      "security": "tls",
-      "publicPort": 443,
-      "tlsOnServer": false,
-      "serverId": null,
-      "host": "",
-      "note": "",
-      "enabled": true,
-      "createdAt": 1796720523409
     }
   ],
-  "users": [
-    {
-      "id": "u_7e357128e4cf",
-      "username": "mahradlaptop",
-      "token": "bec2f91995d5558834121568",
-      "enabled": true,
-      "expiresAt": null,
-      "trafficGB": 100,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "28a8dc82-419e-4a7b-9761-8063fd5949cc",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_ba5c5918b591",
-          "secret": "f12c72a0-cf8c-41d5-9495-e153bc4256e4",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796798163671
-    }
-  ],
+  "users": [],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
@@ -84,7 +44,7 @@
     },
     "5fac921271ed6296bcfc1b3f8b35414ef081f9c5aa21e479": {
       "user": "admin",
-      "ts": 1796798194709
+      "ts": 1796798622825
     }
   }
 }
