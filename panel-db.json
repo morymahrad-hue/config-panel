@@ -27,7 +27,26 @@
       "createdAt": 1796668459946
     }
   ],
-  "users": [],
+  "users": [
+    {
+      "id": "u_879e4138fafd",
+      "username": "laptop",
+      "token": "08b927fe807c2714ad85a48a",
+      "enabled": true,
+      "expiresAt": 1799390674380,
+      "trafficGB": 1000,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "00893716-4f21-444b-b05b-bc2e2f619f9b",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796798674380
+    }
+  ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
@@ -44,7 +63,7 @@
     },
     "5fac921271ed6296bcfc1b3f8b35414ef081f9c5aa21e479": {
       "user": "admin",
-      "ts": 1796798622825
+      "ts": 1796798677737
     }
   }
 }
