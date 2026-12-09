@@ -45,73 +45,27 @@
   ],
   "users": [
     {
-      "id": "u_3956c9099afc",
-      "username": "Mahrad2",
-      "token": "9d56ca61e246fe8a09d7deba",
-      "enabled": true,
-      "expiresAt": null,
-      "trafficGB": 100,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "80a24614-0efb-4c64-9806-d0de21b922f6",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_ba5c5918b591",
-          "secret": "44d4939f-6d13-4cb7-8a66-f57baa033811",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796720833066
-    },
-    {
-      "id": "u_b4e1f2527147",
-      "username": "nepnti",
-      "token": "6432d8e55b0a0ff161226397",
-      "enabled": true,
-      "expiresAt": null,
-      "trafficGB": 400,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "2e961f43-11c6-4f3f-b9ed-fb3a90ab5df0",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_ba5c5918b591",
-          "secret": "5df2c883-a35a-4a50-8e76-32b8e721f282",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796721517337
-    },
-    {
-      "id": "u_0d3fce69289d",
+      "id": "u_49681797b6eb",
       "username": "laptop",
-      "token": "265029150e88b5bed6fa4913",
+      "token": "a21c0b5e01595364f5782ae1",
       "enabled": true,
-      "expiresAt": 1799386829992,
-      "trafficGB": 100,
-      "note": "برای سیستم",
+      "expiresAt": 1799388774403,
+      "trafficGB": 1000,
+      "note": "",
       "configs": [
         {
           "inboundId": "ib_262139e1692d",
-          "secret": "e66930a1-7e86-4379-964c-aab53600cc8a",
+          "secret": "39910d22-9cf5-4aa3-8db1-3f422e6dc95c",
           "enabled": true
         },
         {
           "inboundId": "ib_ba5c5918b591",
-          "secret": "7334cdd9-d8b7-4674-a770-183a4cc0d3c7",
+          "secret": "60435262-f0b7-441c-9934-d34356828a73",
           "enabled": true
         }
       ],
       "expiredNotified": false,
-      "createdAt": 1796794829992
+      "createdAt": 1796796774403
     }
   ],
   "servers": [],
@@ -130,7 +84,7 @@
     },
     "5fac921271ed6296bcfc1b3f8b35414ef081f9c5aa21e479": {
       "user": "admin",
-      "ts": 1796796145245
+      "ts": 1796796779938
     }
   }
 }
