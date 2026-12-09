@@ -89,6 +89,29 @@
       ],
       "expiredNotified": false,
       "createdAt": 1796721517337
+    },
+    {
+      "id": "u_0d3fce69289d",
+      "username": "laptop",
+      "token": "265029150e88b5bed6fa4913",
+      "enabled": true,
+      "expiresAt": 1799386829992,
+      "trafficGB": 100,
+      "note": "برای سیستم",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "e66930a1-7e86-4379-964c-aab53600cc8a",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_ba5c5918b591",
+          "secret": "7334cdd9-d8b7-4674-a770-183a4cc0d3c7",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796794829992
     }
   ],
   "servers": [],
@@ -99,7 +122,7 @@
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
-      "ts": 1796794734730
+      "ts": 1796794904073
     },
     "b00daf834d71df536f38b1c0ff2f11f0b3b62db4ded5f85c": {
       "user": "admin",
