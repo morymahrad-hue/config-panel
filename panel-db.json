@@ -63,13 +63,31 @@
       ],
       "expiredNotified": false,
       "createdAt": 1796814276045
+    },
+    {
+      "id": "u_0bfba0e8eec6",
+      "username": "azade",
+      "token": "afc24d1768c853dea3df24ae",
+      "enabled": true,
+      "expiresAt": 1799416633647,
+      "trafficGB": 500,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "3741ef9b-79c3-4646-bf4d-1f0bd3970906",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796824633647
     }
   ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796815880926
+      "ts": 1796824637942
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
