@@ -1,0 +1,123 @@
+name: Deploy relay Worker (استقرار رله دائمی)
+
+# رله دائمی را روی Cloudflare Workers منتشر می‌کند تا پنل همیشه یک آدرس ثابت
+# داشته باشد. فقط یک بار دو secret بسازید:
+#   CLOUDFLARE_API_TOKEN   (قالب Edit Cloudflare Workers)
+#   CLOUDFLARE_ACCOUNT_ID
+on:
+  workflow_dispatch:
+    inputs:
+      set_as_stable_host:
+        description: 'آدرس Worker به‌عنوان «دامنه ثابت» در پنل تنظیم شود؟'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # برای نوشتن relay.json در شاخه وضعیت
+  statuses: write   # برای ثبت آدرس نهایی به‌صورت commit status
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: بررسی وجود توکن کلادفلر
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ]; then
+            echo "::error::secret با نام CLOUDFLARE_API_TOKEN تنظیم نشده. از https://dash.cloudflare.com/profile/api-tokens با قالب Edit Cloudflare Workers بسازید."
+            exit 1
+          fi
+          if [ -z "$CF_ACCOUNT" ]; then
+            echo "::error::secret با نام CLOUDFLARE_ACCOUNT_ID تنظیم نشده (در داشبورد کلادفلر، صفحه Workers دیده می‌شود)."
+            exit 1
+          fi
+
+      - name: استقرار Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+          cd cloudflare
+          npx --yes wrangler@3 deploy --config wrangler.toml 2>&1 | tee /tmp/deploy.log
+          echo "deploy exit=$?"
+
+      - name: پیدا کردن آدرس دائمی
+        id: addr
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # نام زیردامنه workers.dev حساب را از API می‌گیریم (مطمئن‌ترین راه)
+          SUB=$(curl -s --max-time 20 \
+            -H "Authorization: Bearer ${CF_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/workers/subdomain" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).result.subdomain||"")}catch(e){console.log("")}})')
+          URL=""
+          if [ -n "$SUB" ]; then URL="https://config-panel-relay.${SUB}.workers.dev"; fi
+          if [ -z "$URL" ]; then
+            URL=$(grep -Eo 'https://[A-Za-z0-9._-]+\.workers\.dev' /tmp/deploy.log | tail -1 || true)
+          fi
+          if [ -z "$URL" ]; then
+            echo "::error::آدرس Worker پیدا نشد. نام زیردامنه workers.dev را دستی بررسی کنید."
+            exit 1
+          fi
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "آدرس دائمی رله: $URL"
+
+      - name: بررسی سلامت رله
+        run: |
+          for i in 1 2 3 4 5 6; do
+            CODE=$(curl -s -o /tmp/h.json -w '%{http_code}' --max-time 25 "${{ steps.addr.outputs.url }}/__relay/health" || true)
+            echo "try $i → $CODE"; head -c 200 /tmp/h.json 2>/dev/null; echo
+            [ "$CODE" = "200" ] && break
+            sleep 10
+          done
+          [ "$CODE" = "200" ] || echo "::warning::رله هنوز پاسخ ۲۰۰ نداد؛ چند دقیقه بعد دوباره بررسی کنید."
+
+      - name: ثبت آدرس در commit status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          URL: ${{ steps.addr.outputs.url }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state=success -f context=relay-deploy \
+            -f description="relay ready" >/dev/null || true
+
+      - name: انتشار آدرس برای پنل (relay.json)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          URL: ${{ steps.addr.outputs.url }}
+        run: |
+          set -e
+          TMP=$(mktemp -d)
+          ok=0
+          if git clone -q --depth 1 --branch panel-status \
+               "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$TMP" 2>/dev/null; then
+            ok=1
+          else
+            mkdir -p "$TMP"; cd "$TMP"; git init -q; git checkout -q -b panel-status; ok=1
+          fi
+          cd "$TMP"
+          node -e '
+            const fs = require("fs");
+            fs.writeFileSync("relay.json", JSON.stringify({
+              relayUrl: process.env.URL,
+              updatedAt: new Date().toISOString()
+            }, null, 2) + "\n");
+          '
+          git config user.name "panel-bot"
+          git config user.email "panel-bot@users.noreply.github.com"
+          git add relay.json
+          git commit -qm "relay: ${URL}" || { echo "چیزی برای تغییر نبود"; exit 0; }
+          git push -q origin HEAD:panel-status
+          echo "relay.json منتشر شد؛ پنل حداکثر تا ۵ دقیقه بعد آن را اعمال می‌کند."

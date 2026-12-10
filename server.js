@@ -559,7 +559,10 @@ route('GET', '/api/persist-status', ctx => {
     branch: BACKUP_BRANCH,
     path: BACKUP_PATH,
     ok: !!backupSha,
-    recent: lastLines.map(l => l.replace(/^\[[^\]]*\]\s*/, '')).join(' | ')
+    recent: lastLines.map(l => l.replace(/^\[[^\]]*\]\s*/, '')).join(' | '),
+    relayUrl: relayApplied || String(db.settings.stableHost || ''),
+    relayIsWorkers: /\.workers\.dev$/i.test(String(db.settings.stableHost || '')),
+    stableHost: String(db.settings.stableHost || '')
   }, { 'Access-Control-Allow-Origin': '*' });
 }, { noauth: true });
 
@@ -1177,6 +1180,52 @@ async function backupToFallbackRepo(payload) {
   } catch (e) { pushLog('بکاپ جایگزین: ' + e.message); return false; }
 }
 
+/* ---------------- دامنه ثابت رله (Workers) ----------------
+   ورک‌فلو deploy-relay.yml پس از استقرار، آدرس Worker را در
+   شاخه وضعیت (relay.json) منتشر می‌کند. این‌جا آن را می‌خوانیم و
+   بدون دخالت دستی به‌عنوان «دامنه ثابت کانفیگ‌ها» ثبت می‌کنیم تا
+   کانفیگ‌های کاربران همیشه روی یک آدرس دائمی بمانند. */
+let relayCheckedAt = 0;
+let relayApplied = '';
+async function adoptRelayHost() {
+  const repo = String(process.env.GITHUB_REPOSITORY || '').trim();
+  if (!repo) return false;
+  if (Date.now() - relayCheckedAt < 10 * 60 * 1000) return false;
+  relayCheckedAt = Date.now();
+  const tok = String(process.env.PANEL_FALLBACK_TOKEN || '').trim();
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'config-panel' };
+  if (tok) headers.Authorization = 'Bearer ' + tok;
+  for (const br of ['panel-status', 'main']) {
+    let body = '';
+    try {
+      const r = await fetch('https://api.github.com/repos/' + repo + '/contents/relay.json?ref=' + br, { headers });
+      if (r.ok) {
+        const j = await r.json();
+        body = Buffer.from(String(j.content || ''), 'base64').toString('utf8');
+      }
+    } catch (e) { /* ادامه با روش دوم */ }
+    if (!body) {
+      try {
+        const r2 = await fetch('https://raw.githubusercontent.com/' + repo + '/' + br + '/relay.json?t=' + Date.now(), { headers });
+        if (r2.ok) body = await r2.text();
+      } catch (e) { /* شاخه بعدی */ }
+    }
+    if (!body) continue;
+    let url = '';
+    try { url = String(JSON.parse(body).relayUrl || '').trim().replace(/\/+$/, ''); } catch (e) { continue; }
+    if (!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(url)) continue;
+    if (db.settings.stableHost === url) { relayApplied = url; return true; }
+    db.settings.stableHost = url;
+    delete db.settings.stableHostWarning;
+    relayApplied = url;
+    saveDB(); scheduleXray(0);
+    pushLog('🔗 دامنه ثابت رله اعمال شد: ' + url);
+    backupToGitHub();
+    return true;
+  }
+  return false;
+}
+
 async function backupToGitHub() {
   if (!BACKUP_REPO || !BACKUP_TOKEN) {
     // حتی بدون تنظیمات، از مخزن خود پنل استفاده کن
@@ -1245,6 +1294,8 @@ restoreFromGitHub();
 restartXray();
 setInterval(backupToGitHub, 5 * 60 * 1000);
 setTimeout(backupToGitHub, 8000);   // اولین بکاپ بلافاصله پس از بالا آمدن
+setInterval(adoptRelayHost, 5 * 60 * 1000);
+setTimeout(adoptRelayHost, 12000); // بررسی آدرس دائمی رله پس از بالا آمدن
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log('==============================================');
