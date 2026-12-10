@@ -154,6 +154,26 @@ Runner به‌صورت خودکار آخرین باینری `cloudflared` را �
 
 Variable با نام `HF_ENABLED=true` بسازید و ورک‌فلوی **Deploy to Hugging Face** را اجرا کنید.
 
+### بک‌اند دائمی روی Cloudflare Workers (رله)
+
+**`github.io` نمی‌تواند بک‌اند باشد**: GitHub Pages فقط فایل استاتیک سرو می‌کند،
+`node server.js` اجرا نمی‌کند، WebSocket را عبور نمی‌دهد و پورت ۸۴۴۳ ندارد.
+هر کسی بگوید بک‌اند Xray روی github.io کار می‌کند اشتباه می‌گوید.
+
+برای یک **آدرس دائمی که واقعاً کار می‌کند**، رلهٔ آماده در `cloudflare/` را منتشر کنید:
+
+```bash
+npm i -g wrangler && wrangler login
+cd cloudflare && wrangler deploy
+# → https://config-panel-relay.<sub>.workers.dev  (همیشه ثابت)
+```
+
+سپس در پنل → تنظیمات → **دامنه ثابت کانفیگ‌ها** همان آدرس را بگذارید.
+از آن لحظه، کانفیگ‌های کاربران روی یک دامنه ثابت ساخته می‌شوند و با عوض شدن تونل
+هیچ‌وقت نمی‌میرند؛ رله خودش آدرس سالم بعدی را پیدا می‌کند.
+
+جزئیات: `cloudflare/README.md`
+
 ### لینک دائمی پنل روی GitHub Pages (همیشه باز)
 
 فرانت پنل روی GitHub Pages منتشر می‌شود و آدرسش **هرگز عوض نمی‌شود**:
