@@ -206,17 +206,47 @@ jobs:
         run: |
           # ۳۴۰ دقیقه نگه می‌داریم و سپس خودمان جانشین را شروع می‌کنیم؛
           # به cron گیت‌هاب تکیه نمی‌کنیم (اجرای زمان‌بندی‌شده قابل اعتماد نیست).
+          FAILS=0
           for i in $(seq 1 340); do
             sleep 60
             if ! kill -0 "$(cat runner.pid)" 2>/dev/null; then
-              echo "runner stopped; restarting it (last logs follow)"
+              echo "runner process gone; restarting (last logs follow)"
               tail -20 runner.log || true
               nohup bash scripts/run-tunnel.sh >> runner.log 2>&1 &
               echo $! > runner.pid
+              FAILS=0
               sleep 5
             fi
-            if [ $((i % 10)) -eq 0 ]; then
-              echo "[$(date -u +%H:%M:%S)] alive — $(cat .runtime/public-url 2>/dev/null || echo 'no public url')"
+
+            # مهم: زنده بودن پروسه کافی نیست؛ خودِ تونل را هم بیازما.
+            # قبلاً تونل می‌مرد ولی bash زنده می‌ماند و لینک مرده ساعت‌ها منتشر می‌شد.
+            URL=$(cat .runtime/public-url 2>/dev/null | tr -d '\n')
+            if [ -n "$URL" ]; then
+              if curl -fsS --max-time 12 -A 'panel-hold/1.0' \
+                   -H 'bypass-tunnel-reminder: 1' "$URL/api/health" >/dev/null 2>&1; then
+                FAILS=0
+              else
+                FAILS=$((FAILS+1))
+                echo "[$(date -u +%H:%M:%S)] tunnel check failed ($FAILS) for $URL"
+                if [ "$FAILS" -ge 2 ]; then
+                  echo "tunnel is dead (process alive) — restarting tunnel service"
+                  kill "$(cat runner.pid)" 2>/dev/null || true
+                  pkill -f 'cloudflared tunnel' 2>/dev/null || true
+                  pkill -f 'localtunnel' 2>/dev/null || true
+                  pkill -f 'serveo.net' 2>/dev/null || true
+                  sleep 3
+                  rm -f .runtime/public-url .runtime/public-host
+                  nohup bash scripts/run-tunnel.sh >> runner.log 2>&1 &
+                  echo $! > runner.pid
+                  FAILS=0
+                  sleep 10
+                  node scripts/publish-status.mjs || true
+                fi
+              fi
+            fi
+
+            if [ $((i % 5)) -eq 0 ]; then
+              echo "[$(date -u +%H:%M:%S)] alive — ${URL:-no public url}"
               node scripts/publish-status.mjs || true
             fi
           done
