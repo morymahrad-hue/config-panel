@@ -1,0 +1,9 @@
+# رله دائمی پنل کانفیگ ساز
+# استقرار:  npx wrangler deploy --config cloudflare/wrangler.toml
+name = "config-panel-relay"
+main = "relay-worker.js"
+compatibility_date = "2024-11-01"
+
+# هیچ binding یا secret لازم نیست. آدرس Worker پس از deploy:
+#   https://config-panel-relay.<your-subdomain>.workers.dev
+# همین آدرس را در تنظیمات پنل به‌عنوان «دامنه ثابت کانفیگ‌ها» بگذارید.
