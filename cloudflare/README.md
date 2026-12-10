@@ -7,7 +7,26 @@ GitHub Pages فقط فایل استاتیک می‌دهد و **نمی‌توان
 این Worker یک **آدرس دائمی و رایگان** می‌دهد که همیشه در دسترس است و ترافیک را —
 از جمله WebSocket — به تونل سالم فعلی می‌فرستد. آدرسش هیچ‌وقت عوض نمی‌شود.
 
-## استقرار (یک‌بار)
+## استقرار با یک کلیک (بدون نصب چیزی)
+
+اگر نمی‌خواهید wrangler نصب کنید:
+
+1. برو به <https://dash.cloudflare.com/profile/api-tokens> → **Create Token** →
+   قالب **Edit Cloudflare Workers** → بساز و توکن را کپی کن.
+2. در حساب GitHub → **Settings → Secrets and variables → Actions** دو secret بساز:
+   - `CLOUDFLARE_API_TOKEN` = همان توکن
+   - `CLOUDFLARE_ACCOUNT_ID` = از صفحه Workers در داشبورد کلادفلر (Account ID)
+3. تب **Actions** → workflow **Deploy relay Worker** → **Run workflow**.
+
+بعد از حدود یک دقیقه، آدرس دائمی در تب Actions و در commit status با نام
+`relay-deploy` نمایش داده می‌شود و به‌طور خودکار در فایل `relay.json` شاخه
+`panel-status` ذخیره می‌شود. **پنل خودش هر ۵ دقیقه آن را می‌خواند و به‌عنوان
+«دامنه ثابت کانفیگ‌ها» اعمال می‌کند** — هیچ کار دستی لازم نیست.
+
+برای بررسی: `<worker-url>/__relay/health` و همچنین
+`/api/persist-status` پنل باید `relayIsWorkers: true` بدهد.
+
+## استقرار دستی (اختیاری)
 
 ```bash
 # ۱) نصب ابزار
