@@ -352,6 +352,18 @@ try_cloudflare_named() {
 }
 
 try_cloudflare() {
+  # سه تلاش: تونل سریع Cloudflare گاهی بار اول آدرس نمی‌دهد
+  local attempt
+  for attempt in 1 2 3; do
+    if try_cloudflare_once; then return 0; fi
+    log "تلاش ${attempt}/3 برای Cloudflare موفق نبود؛ تلاش دوباره"
+    kill_tunnel
+    sleep 4
+  done
+  return 1
+}
+
+try_cloudflare_once() {
   log "تلاش برای انتشار با Cloudflare Tunnel (quick tunnel)..."
   local bin host=""
   bin=$(find_cloudflared) || true
@@ -549,7 +561,7 @@ while true; do
     start_cloudflare_extra || true
     publish_status_now
     monitor_tunnel "$(cat "$TUNNEL_PID")" || true
-  elif try_localtunnel; then
+  elif [ "${ALLOW_LOCALTUNNEL_PRIMARY:-0}" = "1" ] && try_localtunnel; then
     add_host "$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)"
     # loca.lt در ایران بلاک است؛ Cloudflare را به‌عنوان مسیر دوم بالا می‌آوریم
     log "آدرس loca.lt انتخاب شد؛ بالا آوردن مسیر جایگزین Cloudflare برای ISPهایی که آن را بلاک می‌کنند"
