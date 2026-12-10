@@ -498,17 +498,25 @@ add_host() {
 
 # تونل cloudflare را به‌عنوان آدرس مکمل بالا می‌آورد (اگر از قبل نبود)
 start_cloudflare_extra() {
-  local bin host="" extra_log="$ROOT/tunnel-extra.log"
+  local bin host="" extra_log="$ROOT/tunnel-extra.log" attempt
   bin=$(find_cloudflared) || true
   [ -n "$bin" ] || return 1
-  : >"$extra_log"
-  nohup "$bin" tunnel --no-autoupdate --url "http://127.0.0.1:${PORT}" >>"$extra_log" 2>&1 &
-  echo $! >"${TUNNEL_PID}.extra"
-  for _ in $(seq 1 35); do
-    host=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$extra_log" 2>/dev/null | tail -1 | sed 's|https://||')
+  for attempt in 1 2; do
+    : >"$extra_log"
+    # متغیر TUNNEL_ORIGIN_SRC تا دو تونل همزمان تداخل نداشته باشند
+    nohup "$bin" tunnel --no-autoupdate --url "http://127.0.0.1:${PORT}" >>"$extra_log" 2>&1 &
+    echo $! >"${TUNNEL_PID}.extra"
+    host=""
+    for _ in $(seq 1 35); do
+      host=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$extra_log" 2>/dev/null | tail -1 | sed 's|https://||')
+      [ -n "$host" ] && break
+      kill -0 "$(cat "${TUNNEL_PID}.extra" 2>/dev/null)" 2>/dev/null || break
+      sleep 1
+    done
     [ -n "$host" ] && break
-    kill -0 "$(cat "${TUNNEL_PID}.extra" 2>/dev/null)" 2>/dev/null || break
-    sleep 1
+    log "آدرس مکمل: تلاش ${attempt}/2 ناموفق"
+    kill_extra_tunnels 2>/dev/null || true
+    sleep 3
   done
   if [ -z "$host" ]; then
     log "آدرس مکمل: Cloudflare دوم آدرس نداد"
