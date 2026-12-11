@@ -1,0 +1,34 @@
+{
+  "updatedAt": "2026-12-11T15:43:29.580Z",
+  "subPath": "/backend/s/",
+  "users": [
+    {
+      "id": "u_8c35b47852aa",
+      "token": "081319af7e2a0d7812bb1616",
+      "username": "Mahrad12",
+      "active": true,
+      "count": 1
+    },
+    {
+      "id": "u_0bfba0e8eec6",
+      "token": "afc24d1768c853dea3df24ae",
+      "username": "azade",
+      "active": true,
+      "count": 1
+    },
+    {
+      "id": "u_804220fbf450",
+      "token": "fd07201d5e729784b815df40",
+      "username": "Arasteh",
+      "active": true,
+      "count": 1
+    },
+    {
+      "id": "u_7045f38848a9",
+      "token": "60a4d41ae74ffa202fc36511",
+      "username": "laptop",
+      "active": true,
+      "count": 1
+    }
+  ]
+}

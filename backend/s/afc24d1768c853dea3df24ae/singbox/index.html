@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="ltr"><head><meta charset="utf-8"><title>پنل کانفیگ ساز singbox</title><meta name="robots" content="noindex"><style>body{margin:0;background:#0b1220;color:#dbe6ff;font:13px/1.6 ui-monospace,Consolas,monospace}pre{padding:18px;white-space:pre-wrap;word-break:break-all}</style></head><body><pre>{
+  "log": {
+    "level": "info"
+  },
+  "dns": {
+    "servers": [
+      "1.1.1.1",
+      "8.8.8.8"
+    ]
+  },
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "PROXY",
+      "outbounds": [
+        "azade | Main VLESS"
+      ]
+    },
+    {
+      "tag": "azade | Main VLESS",
+      "type": "vless",
+      "server": "serial-medline-revised-graphic.trycloudflare.com",
+      "server_port": 443,
+      "uuid": "3741ef9b-79c3-4646-bf4d-1f0bd3970906",
+      "tls": {
+        "enabled": true,
+        "server_name": "serial-medline-revised-graphic.trycloudflare.com",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/mainws",
+        "headers": {
+          "Host": "serial-medline-revised-graphic.trycloudflare.com"
+        }
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "final": "PROXY",
+    "auto_detect_interface": true
+  }
+}</pre></body></html>

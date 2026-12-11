@@ -1,0 +1,30 @@
+{
+  "user": {
+    "id": "u_804220fbf450",
+    "username": "Arasteh",
+    "active": true,
+    "expiresAt": 1797073316235,
+    "trafficGB": 0,
+    "note": ""
+  },
+  "sub": {
+    "base64": "https://morymahrad-hue.github.io/config-panel/backend/s/fd07201d5e729784b815df40/",
+    "clash": "https://morymahrad-hue.github.io/config-panel/backend/s/fd07201d5e729784b815df40/clash/",
+    "singbox": "https://morymahrad-hue.github.io/config-panel/backend/s/fd07201d5e729784b815df40/singbox/",
+    "links": "https://morymahrad-hue.github.io/config-panel/backend/s/fd07201d5e729784b815df40/links/"
+  },
+  "configs": [
+    {
+      "inboundId": "ib_262139e1692d",
+      "name": "Main VLESS",
+      "protocol": "vless",
+      "remark": "Arasteh | Main VLESS",
+      "link": "vless://99d809a8-1474-4eda-8e06-6b0231ca5c53@serial-medline-revised-graphic.trycloudflare.com:443?encryption=none&security=tls&sni=serial-medline-revised-graphic.trycloudflare.com&fp=chrome&type=ws&host=serial-medline-revised-graphic.trycloudflare.com&path=%2Fmainws#Arasteh%20%7C%20Main%20VLESS",
+      "host": "serial-medline-revised-graphic.trycloudflare.com",
+      "port": 443,
+      "path": "/mainws",
+      "sni": "serial-medline-revised-graphic.trycloudflare.com",
+      "security": "tls"
+    }
+  ]
+}

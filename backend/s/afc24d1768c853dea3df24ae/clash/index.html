@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fa" dir="ltr"><head><meta charset="utf-8"><title>پنل کانفیگ ساز clash</title><meta name="robots" content="noindex"><style>body{margin:0;background:#0b1220;color:#dbe6ff;font:13px/1.6 ui-monospace,Consolas,monospace}pre{padding:18px;white-space:pre-wrap;word-break:break-all}</style></head><body><pre>port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+  - { name: "azade | Main VLESS", server: "serial-medline-revised-graphic.trycloudflare.com", port: 443, udp: true, type: "vless", uuid: "3741ef9b-79c3-4646-bf4d-1f0bd3970906", tls: true, servername: "serial-medline-revised-graphic.trycloudflare.com", network: "ws", ws-opts: { path: "/mainws", headers: { Host: "serial-medline-revised-graphic.trycloudflare.com" } }, client-fingerprint: "chrome" }
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - "azade | Main VLESS"
+rules:
+  - MATCH,PROXY
+</pre></body></html>
