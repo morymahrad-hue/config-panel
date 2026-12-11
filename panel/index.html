@@ -1088,6 +1088,11 @@ function showBanner(msg, kind) {
   document.body.prepend(el);
 }
 
+/* لینک سابسکریپشن دائمی روی GitHub (مستقل از تونل) */
+function ghSubLink(token) {
+  return (GH_BACKEND || 'https://morymahrad-hue.github.io/config-panel/backend') + '/s/' + token + '/';
+}
+
 function bindApiBase(base) {
   window.__panelFetch = (p, o) => fetch(base + p, o);
   rewireApiLinks(base);
