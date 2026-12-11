@@ -15,6 +15,7 @@ a{color:#22d3ee}.ok{color:#34d399}.bad{color:#fb7185}code{direction:ltr;backgrou
      <this>/gw.html#<token>
    و این صفحه هر بار شما را به آدرس سالم تونل می‌فرستد. پس لینک شما هرگز عوض نمی‌شود. */
 const REPO='morymahrad-hue/config-panel';
+const GH_BACKEND='https://morymahrad-hue.github.io/config-panel/backend';
 const SOURCES=[
   'panel-status.json','/config-panel/panel-status.json',
   'https://api.github.com/repos/'+REPO+'/contents/panel-status.json?ref=main',
@@ -44,6 +45,12 @@ async function alive(u){
   $('st').textContent='در حال یافتن مسیر سالم…';
   const list=await urls();
   if(!list.length){$('st').innerHTML='<span class="bad">وضعیت در دسترس نیست</span>';return;}
+  // بک‌اند دائمی GitHub همیشه اولین گزینه است (به هیچ تونلی وابسته نیست)
+  const gh=GH_BACKEND+'/s/'+token+'/';
+  const ghRow=document.createElement('div');
+  ghRow.style.margin='8px 0';
+  ghRow.innerHTML='<span class="ok">✓ دائمی</span> · <a href="'+gh+'">'+gh.replace(/^https?:\/\//,'')+'</a>';
+  $('links').appendChild(ghRow);
   for(const base of list){
     const ok=await alive(base);
     const a=base.replace(/\/+$/,'')+'/s/'+token+'/';
