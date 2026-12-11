@@ -24,6 +24,21 @@ SRC="$PWD/panel-status.json"; [ -f "$SRC" ] || SRC="$PWD/docs/panel-status.json"
 if [ -f "$SRC" ]; then cp "$SRC" "$WORK/panel-status.json"; fi
 # ۴) پشتیبان ۴۰۴ برای مسیرهای ناشناخته (SPA-like): همان فرانت پنل
 cp index.html "$WORK/404.html"
+# ۴.۵) بک‌اند دائمی GitHub: اگر نسخه‌ی ساخته‌شده هست، همان را ببر؛
+#      وگرنه از شاخه gh-pagesِ فعلی نگهش دار تا با انتشار فرانت پاک نشود.
+if [ -d ".ghbackend" ]; then
+  mkdir -p "$WORK/backend"
+  cp -a .ghbackend/. "$WORK/backend/"
+elif git ls-remote --exit-code --heads origin "${PAGES_BRANCH:-gh-pages}" >/dev/null 2>&1; then
+  TMPBE="$(mktemp -d)"
+  if git fetch -q --depth 1 origin "${PAGES_BRANCH:-gh-pages}" && \
+     git archive FETCH_HEAD backend 2>/dev/null | tar -x -C "$TMPBE" 2>/dev/null; then
+    mkdir -p "$WORK/backend"
+    cp -a "$TMPBE/backend/." "$WORK/backend/" 2>/dev/null || true
+  fi
+  rm -rf "$TMPBE"
+fi
+
 # ۵) جلوگیری از پردازش Jekyll
 : > "$WORK/.nojekyll"
 

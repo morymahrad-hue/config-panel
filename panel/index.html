@@ -203,6 +203,59 @@ const API_BASE = (window.PANEL_API_BASE || '').replace(/\/+$/, '');
 
 function IS_STATIC_HOST_FN() { return location.protocol === 'https:' && /\.github\.io$/i.test(location.hostname); }
 
+/* این helperها همیشه در دسترس باشند، حتی وقتی اسکریپت کش شده قدیمی است */
+async function resolveGithubBackend() { return ''; }
+async function ghJSON() { return null; }
+async function ghUsers() { return null; }
+
+/* ---------- پشتیبان دائمی GitHub برای درخواست‌های فقط-خواندنی ----------
+   تا وقتی تونل زنده در دسترس است هیچ‌چیز تغییر نمی‌کند؛ فقط وقتی اتصال
+   به بک‌اند زنده شکست بخورد، همان داده از فایل‌های دائمی github.io خوانده
+   می‌شود تا پنل هرگز خطا نشان ندهد. */
+function ghStatsFromUsers(users) {
+  const active = users.filter(u => u.active).length;
+  return {
+    users: users.length, activeUsers: active,
+    configs: users.reduce((n, u) => n + (u.configsCount || u.count || 0), 0),
+    inbounds: 0, enabledInbounds: 0,
+    xray: { installed: false, status: 'github-static', pid: null, lastError: '' },
+    ghBackend: true
+  };
+}
+
+async function ghFallback(p) {
+  try {
+    if (p === '/api/panel-status') {
+      const j = await ghJSON('/api/panel-status.json');
+      if (j) return j;
+    }
+    if (p === '/api/stats') {
+      const users = await ghUsers();
+      if (users) return ghStatsFromUsers(users);
+    }
+    if (p === '/api/users') {
+      const users = await ghUsers();
+      if (users) {
+        return users.map(u => ({
+          id: u.id, username: u.username, enabled: u.enabled !== false,
+          active: !!u.active, expiresAt: u.expiresAt || null,
+          trafficGB: u.trafficGB || 0, note: u.note || '',
+          token: '', configsCount: u.count || 0
+        }));
+      }
+    }
+    if (p === '/api/me') {
+      return { username: 'admin', ghBackend: true };
+    }
+    const m = p.match(/^\/api\/users\/([^/]+)\/configs$/);
+    if (m) {
+      const j = await ghJSON('/api/users/' + encodeURIComponent(m[1]) + '.json');
+      if (j) return { user: j.user, sub: j.sub, configs: j.configs, ghBackend: true };
+    }
+    return undefined;   // مسیرهای تغییردهنده به بک‌اند زنده نیاز دارند
+  } catch (e) { return undefined; }
+}
+
 async function api(p, opts = {}) {
   const o = Object.assign({ headers: {}, credentials: 'include' }, opts);
   // توکن Bearer (کوکی cross-site در کروم/سافاری بلاک می‌شود)
@@ -216,7 +269,9 @@ async function api(p, opts = {}) {
   } catch (netErr) {
     // «Failed to fetch» یعنی بک‌اند در دسترس نیست یا CORS اجازه نمی‌دهد
     window.__panelLastNetError = Date.now();
-    const e = new Error('ارتباط با بک‌اند پنل برقرار نشد. لینک دائمی سالم است؛ در حال تلاش خودکار برای اتصال…');
+    const gh = await ghFallback(p);
+    if (gh !== undefined) return gh;
+    const e = new Error('ارتباط با بک‌اند زنده برقرار نشد؛ دادهٔ دائمی GitHub هم پاسخ نداد. صفحه هر ۱۰ ثانیه خودکار تلاش می‌کند.');
     e.isNetwork = true;
     throw e;
   }
@@ -810,6 +865,24 @@ async function tryBoot() {
 }
 $('#lbtn').addEventListener('click', doLogin);
 $('#lpass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+/* ورود «دائمی» از بک‌اند GitHub:
+   بک‌اند استاتیک رمز را چک نمی‌کند (چون فایل عمومی است)، پس فقط یک توکن
+   محلی می‌سازیم تا آمار/کانفیگ‌ها از همان داده‌ی دائمی خوانده شوند.
+   عملیات تغییردهنده (ساخت کاربر، تغییر رمز) همیشه به بک‌اند زنده نیاز دارند. */
+let GH_SESSION = false;
+function ghSessionActive() { try { return localStorage.getItem('panelGhSession') === '1'; } catch (e) { return false; } }
+
+function openPanelFromGithub(username) {
+  GH_SESSION = true;
+  try { localStorage.setItem('panelGhSession', '1'); } catch (e) {}
+  $('#hTitle').textContent = 'پنل کانفیگ ساز';
+  $('#hUser').textContent = '👤 ' + (username || 'admin') + ' · دادهٔ دائمی GitHub';
+  $('#login').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  setView('dash');
+  showBanner('✅ به بک‌اند دائمی GitHub وصل شدید. داده‌ها (کاربران، کانفیگ‌ها، سابسکریپشن) همیشه در دسترس‌اند؛ تغییرات نیاز به تونل زنده دارد.', 'ok');
+}
+
 async function doLogin() {
   $('#lerr').textContent = '';
   $('#lbtn').disabled = true;
@@ -822,6 +895,22 @@ async function doLogin() {
     $('#app').classList.remove('hidden');
     setView('dash');
   } catch (e) {
+    /* اگر بک‌اند زنده در دسترس نیست، با دادهٔ دائمی GitHub وارد شو */
+    if (e.isNetwork) {
+      const gh = await resolveGithubBackend();
+      if (gh) {
+        try { localStorage.setItem('panelGhSession', '1'); } catch (e2) {}
+        GH_SESSION = true;
+        $('#hTitle').textContent = 'پنل کانفیگ ساز';
+        $('#hUser').textContent = '👤 ' + ($('#luser').value || 'admin') + ' · دادهٔ دائمی GitHub';
+        $('#login').classList.add('hidden');
+        $('#app').classList.remove('hidden');
+        setView('dash');
+        showBanner('✅ تونل زنده فعلاً پاسخ نداد؛ پنل روی بک‌اند دائمی GitHub باز شد. داده‌ها کامل‌اند و وقتی تونل برگردد تغییرات هم فعال می‌شوند.', 'ok');
+        $('#lbtn').disabled = false;
+        return;
+      }
+    }
     $('#lerr').textContent = e.message;
     if (e.isNetwork) {
       // تلاش خودکار برای اتصال مجدد
@@ -856,6 +945,17 @@ $('#logoutBtn').addEventListener('click', async () => {
    1) ?api= در آدرس   2) localStorage   3) panel-status.json روی همان دامنه (هم‌ریشه)
    4) شاخه panel-status و docs روی main   5) آدرس ذخیره‌شده در خودِ مرورگر */
 const REPO_FULL = 'morymahrad-hue/config-panel';
+/* بک‌اند دائمی روی GitHub: داده (کاربر/کانفیگ/ساب) همیشه این‌جاست و از
+   تونل‌های چرخشی مستقل است. اول این خوانده می‌شود. */
+const GH_BACKEND_SOURCES = [
+  'backend/api/panel-status.json',
+  '/config-panel/backend/api/panel-status.json',
+  'https://morymahrad-hue.github.io/config-panel/backend/api/panel-status.json',
+  'https://raw.githubusercontent.com/' + REPO_FULL + '/gh-pages/backend/api/panel-status.json',
+  'https://cdn.jsdelivr.net/gh/' + REPO_FULL + '@gh-pages/backend/api/panel-status.json'
+];
+let GH_BACKEND = '';   // مثل https://morymahrad-hue.github.io/config-panel/backend
+
 const STATUS_SOURCES = [
   'panel-status.json',
   '/config-panel/panel-status.json',
@@ -897,6 +997,8 @@ async function discoverBase() {
   const q = new URLSearchParams(location.search).get('api');
   if (q) { const b = q.replace(/\/+$/, ''); cacheBase(b); return b; }
 
+  await resolveGithubBackend();
+
   const candidates = [];
   const push = list => list.forEach(u => { if (!candidates.includes(u)) candidates.push(u); });
 
@@ -921,6 +1023,48 @@ async function discoverBase() {
     if (await healthy(c)) { cacheBase(c); return c; }
   }
   return cached || candidates[0] || '';
+}
+
+/* آدرس بک‌اند دائمی GitHub را پیدا کن (بدون نیاز به هیچ تونلی) */
+async function resolveGithubBackend() {
+  if (GH_BACKEND) return GH_BACKEND;
+  for (const src of GH_BACKEND_SOURCES) {
+    try {
+      const r = await fetch(src + (src.includes('?') ? '&' : '?') + 'x=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (!j || j.ok !== true) continue;
+      GH_BACKEND = src.replace(/\/api\/panel-status\.json.*$/, '');
+      try { localStorage.setItem('panelGhBackend', GH_BACKEND); } catch (e) {}
+      return GH_BACKEND;
+    } catch (e) { /* منبع بعدی */ }
+  }
+  try { GH_BACKEND = localStorage.getItem('panelGhBackend') || ''; } catch (e) {}
+  return GH_BACKEND;
+}
+
+/* خواندن یک فایل JSON از بک‌اند دائمی GitHub؛ اگر نبود null */
+async function ghJSON(rel) {
+  const base = await resolveGithubBackend();
+  if (!base) return null;
+  try {
+    const r = await fetch(base + rel + '?x=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+
+/* لیست کاربران از بک‌اند GitHub (پشتیبانِ مسیر /api/users زنده) */
+async function ghUsers() {
+  const gw = await ghJSON('/api/gw.json');
+  if (!gw || !Array.isArray(gw.users)) return null;
+  const out = [];
+  for (const x of gw.users) {
+    if (!x.id) continue;
+    const u = await ghJSON('/api/users/' + encodeURIComponent(x.id) + '.json');
+    if (u && u.user) out.push(u.user);
+  }
+  return out;
 }
 
 async function healthy(base) {

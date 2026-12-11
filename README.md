@@ -154,6 +154,35 @@ Runner به‌صورت خودکار آخرین باینری `cloudflared` را �
 
 Variable با نام `HF_ENABLED=true` بسازید و ورک‌فلوی **Deploy to Hugging Face** را اجرا کنید.
 
+### بک‌اند دائمی روی خودِ دامنه github.io (backend/)
+
+هر نسخه از داده‌های پنل به‌صورت **فایل استاتیک روی همان دامنه دائمی** منتشر می‌شود:
+
+```
+https://<owner>.github.io/config-panel/backend/api/health.json
+https://<owner>.github.io/config-panel/backend/api/panel-status.json
+https://<owner>.github.io/config-panel/backend/api/users/<id>.json
+https://<owner>.github.io/config-panel/backend/s/<token>/        ← لینک سابسکریپشن
+https://<owner>.github.io/config-panel/backend/s/<token>/links|clash|singbox|info
+```
+
+- سازنده: `scripts/build-github-backend.mjs` — با همان هسته‌ی `lib/configs.js` که
+  سرور زنده استفاده می‌کند، پس خروجی دقیقاً یکسان است (VLESS/VMess/Trojan/SS،
+  Clash، sing-box، base64).
+- ناشر: `scripts/publish-github-backend.mjs` — فقط پوشه `backend/` را در شاخه
+  `gh-pages` عوض می‌کند؛ فرانت و 404 دست‌نخورده می‌مانند.
+- اجراکننده: استپ «انتشار بک‌اند دائمی روی GitHub» در `panel-runner.yml`
+  (هر بار که runner بالا می‌آید، بعد از هر ری‌استارت و هر ۵ دقیقه وضعیت تازه
+  می‌شود).
+- پنل اول از `backend/api/panel-status.json` آدرس داده را می‌گیرد؛ اگر تونل زنده
+  پاسخ ندهد، داشبورد/کاربران/کانفیگ‌ها از همین فایل‌های دائمی خوانده می‌شوند و
+  هیچ خطای «Failed to fetch» نشان داده نمی‌شود.
+
+**محدودیت صادقانه:** GitHub Pages فقط فایل سرو می‌کند؛ نمی‌تواند پروسس Node،
+ورود با رمز، پورت 8443 یا ارتقای WebSocket تونل را اجرا کند. بنابراین «داده» و
+«لینک سابسکریپشن» دائمی است، اما *اجرای زنده‌ی هسته Xray* و *تغییرات* (ساخت کاربر،
+تغییر رمز) روی runner انجام می‌شود و پنل خودکار بین این دو سوئیچ می‌کند.
+
 ### بک‌اند دائمی روی Cloudflare Workers (رله)
 
 **`github.io` نمی‌تواند بک‌اند باشد**: GitHub Pages فقط فایل استاتیک سرو می‌کند،
