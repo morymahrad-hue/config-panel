@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://bacteria-sofa-cams-struck.trycloudflare.com",
+  "panelUrl": "https://admitted-none-statewide-concluded.trycloudflare.com",
+  "altUrls": [
+    "https://tiles-doom-forwarding-nyc.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-11T02:38:57.901Z",
+  "updatedAt": "2026-12-11T08:24:52.081Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
