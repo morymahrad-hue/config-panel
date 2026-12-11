@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-11T10:00:19.215Z",
+  "subPath": "/backend/s/",
+  "users": [
+    {
+      "id": "u_879e4138fafd",
+      "token": "",
+      "username": "laptop",
+      "active": true,
+      "count": 1
+    },
+    {
+      "id": "u_8c35b47852aa",
+      "token": "",
+      "username": "Mahrad12",
+      "active": true,
+      "count": 1
+    },
+    {
+      "id": "u_0bfba0e8eec6",
+      "token": "",
+      "username": "azade",
+      "active": true,
+      "count": 1
+    }
+  ]
+}
