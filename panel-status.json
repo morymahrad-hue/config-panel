@@ -1,8 +1,11 @@
 {
-  "panelUrl": "https://plumbing-rating-listed-lower.trycloudflare.com",
-  "altUrls": [],
-  "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
+  "panelUrl": "https://serial-medline-revised-graphic.trycloudflare.com",
+  "altUrls": [
+    "https://clerk-engaged-expressed-legislature.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-11T10:00:19.215Z",
-  "source": "github-backend"
+  "updatedAt": "2026-12-11T15:43:26.804Z",
+  "source": "panel-runner",
+  "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
+  "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
 }
