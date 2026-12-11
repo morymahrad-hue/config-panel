@@ -81,13 +81,31 @@
       ],
       "expiredNotified": false,
       "createdAt": 1796824633647
+    },
+    {
+      "id": "u_804220fbf450",
+      "username": "Arasteh",
+      "token": "fd07201d5e729784b815df40",
+      "enabled": true,
+      "expiresAt": 1797073316235,
+      "trafficGB": 0,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "99d809a8-1474-4eda-8e06-6b0231ca5c53",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1796986916235
     }
   ],
   "servers": [],
   "sessions": {
     "ee74de1c54a77aaea1ff39045bc36a6f8aecdc0a13e49e99": {
       "user": "admin",
-      "ts": 1796986887350
+      "ts": 1796986919650
     },
     "010936b0c047d60d78116594aa77e9637990c97cb58a28c4": {
       "user": "admin",
