@@ -29,24 +29,6 @@
   ],
   "users": [
     {
-      "id": "u_879e4138fafd",
-      "username": "laptop",
-      "token": "08b927fe807c2714ad85a48a",
-      "enabled": true,
-      "expiresAt": 1799390674380,
-      "trafficGB": 1000,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "00893716-4f21-444b-b05b-bc2e2f619f9b",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796798674380
-    },
-    {
       "id": "u_8c35b47852aa",
       "username": "Mahrad12",
       "token": "081319af7e2a0d7812bb1616",
@@ -99,6 +81,24 @@
       ],
       "expiredNotified": false,
       "createdAt": 1796986916235
+    },
+    {
+      "id": "u_7045f38848a9",
+      "username": "laptop",
+      "token": "60a4d41ae74ffa202fc36511",
+      "enabled": true,
+      "expiresAt": 1799594990845,
+      "trafficGB": 500,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "13ed8a16-0aaa-4e4e-bca8-edef2ba6927e",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1797002990845
     }
   ],
   "servers": [],
@@ -121,7 +121,7 @@
     },
     "fa2aaf2df0cc142d24a76ee5b1ede24a88c2fcf619bb6a21": {
       "user": "admin",
-      "ts": 1797002353696
+      "ts": 1797002994578
     }
   }
 }
