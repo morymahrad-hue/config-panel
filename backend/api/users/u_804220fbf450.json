@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "Arasteh | Main VLESS",
-      "link": "vless://99d809a8-1474-4eda-8e06-6b0231ca5c53@serial-medline-revised-graphic.trycloudflare.com:443?encryption=none&security=tls&sni=serial-medline-revised-graphic.trycloudflare.com&fp=chrome&type=ws&host=serial-medline-revised-graphic.trycloudflare.com&path=%2Fmainws#Arasteh%20%7C%20Main%20VLESS",
-      "host": "serial-medline-revised-graphic.trycloudflare.com",
+      "link": "vless://99d809a8-1474-4eda-8e06-6b0231ca5c53@wells-cheaper-maximum-probably.trycloudflare.com:443?encryption=none&security=tls&sni=wells-cheaper-maximum-probably.trycloudflare.com&fp=chrome&type=ws&host=wells-cheaper-maximum-probably.trycloudflare.com&path=%2Fmainws#Arasteh%20%7C%20Main%20VLESS",
+      "host": "wells-cheaper-maximum-probably.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "serial-medline-revised-graphic.trycloudflare.com",
+      "sni": "wells-cheaper-maximum-probably.trycloudflare.com",
       "security": "tls"
     }
   ]
