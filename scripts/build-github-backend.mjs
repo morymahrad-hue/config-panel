@@ -38,6 +38,7 @@ function arg(name, dflt = '') {
 }
 
 const OUT = path.resolve(arg('out', path.join(process.cwd(), '.ghbackend')));
+const PUBLIC_ONLY = /^(1|true|yes)$/i.test(process.env.GH_BACKEND_PUBLIC_ONLY || '');
 const PAGES = arg('pages', process.env.PAGES_BASE || '').replace(/\/+$/, '');
 const DB_FILE = arg('db', process.env.PANEL_DB_FILE || '');
 
@@ -121,7 +122,7 @@ function main() {
     const raw = items.map(x => x.link);
     const base64 = Buffer.from(raw.join('\n'), 'utf8').toString('base64');
 
-    write('api/users/' + encodeURIComponent(u.id) + '.json', JSON.stringify({
+    if (!PUBLIC_ONLY) write('api/users/' + encodeURIComponent(u.id) + '.json', JSON.stringify({
       user: {
         id: u.id, username: u.username, active, expiresAt: u.expiresAt || null,
         trafficGB: u.trafficGB || 0, note: u.note || ''
@@ -146,6 +147,7 @@ function main() {
       'profile-update-interval': '6'
     };
     const withHeaders = body => body; // هدرها در فایل استاتیک معنا ندارند
+    if (PUBLIC_ONLY) { subs++; links += raw.length; index.push({ id: u.id, token: '', username: u.username, active, count: raw.length }); continue; }
     if (!active) {
       write('s/' + u.token + '/index.html', htmlDoc('CONFIG_EXPIRED_OR_DISABLED'));
       continue;

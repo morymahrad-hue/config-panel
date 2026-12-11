@@ -1,8 +1,0 @@
-{
-  "ok": true,
-  "version": "github-backend",
-  "mode": "static-github",
-  "time": "2026-12-11T09:52:44.058Z",
-  "host": "127.0.0.1",
-  "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
-}
