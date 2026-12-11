@@ -3,9 +3,8 @@
   "altUrls": [
     "https://clerk-engaged-expressed-legislature.trycloudflare.com"
   ],
+  "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-11T15:43:26.804Z",
-  "source": "panel-runner",
-  "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
-  "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
+  "updatedAt": "2026-12-11T15:43:32.102Z",
+  "source": "github-backend"
 }
