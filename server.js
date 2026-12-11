@@ -167,167 +167,24 @@ function activeUser(u) {
   return u.enabled && (!u.expiresAt || u.expiresAt > Date.now());
 }
 
-/* ---------------- هاست عمومی ---------------- */
-function transformHost(host) {
-  const m = String(host || '').match(/^(\d+)-(.+)$/);
-  if (m) return XRAY_PORT + '-' + m[2];
-  return String(host || '');
-}
+/* ---------------- ساخت کانفیگ (هسته مشترک) ----------------
+   منطق ساخت لینک/Clash/sing-box در lib/configs.js است تا نسخه‌ی
+   استاتیک GitHub (scripts/build-github-backend.mjs) دقیقاً همان
+   خروجی سرور زنده را تولید کند. */
+const cfg = require('./lib/configs');
 
-function resolveEndpoint(ib) {
-  const s = db.settings;
-  const srv = ib.serverId ? db.servers.find(x => x.id === ib.serverId) : null;
-  if (srv) {
-    return {
-      host: srv.host,
-      port: srv.publicPort || ib.publicPort || 443,
-      sni: srv.sni || srv.host,
-      security: srv.security || 'tls',
-      path: ib.path || '/'
-    };
-  }
-  /* آدرس پایدار: اگر PUBLIC_HOST روی یک دامنه ثابت تنظیم شده باشد (مثلاً دامنه Pages)،
-     کانفیگ همان دامنه را می‌گیرد و ترافیک از مسیر WebSocket/CDN عبور می‌کند.
-     در غیر این صورت آدرس تونل فعلی استفاده می‌شود. */
-  /* نکته مهم: دامنه باید واقعاً ترافیک WebSocket را به پنل برساند.
-     دامنه‌های github.io فقط فایل استاتیک می‌دهند و کانفیگ روی آن‌ها کار نمی‌کند؛
-     پس هرگز به‌عنوان هاست کانفیگ استفاده نمی‌شوند. */
-  const stableRaw = String(s.stableHost || '').trim();
-  const stable = /\.github\.io$/i.test(stableRaw) ? '' : stableRaw;
-  const host = global.__subHostOverride || ib.host || stable || s.publicHost || transformHost(s.detectedHost || '127.0.0.1');
-  const behindTunnel = /^\d+-/.test(host); // پشت پروکسی TLS (مثل پیش‌نمایش)
-  const port = behindTunnel ? 443 : (ib.publicPort || 443);
-  return { host, port, sni: ib.sni || host, security: ib.security || 'tls', path: ib.path || '/' };
+function subOpts() {
+  return {
+    xrayPort: XRAY_PORT,
+    subHostOverride: global.__subHostOverride || '',
+    tunnelHost: db.settings.detectedHost || ''
+  };
 }
-
-/* ---------------- ساخت لینک کانفیگ ---------------- */
-function buildLink(u, ib, ep, secret) {
-  const remark = encodeURIComponent(u.username + ' | ' + ib.name);
-  const isTLS = ep.security === 'tls';
-  const p = ep.path || '/';
-  if (ib.protocol === 'vless') {
-    return 'vless://' + secret + '@' + ep.host + ':' + ep.port +
-      '?encryption=none&security=' + (isTLS ? 'tls' : 'none') +
-      '&sni=' + encodeURIComponent(ep.sni) + '&fp=chrome&type=ws&host=' +
-      encodeURIComponent(ep.host) + '&path=' + encodeURIComponent(p) + '#' + remark;
-  }
-  if (ib.protocol === 'vmess') {
-    const j = {
-      v: '2', ps: u.username + ' | ' + ib.name, add: ep.host, port: String(ep.port),
-      id: secret, aid: '0', scy: 'auto', net: 'ws', type: 'none',
-      host: ep.host, path: p, tls: isTLS ? 'tls' : '', sni: ep.sni
-    };
-    return 'vmess://' + b64(JSON.stringify(j));
-  }
-  if (ib.protocol === 'trojan') {
-    return 'trojan://' + secret + '@' + ep.host + ':' + ep.port +
-      '?security=' + (isTLS ? 'tls' : 'none') + '&sni=' + encodeURIComponent(ep.sni) +
-      '&type=ws&host=' + encodeURIComponent(ep.host) + '&path=' + encodeURIComponent(p) + '#' + remark;
-  }
-  if (ib.protocol === 'ss') {
-    return 'ss://' + b64('chacha20-ietf-poly1305:' + secret) + '@' + ep.host + ':' + ep.port + '#' + remark;
-  }
-  return '';
-}
-
-function activeConfigsFor(u) {
-  const out = [];
-  for (const ib of db.inbounds) {
-    if (!ib.enabled) continue;
-    const c = u.configs.find(c => c.inboundId === ib.id);
-    if (!c || !c.enabled) continue;
-    const ep = resolveEndpoint(ib);
-    out.push({ ib, ep, secret: c.secret, link: buildLink(u, ib, ep, c.secret) });
-  }
-  return out;
-}
-
-/* ---------------- خروجی Clash ---------------- */
-const yq = v => '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
-function yamlObj(o) {
-  return '{ ' + Object.entries(o)
-    .filter(([, v]) => v !== undefined && v !== null && v !== '')
-    .map(([k, v]) => {
-      if (typeof v === 'boolean' || typeof v === 'number') return k + ': ' + v;
-      if (typeof v === 'object') return k + ': ' + yamlObj(v);
-      return k + ': ' + yq(v);
-    }).join(', ') + ' }';
-}
-
-function genClash(u) {
-  const items = activeConfigsFor(u);
-  const proxies = [];
-  const names = [];
-  for (const { ib, ep, secret } of items) {
-    const name = u.username + ' | ' + ib.name;
-    names.push(name);
-    const tls = ep.security === 'tls';
-    const base = { name, server: ep.host, port: ep.port, udp: true };
-    if (ib.protocol === 'ss') {
-      proxies.push(Object.assign(base, { type: 'ss', cipher: 'chacha20-ietf-poly1305', password: secret }));
-      continue;
-    }
-    const ws = { path: ep.path, headers: { Host: ep.host } };
-    if (ib.protocol === 'vless') proxies.push(Object.assign(base, {
-      type: 'vless', uuid: secret, tls, servername: tls ? ep.sni : undefined,
-      network: 'ws', 'ws-opts': ws, 'client-fingerprint': 'chrome'
-    }));
-    if (ib.protocol === 'vmess') proxies.push(Object.assign(base, {
-      type: 'vmess', uuid: secret, alterId: 0, cipher: 'auto', tls,
-      servername: tls ? ep.sni : undefined, network: 'ws', 'ws-opts': ws
-    }));
-    if (ib.protocol === 'trojan') proxies.push(Object.assign(base, {
-      type: 'trojan', password: secret, sni: tls ? ep.sni : undefined,
-      tls, network: 'ws', 'ws-opts': ws
-    }));
-  }
-  const lines = [
-    'port: 7890', 'socks-port: 7891', 'allow-lan: false', 'mode: rule', 'log-level: info',
-    'proxies:'
-  ];
-  for (const p of proxies) lines.push('  - ' + yamlObj(p));
-  lines.push('proxy-groups:', '  - name: PROXY', '    type: select', '    proxies:');
-  for (const n of names) lines.push('      - ' + yq(n));
-  lines.push('rules:', '  - MATCH,PROXY');
-  return lines.join('\n') + '\n';
-}
-
-/* ---------------- خروجی sing-box ---------------- */
-function genSingbox(u) {
-  const items = activeConfigsFor(u);
-  const outbounds = [];
-  const names = [];
-  for (const { ib, ep, secret } of items) {
-    const name = u.username + ' | ' + ib.name;
-    names.push(name);
-    const tls = ep.security === 'tls';
-    const ob = {
-      tag: name,
-      type: ib.protocol === 'ss' ? 'shadowsocks' : ib.protocol,
-      server: ep.host,
-      server_port: ep.port
-    };
-    if (ib.protocol === 'ss') { ob.method = 'chacha20-ietf-poly1305'; ob.password = secret; }
-    if (ib.protocol === 'vless') ob.uuid = secret;
-    if (ib.protocol === 'vmess') { ob.uuid = secret; ob.alter_id = 0; ob.security = 'auto'; }
-    if (ib.protocol === 'trojan') ob.password = secret;
-    if (ib.protocol !== 'ss') {
-      if (tls) ob.tls = { enabled: true, server_name: ep.sni, insecure: false };
-      ob.transport = { type: 'ws', path: ep.path, headers: { Host: ep.host } };
-    }
-    outbounds.push(ob);
-  }
-  return JSON.stringify({
-    log: { level: 'info' },
-    dns: { servers: ['1.1.1.1', '8.8.8.8'] },
-    outbounds: [
-      { type: 'selector', tag: 'PROXY', outbounds: names.length ? names : ['direct'] },
-      ...outbounds,
-      { type: 'direct', tag: 'direct' }
-    ],
-    route: { final: 'PROXY', auto_detect_interface: true }
-  }, null, 2);
-}
+function resolveEndpoint(ib) { return cfg.resolveEndpoint(db, ib, subOpts()); }
+function buildLink(u, ib, ep, secret) { return cfg.buildLink(u, ib, ep, secret, subOpts()); }
+function activeConfigsFor(u) { return cfg.activeConfigsFor(db, u, subOpts()); }
+function genClash(u) { return cfg.genClash(db, u, subOpts()); }
+function genSingbox(u) { return cfg.genSingbox(db, u, subOpts()); }
 
 /* ---------------- هسته Xray ---------------- */
 const xrayState = {
