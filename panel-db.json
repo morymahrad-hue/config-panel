@@ -79,7 +79,7 @@
           "enabled": true
         }
       ],
-      "expiredNotified": false,
+      "expiredNotified": true,
       "createdAt": 1796986916235
     },
     {
