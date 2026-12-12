@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "Mahrad12 | Main VLESS",
-      "link": "vless://be599f90-cad3-4ff7-9df1-1503e517be91@divorce-accepting-reporters-fellow.trycloudflare.com:443?encryption=none&security=tls&sni=divorce-accepting-reporters-fellow.trycloudflare.com&fp=chrome&type=ws&host=divorce-accepting-reporters-fellow.trycloudflare.com&path=%2Fmainws#Mahrad12%20%7C%20Main%20VLESS",
-      "host": "divorce-accepting-reporters-fellow.trycloudflare.com",
+      "link": "vless://be599f90-cad3-4ff7-9df1-1503e517be91@chain-statements-hint-treo.trycloudflare.com:443?encryption=none&security=tls&sni=chain-statements-hint-treo.trycloudflare.com&fp=chrome&type=ws&host=chain-statements-hint-treo.trycloudflare.com&path=%2Fmainws#Mahrad12%20%7C%20Main%20VLESS",
+      "host": "chain-statements-hint-treo.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "divorce-accepting-reporters-fellow.trycloudflare.com",
+      "sni": "chain-statements-hint-treo.trycloudflare.com",
       "security": "tls"
     }
   ]
