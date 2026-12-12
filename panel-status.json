@@ -1,8 +1,11 @@
 {
-  "panelUrl": "https://notified-trainers-stood-belt.trycloudflare.com",
-  "altUrls": [],
-  "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
+  "panelUrl": "https://divorce-accepting-reporters-fellow.trycloudflare.com",
+  "altUrls": [
+    "https://repairs-colleges-spotlight-valuation.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-12T02:32:33.730Z",
-  "source": "github-backend"
+  "updatedAt": "2026-12-12T08:15:32.469Z",
+  "source": "panel-runner",
+  "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
+  "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
 }
