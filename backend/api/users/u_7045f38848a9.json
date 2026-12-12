@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://13ed8a16-0aaa-4e4e-bca8-edef2ba6927e@notified-trainers-stood-belt.trycloudflare.com:443?encryption=none&security=tls&sni=notified-trainers-stood-belt.trycloudflare.com&fp=chrome&type=ws&host=notified-trainers-stood-belt.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "notified-trainers-stood-belt.trycloudflare.com",
+      "link": "vless://13ed8a16-0aaa-4e4e-bca8-edef2ba6927e@divorce-accepting-reporters-fellow.trycloudflare.com:443?encryption=none&security=tls&sni=divorce-accepting-reporters-fellow.trycloudflare.com&fp=chrome&type=ws&host=divorce-accepting-reporters-fellow.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "divorce-accepting-reporters-fellow.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "notified-trainers-stood-belt.trycloudflare.com",
+      "sni": "divorce-accepting-reporters-fellow.trycloudflare.com",
       "security": "tls"
     }
   ]
