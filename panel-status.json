@@ -3,9 +3,8 @@
   "altUrls": [
     "https://repairs-colleges-spotlight-valuation.trycloudflare.com"
   ],
+  "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-12T08:15:32.469Z",
-  "source": "panel-runner",
-  "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
-  "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
+  "updatedAt": "2026-12-12T08:15:36.092Z",
+  "source": "github-backend"
 }
