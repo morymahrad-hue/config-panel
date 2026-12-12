@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://chain-statements-hint-treo.trycloudflare.com",
+  "panelUrl": "https://signed-preview-delaware-losses.trycloudflare.com",
+  "altUrls": [
+    "https://deposit-votes-formats-brought.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-12T13:58:13.373Z",
+  "updatedAt": "2026-12-12T19:43:47.598Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
