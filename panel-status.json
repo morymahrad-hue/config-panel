@@ -1,10 +1,8 @@
 {
-  "panelUrl": "https://divorce-accepting-reporters-fellow.trycloudflare.com",
-  "altUrls": [
-    "https://repairs-colleges-spotlight-valuation.trycloudflare.com"
-  ],
-  "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
+  "panelUrl": "https://chain-statements-hint-treo.trycloudflare.com",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-12T08:15:36.092Z",
-  "source": "github-backend"
+  "updatedAt": "2026-12-12T13:58:13.373Z",
+  "source": "panel-runner",
+  "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
+  "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
 }
