@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:15:36.092Z",
+  "updatedAt": "2026-12-12T14:01:07.480Z",
   "subPath": "/backend/s/",
   "users": [
     {
@@ -20,7 +20,7 @@
       "id": "u_804220fbf450",
       "token": "",
       "username": "Arasteh",
-      "active": true,
+      "active": false,
       "count": 1
     },
     {
