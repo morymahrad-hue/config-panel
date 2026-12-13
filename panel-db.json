@@ -81,6 +81,24 @@
       ],
       "expiredNotified": false,
       "createdAt": 1797002990845
+    },
+    {
+      "id": "u_7bdd36ede913",
+      "username": "aghadyeaghasteh",
+      "token": "af56e561678c27701005bd27",
+      "enabled": true,
+      "expiresAt": 1799750712576,
+      "trafficGB": 50,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "2b68fef9-6620-4bff-b654-cf1d06aca42c",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1797158712576
     }
   ],
   "servers": [],
@@ -103,7 +121,7 @@
     },
     "fa2aaf2df0cc142d24a76ee5b1ede24a88c2fcf619bb6a21": {
       "user": "admin",
-      "ts": 1797158667190
+      "ts": 1797158833848
     }
   }
 }
