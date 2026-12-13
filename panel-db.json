@@ -65,24 +65,6 @@
       "createdAt": 1796824633647
     },
     {
-      "id": "u_804220fbf450",
-      "username": "Arasteh",
-      "token": "fd07201d5e729784b815df40",
-      "enabled": true,
-      "expiresAt": 1797073316235,
-      "trafficGB": 0,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "99d809a8-1474-4eda-8e06-6b0231ca5c53",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": true,
-      "createdAt": 1796986916235
-    },
-    {
       "id": "u_7045f38848a9",
       "username": "laptop",
       "token": "60a4d41ae74ffa202fc36511",
@@ -121,7 +103,7 @@
     },
     "fa2aaf2df0cc142d24a76ee5b1ede24a88c2fcf619bb6a21": {
       "user": "admin",
-      "ts": 1797005014587
+      "ts": 1797158667190
     }
   }
 }
