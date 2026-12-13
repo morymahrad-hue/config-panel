@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://alfred-pixel-funny-poetry.trycloudflare.com",
+  "panelUrl": "https://bread-solo-css-cottages.trycloudflare.com",
+  "altUrls": [
+    "https://chose-amp-last-cycling.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-13T12:45:53.379Z",
+  "updatedAt": "2026-12-13T14:28:00.056Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
