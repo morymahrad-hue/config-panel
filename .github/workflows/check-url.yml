@@ -61,7 +61,7 @@ jobs:
           { echo "URL: ${{ inputs.url }}"; echo "--- body:"; cat body.txt 2>/dev/null; echo; echo "--- page:"; head -c 400 page.html 2>/dev/null; } > /tmp/out/last-check.txt
           B64=$(base64 -w0 /tmp/out/last-check.txt)
           gh api "repos/${GITHUB_REPOSITORY}/contents/checks/last-check.txt" --method PUT \
-            -f message="check ${{ inputs.label }}" -f content="$B64" -f branch="panel-status" >/dev/null 2>&1 || true
+            -f message="check ${{ inputs.label }}" -f content="$B64" -f branch="panel-status" 2>&1 | tail -3 || true
 
       - name: انتشار نتیجه
         if: always()
