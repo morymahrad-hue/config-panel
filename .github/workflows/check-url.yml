@@ -26,6 +26,11 @@ jobs:
           # اگر آدرس خودش فایل است (json/js/...) مستقیم همان را بخوان؛
           # در غیر این صورت صفحه + مسیر سلامت پنل را هم امتحان کن.
           case "$URL" in
+            */api/*)
+              # آدرس خودش یک endpoint است؛ همان را مستقیم بخوان
+              H=$(curl -s -o body.txt -w '%{http_code}' --max-time 25 \
+                -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' "${URL%/}" || true)
+              P=$H ;;
             *.json|*.js|*.txt|*.html)
               P=$(curl -s -o page.html -w '%{http_code}' --max-time 25 \
                 -H 'bypass-tunnel-reminder: 1' -A 'config-panel-check/1.0' "${URL%/}" || true)
