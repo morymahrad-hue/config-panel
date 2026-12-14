@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "sunglasses-event-pete-lips.trycloudflare.com",
-    "panelUrl": "https://sunglasses-event-pete-lips.trycloudflare.com",
+    "publicHost": "herbs-permanent-views-edition.trycloudflare.com",
+    "panelUrl": "https://herbs-permanent-views-edition.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -346,6 +346,10 @@
     "9f494a2b473ea8528da8e822ba70d83a494ac3b1153e2b66": {
       "user": "admin",
       "ts": 1797242348120
+    },
+    "810bc59df9b2ea6392c3e4d291b739ae94ba5bc8464e8db8": {
+      "user": "admin",
+      "ts": 1797244412275
     }
   }
 }
