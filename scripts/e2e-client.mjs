@@ -88,6 +88,7 @@ function linkToOutbound(link, tag) {
   } else if (scheme === 'ss') {
     let method, password;
     if (u.username && !u.password) {
+      // base64url (SIP002) — b64() هر دو حالت را می‌پذیرد
       const dec = b64(decodeURIComponent(u.username));
       method = dec.slice(0, dec.indexOf(':'));
       password = dec.slice(dec.indexOf(':') + 1);
@@ -241,6 +242,9 @@ async function main() {
     core.kill('SIGKILL');
     await sleep(400);
 
+    if (!verdict.ok && netType === 'grpc') {
+      verdict.why = (verdict.why || '') + ' [grpc needs end-to-end h2; the tunnel only forwards h1/websocket]';
+    }
     if (verdict.ok) {
       pass++;
       log(`✅ ${name} — ${verdict.code} از ${verdict.target}`);

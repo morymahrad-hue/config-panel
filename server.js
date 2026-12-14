@@ -1130,8 +1130,29 @@ const server = http.createServer(async (req, res) => {
 
 /* پروکسی WebSocket: آپگریدهای مسیر اینباندها به هسته Xray منتقل می‌شوند
    تا یک دامنه/پورت واحد هم پنل و هم کانفیگ‌ها را سرو کند */
+/* مسیریابی بر اساس path:
+   هر اینباند روی پورت خودش گوش می‌دهد، ولی تونل فقط یک پورت ورودی دارد.
+   قبلاً همه‌ی آپگریدها به XRAY_PORT (پورت اینباند اول) می‌رفتند ⇒
+   فقط کانفیگ اول وصل می‌شد و بقیه (vmess/trojan/httpupgrade) بی‌صدا می‌مردند. */
+function inboundPortForPath(rawUrl) {
+  let p = '/';
+  try { p = new URL(rawUrl, 'http://x').pathname; } catch (e) { p = String(rawUrl || '/').split('?')[0]; }
+  let best = null, bestLen = -1;
+  for (const ib of (db.inbounds || [])) {
+    if (!ib.enabled) continue;
+    const netType = ib.network || 'ws';
+    if (netType !== 'ws' && netType !== 'httpupgrade') continue;
+    const ip = String(ib.path || '/').split('?')[0];
+    if (!ip) continue;
+    if (p === ip || p.startsWith(ip.replace(/\/$/, '') + '/')) {
+      if (ip.length > bestLen) { bestLen = ip.length; best = ib; }
+    }
+  }
+  return best ? best.port : XRAY_PORT;
+}
+
 server.on('upgrade', (req, clientSocket, head) => {
-  const upstream = net.connect(XRAY_PORT, '127.0.0.1', () => {
+  const upstream = net.connect(inboundPortForPath(req.url), '127.0.0.1', () => {
     let raw = req.method + ' ' + req.url + ' HTTP/1.1\r\n';
     for (let i = 0; i < req.rawHeaders.length; i += 2) {
       raw += req.rawHeaders[i] + ': ' + req.rawHeaders[i + 1] + '\r\n';
@@ -1363,6 +1384,8 @@ loadDB();
     const hasCert = ib.sni && fs.existsSync('/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem');
     if (ib.security === 'tls' && !(ib.tlsOnServer && hasCert)) { ib.security = 'none'; changed++; }
     if (ib.protocol === 'ss' && ib.network) { delete ib.network; changed++; }
+    /* SS فقط یک رمز در سطح اینباند دارد؛ رمز هر کاربر بی‌اثر است. */
+    if (ib.protocol === 'ss' && !ib.ssPassword) { ib.ssPassword = rand(8); changed++; }
   }
   if (changed) { saveDB(); pushLog('🔧 ' + changed + ' تنظیم امنیتی اینباند اصلاح شد (TLS غیرضروری برداشته شد)'); }
 })();
