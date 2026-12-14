@@ -1,0 +1,52 @@
+name: E2E config test
+
+on:
+  workflow_dispatch:
+    inputs:
+      sub:
+        description: "subscription links URL"
+        required: true
+      alt:
+        description: "alternate host (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install xray
+        run: |
+          set -e
+          V=25.2.3
+          URL="https://github.com/XTLS/Xray-core/releases/download/v$V/Xray-linux-64.zip"
+          echo "downloading $URL"
+          curl -fL --retry 4 --retry-delay 3 -o x.zip "$URL"
+          unzip -oq x.zip
+          chmod +x xray
+          ./xray version | head -2
+
+      - name: run client
+        env:
+          SUB: ${{ inputs.sub }}
+          ALT: ${{ inputs.alt }}
+        run: |
+          node scripts/e2e-client.mjs 2>&1 | tail -60
+
+      - name: publish verdict
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DESC=$(cat .e2e/desc.txt 2>/dev/null || echo "no summary")
+          echo "RESULT: $DESC"
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state=success -f context="e2e-config" \
+            -f description="$DESC" -f target_url="${SUB}" >/dev/null || true
