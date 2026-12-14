@@ -521,6 +521,11 @@ async settings() {
         <option value="iran-only" ${s.iran && s.iran.mode === 'iran-only' ? 'selected' : ''}>فقط سایت‌های ایرانی از ایران</option>
       </select>
       <div class="hint" style="font-size:12px;color:#8ea0bf">اگر اینباند ایران قطع شود، هسته ظرف ۲۰ ثانیه خودکار به خروجی مستقیم برمی‌گردد تا کانفیگ‌ها قطع نشوند.</div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px">
+        <input type="checkbox" id="irDirect" checked style="width:auto">
+        <span>سایت‌های ایرانی با آی‌پی خودِ کاربر باز شوند (بدون سرور ایرانی هم کار می‌کند)</span>
+      </label>
+      <div class="hint" style="font-size:12px;color:#8ea0bf">این تنظیم فقط روی خروجی Clash و sing-box اثر دارد: دامنه‌های <span class="code">.ir</span> و سایت‌های داخلی مستقیم می‌روند، بقیه از سرور خارج. برای بقیه کلاینت‌ها همین تنظیم را دستی در برنامه بگذارید.</div>
       <div class="mut" style="margin-top:8px">وضعیت فعلی: <span class="code" id="irNow">${s.exit && s.exit.active ? 'فعال — ' + esc(s.exit.exit) : 'مستقیم (بدون ایران)'}</span></div>
       <button class="btn primary" id="irSave" style="margin-top:14px">💾 ذخیره خروجی</button>
       <div class="mut" style="font-size:12px;margin-top:10px;line-height:1.9">نیاز به یک سرور با آی‌پی ایران دارد (VPS ایرانی). در تب «سرورها» با UUID و مسیر ثبتش کنید.</div>
@@ -635,9 +640,12 @@ function afterRender(v) {
           try {
             await api('/api/settings', {
               method: 'POST',
-              json: { iran: { enabled: document.getElementById('irOn').checked,
-                serverId: document.getElementById('irServer').value,
-                mode: document.getElementById('irMode').value } }
+              json: {
+                iranDirect: document.getElementById('irDirect').checked,
+                iran: { enabled: document.getElementById('irOn').checked,
+                  serverId: document.getElementById('irServer').value,
+                  mode: document.getElementById('irMode').value }
+              }
             });
             toast('✅ خروجی ذخیره شد؛ هسته فوراً اعمال می‌کند');
             setTimeout(() => setView('settings'), 1200);
