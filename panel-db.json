@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "mistress-revealed-investigation-recall.trycloudflare.com",
-    "panelUrl": "https://mistress-revealed-investigation-recall.trycloudflare.com",
+    "publicHost": "depending-conversation-way-comparable.trycloudflare.com",
+    "panelUrl": "https://depending-conversation-way-comparable.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -455,6 +455,10 @@
     "28fccd74d17ca95339f220f531167232ee8aa6a70a6811de": {
       "user": "admin",
       "ts": 1797238382661
+    },
+    "414b3bee6fb0a2bcfa89d50da89b368941f11584c5948a71": {
+      "user": "admin",
+      "ts": 1797238952083
     }
   }
 }
