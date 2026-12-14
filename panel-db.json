@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "bull-specialties-dat-rome.trycloudflare.com",
-    "panelUrl": "https://bull-specialties-dat-rome.trycloudflare.com",
+    "publicHost": "chen-bridal-drug-greetings.trycloudflare.com",
+    "panelUrl": "https://chen-bridal-drug-greetings.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -443,6 +443,10 @@
     "2dde3476ef47cf4e42ca114d490f1f871df200ca04bb67b4": {
       "user": "admin",
       "ts": 1797236265516
+    },
+    "30c8b6f90077e90e423ab7785a97e3eeb653c2f1f1b6eea5": {
+      "user": "admin",
+      "ts": 1797236716181
     }
   }
 }
