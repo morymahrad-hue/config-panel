@@ -195,10 +195,16 @@ const cfg = require('./lib/configs');
 const iranRouter = require('./lib/outbounds');
 
 function subOpts() {
+  const pub = String(db.settings.publicHost || '').trim();
+  const detected = String(db.settings.detectedHost || '').trim();
+  /* اگر پنل از بیرون با یک هاست عمومی (تونل) در دسترس است، ترافیک از تونل
+     HTTP عبور می‌کند و فقط ws/httpupgrade معنا دارد. */
+  const tunnelHost = pub || detected;
   return {
     xrayPort: XRAY_PORT,
     subHostOverride: global.__subHostOverride || '',
-    tunnelHost: db.settings.detectedHost || ''
+    tunnelHost,
+    allowAllTransports: String(process.env.ALLOW_ALL_TRANSPORTS || '') === '1'
   };
 }
 function resolveEndpoint(ib) { return cfg.resolveEndpoint(db, ib, subOpts()); }
@@ -544,9 +550,11 @@ route('GET', '/api/diag', ctx => {
   const coreErrors = xrayState.logs
     .filter(l => /xray-err|rejected|failed|invalid|refused|unexpected|error/i.test(l))
     .slice(-8);
+  const skipped = inbounds.filter(i => !cfg.transportTunnelable(i, { tunnelHost: 'x' }));
   const bad = checks.filter(c => !c.ok);
   sendJSON(ctx.res, 200, {
     ok: bad.length === 0, checks, coreErrors, lastError: xrayState.lastError || '',
+    skipped: skipped.map(i => i.protocol + '/' + (i.network || 'tcp')),
     hint: bad.length ? 'موردهای قرمز را برطرف کنید؛ لینک‌ها بعد از آن وصل می‌شوند.' : 'همه مسیرها سالم‌اند.',
     time: new Date().toISOString()
   }, { 'Access-Control-Allow-Origin': '*' });
