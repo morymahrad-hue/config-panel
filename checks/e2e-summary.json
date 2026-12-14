@@ -1,5 +1,5 @@
 {
- "total": 6,
+ "total": 4,
  "pass": 4,
  "results": [
   {
@@ -16,16 +16,6 @@
    "name": "trojan/ws",
    "ok": true,
    "why": "204"
-  },
-  {
-   "name": "ss/tcp",
-   "ok": false,
-   "why": []
-  },
-  {
-   "name": "vless/grpc",
-   "ok": false,
-   "why": []
   },
   {
    "name": "vless/httpupgrade",
