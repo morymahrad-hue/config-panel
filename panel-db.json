@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "white-tall-warnings-hold.trycloudflare.com",
-    "panelUrl": "https://white-tall-warnings-hold.trycloudflare.com",
+    "publicHost": "bull-specialties-dat-rome.trycloudflare.com",
+    "panelUrl": "https://bull-specialties-dat-rome.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -25,6 +25,172 @@
       "note": "اینباند پیش‌فرض",
       "enabled": true,
       "createdAt": 1796668459946
+    },
+    {
+      "id": "ib_c8930d34684a",
+      "name": "Backup VMess",
+      "protocol": "vmess",
+      "port": 8444,
+      "path": "/vmessws",
+      "sni": "",
+      "security": "tls",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "VMess برای v2rayNG قدیمی",
+      "enabled": true,
+      "network": "ws",
+      "flow": "",
+      "wsHost": "",
+      "grpcService": "",
+      "tcpHeader": {
+        "type": "none"
+      },
+      "fingerprint": "chrome",
+      "publicKey": "",
+      "privateKey": "",
+      "shortId": "",
+      "spiderX": "/",
+      "realityDest": "",
+      "mirrorHost": "",
+      "mirrorSni": "",
+      "mirrorPort": 443,
+      "ssMethod": "chacha20-ietf-poly1305",
+      "createdAt": 1797236265505
+    },
+    {
+      "id": "ib_96ab6b6b7b2c",
+      "name": "Trojan WS",
+      "protocol": "trojan",
+      "port": 8445,
+      "path": "/trojanws",
+      "sni": "",
+      "security": "tls",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "Trojan برای شبکه‌های محدود",
+      "enabled": true,
+      "network": "ws",
+      "flow": "",
+      "wsHost": "",
+      "grpcService": "",
+      "tcpHeader": {
+        "type": "none"
+      },
+      "fingerprint": "chrome",
+      "publicKey": "",
+      "privateKey": "",
+      "shortId": "",
+      "spiderX": "/",
+      "realityDest": "",
+      "mirrorHost": "",
+      "mirrorSni": "",
+      "mirrorPort": 443,
+      "ssMethod": "chacha20-ietf-poly1305",
+      "createdAt": 1797236265508
+    },
+    {
+      "id": "ib_7c5beb8b2816",
+      "name": "SS 2022",
+      "protocol": "ss",
+      "port": 8446,
+      "path": "/7fb0f9737b83",
+      "sni": "",
+      "security": "none",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "Shadowsocks — کلاینت‌های قدیمی",
+      "enabled": true,
+      "network": "ws",
+      "flow": "",
+      "wsHost": "",
+      "grpcService": "",
+      "tcpHeader": {
+        "type": "none"
+      },
+      "fingerprint": "chrome",
+      "publicKey": "",
+      "privateKey": "",
+      "shortId": "",
+      "spiderX": "/",
+      "realityDest": "",
+      "mirrorHost": "",
+      "mirrorSni": "",
+      "mirrorPort": 443,
+      "ssMethod": "chacha20-ietf-poly1305",
+      "ssPassword": "c54b34e5e91bc7b3",
+      "createdAt": 1797236265511
+    },
+    {
+      "id": "ib_4e8cdf47e29f",
+      "name": "gRPC VLESS",
+      "protocol": "vless",
+      "port": 8447,
+      "path": "/a95821a7ffb9",
+      "sni": "",
+      "security": "tls",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "gRPC — شبکه‌های سخت‌گیر",
+      "enabled": true,
+      "network": "grpc",
+      "flow": "",
+      "wsHost": "",
+      "grpcService": "grpcsvc",
+      "tcpHeader": {
+        "type": "none"
+      },
+      "fingerprint": "chrome",
+      "publicKey": "",
+      "privateKey": "",
+      "shortId": "",
+      "spiderX": "/",
+      "realityDest": "",
+      "mirrorHost": "",
+      "mirrorSni": "",
+      "mirrorPort": 443,
+      "ssMethod": "chacha20-ietf-poly1305",
+      "createdAt": 1797236265514
+    },
+    {
+      "id": "ib_4d1bf0bbc6a6",
+      "name": "HTTPUpgrade VLESS",
+      "protocol": "vless",
+      "port": 8448,
+      "path": "/hu",
+      "sni": "",
+      "security": "tls",
+      "publicPort": 443,
+      "tlsOnServer": false,
+      "serverId": null,
+      "host": "",
+      "note": "HTTPUpgrade — سازگار با CDN",
+      "enabled": true,
+      "network": "httpupgrade",
+      "flow": "",
+      "wsHost": "",
+      "grpcService": "",
+      "tcpHeader": {
+        "type": "none"
+      },
+      "fingerprint": "chrome",
+      "publicKey": "",
+      "privateKey": "",
+      "shortId": "",
+      "spiderX": "/",
+      "realityDest": "",
+      "mirrorHost": "",
+      "mirrorSni": "",
+      "mirrorPort": 443,
+      "ssMethod": "chacha20-ietf-poly1305",
+      "createdAt": 1797236265516
     }
   ],
   "users": [
@@ -40,6 +206,31 @@
         {
           "inboundId": "ib_262139e1692d",
           "secret": "be599f90-cad3-4ff7-9df1-1503e517be91",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_c8930d34684a",
+          "secret": "b06a4484-b236-404a-b44d-c6b750aa9358",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_96ab6b6b7b2c",
+          "secret": "9f85e19256b21018",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_7c5beb8b2816",
+          "secret": "c54b34e5e91bc7b3",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4e8cdf47e29f",
+          "secret": "fe47dedb-0997-47fa-9711-6679b9e26ef4",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4d1bf0bbc6a6",
+          "secret": "e13ffd97-0a27-4f78-9f38-c2056c8c1e8f",
           "enabled": true
         }
       ],
@@ -59,6 +250,31 @@
           "inboundId": "ib_262139e1692d",
           "secret": "3741ef9b-79c3-4646-bf4d-1f0bd3970906",
           "enabled": true
+        },
+        {
+          "inboundId": "ib_c8930d34684a",
+          "secret": "1cc02bed-1e22-4f39-beef-ad3eca79fb3f",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_96ab6b6b7b2c",
+          "secret": "02ef7c39e4105ab4",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_7c5beb8b2816",
+          "secret": "c54b34e5e91bc7b3",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4e8cdf47e29f",
+          "secret": "c430a17d-2763-4d44-bed3-0e022f10ab06",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4d1bf0bbc6a6",
+          "secret": "f27d2307-6baa-466c-af27-d892db86cb83",
+          "enabled": true
         }
       ],
       "expiredNotified": false,
@@ -76,6 +292,31 @@
         {
           "inboundId": "ib_262139e1692d",
           "secret": "2b68fef9-6620-4bff-b654-cf1d06aca42c",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_c8930d34684a",
+          "secret": "2325a9cf-281c-4374-bdc5-429dd9451948",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_96ab6b6b7b2c",
+          "secret": "95333dfa689a5dc9",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_7c5beb8b2816",
+          "secret": "c54b34e5e91bc7b3",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4e8cdf47e29f",
+          "secret": "b75278d8-577f-4fb1-9422-d4f7a65ad527",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4d1bf0bbc6a6",
+          "secret": "8c5aaf9e-1b49-4e73-95b8-8bbe63169f79",
           "enabled": true
         }
       ],
@@ -95,6 +336,31 @@
           "inboundId": "ib_262139e1692d",
           "secret": "4d8156e7-aca0-4ced-88a8-9d2b1d16f2b2",
           "enabled": true
+        },
+        {
+          "inboundId": "ib_c8930d34684a",
+          "secret": "23054a15-3f00-4060-a3b0-80fe58b56df8",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_96ab6b6b7b2c",
+          "secret": "cf6fe2208a1c1bc3",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_7c5beb8b2816",
+          "secret": "c54b34e5e91bc7b3",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4e8cdf47e29f",
+          "secret": "a683f386-8293-4d55-b4b4-2c6763141a18",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4d1bf0bbc6a6",
+          "secret": "a24ced72-139a-4422-9000-f55873f5550d",
+          "enabled": true
         }
       ],
       "expiredNotified": false,
@@ -112,6 +378,31 @@
         {
           "inboundId": "ib_262139e1692d",
           "secret": "8004338f-b791-488a-8192-bf3b8ffcbfa3",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_c8930d34684a",
+          "secret": "fe3293d4-14d2-45bc-afae-9b6bd52a2841",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_96ab6b6b7b2c",
+          "secret": "351783220a5a2b5b",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_7c5beb8b2816",
+          "secret": "c54b34e5e91bc7b3",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4e8cdf47e29f",
+          "secret": "8342ee01-4cc2-4b81-9774-ba3d46ab4cc7",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4d1bf0bbc6a6",
+          "secret": "de252672-3616-466c-9339-3ad219bd6242",
           "enabled": true
         }
       ],
@@ -148,6 +439,10 @@
     "7b74a15127bbe10c0945caed36b3565e29b61f946cd18122": {
       "user": "admin",
       "ts": 1797227466389
+    },
+    "2dde3476ef47cf4e42ca114d490f1f871df200ca04bb67b4": {
+      "user": "admin",
+      "ts": 1797236265516
     }
   }
 }
