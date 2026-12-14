@@ -78,6 +78,11 @@ function loadDB() {
       sessions: {}
     };
     addInboundRaw({ name: 'Main VLESS', protocol: 'vless', port: XRAY_PORT, path: '/mainws', note: 'اینباند پیش‌فرض' });
+    // مجموعه پیش‌فرض «همه‌نوع»: هر چهار پروتکل تا هر دستگاهی بدون تغییر تنظیمات وصل شود
+    addInboundRaw({ name: 'Backup VMess', protocol: 'vmess', network: 'ws', path: '/vmessws', note: 'پشتیبان WebSocket' });
+    addInboundRaw({ name: 'Trojan WS', protocol: 'trojan', network: 'ws', path: '/trojanws', note: 'پشتیبان Trojan' });
+    addInboundRaw({ name: 'SS 2022', protocol: 'ss', security: 'none', note: 'Shadowsocks برای کلاینت‌های قدیمی' });
+    addInboundRaw({ name: 'gRPC VLESS', protocol: 'vless', network: 'grpc', grpcService: 'grpcsvc', note: 'gRPC برای شبکه‌های سخت‌گیر' });
     addUserRaw({ username: 'demo', days: 0, note: 'کاربر نمونه' });
     saveDB();
     console.log('[db] دیتابیس اولیه ساخته شد');
@@ -124,13 +129,28 @@ function addInboundRaw(o) {
     port: o.port || nextPort(),
     path: o.path || ('/' + rand(6)),
     sni: o.sni || '',
-    security: o.security === 'none' ? 'none' : 'tls',
+    security: ['none', 'tls', 'reality'].includes(o.security) ? o.security : 'tls',
     publicPort: Number(o.publicPort) || 443,
     tlsOnServer: !!o.tlsOnServer,
     serverId: o.serverId || null,
     host: o.host || '',
     note: o.note || '',
     enabled: o.enabled !== false,
+    network: ['ws', 'grpc', 'tcp', 'httpupgrade'].includes(o.network) ? o.network : 'ws',
+    flow: o.flow || '',
+    wsHost: o.wsHost || '',
+    grpcService: o.grpcService || '',
+    tcpHeader: o.tcpHeader && o.tcpHeader.type === 'http' ? { type: 'http', request: { path: ['/'], headers: {} } } : { type: 'none' },
+    fingerprint: o.fingerprint || 'chrome',
+    publicKey: o.publicKey || '',
+    privateKey: o.privateKey || '',
+    shortId: o.shortId || '',
+    spiderX: o.spiderX || '/',
+    realityDest: o.realityDest || '',
+    mirrorHost: String(o.mirrorHost || '').replace(/^https?:\/\//i, '').replace(/\/+$/, ''),
+    mirrorSni: o.mirrorSni || '',
+    mirrorPort: Number(o.mirrorPort) || 443,
+    ssMethod: o.ssMethod || 'chacha20-ietf-poly1305',
     ssPassword: o.protocol === 'ss' ? rand(8) : undefined,
     createdAt: Date.now()
   };
@@ -206,7 +226,7 @@ function buildXrayConfig() {
     if (ib.protocol === 'ss') {
       inbounds.push({
         tag: 'in-' + ib.id, listen: '0.0.0.0', port: ib.port, protocol: 'shadowsocks',
-        settings: { method: 'chacha20-ietf-poly1305', password: ib.ssPassword, network: 'tcp,udp' },
+        settings: { method: cfg.ssMethod(ib), password: ib.ssPassword, network: 'tcp,udp' },
         sniffing: { enabled: true, destOverride: ['http', 'tls'] }
       });
       continue;
@@ -215,21 +235,62 @@ function buildXrayConfig() {
     for (const u of act) {
       const c = u.configs.find(c => c.inboundId === ib.id);
       if (!c || !c.enabled) continue;
-      if (ib.protocol === 'vless') clients.push({ id: c.secret, email: u.username, level: 0 });
+      if (ib.protocol === 'vless') {
+        clients.push(ib.flow
+          ? { id: c.secret, email: u.username, level: 0, flow: ib.flow }
+          : { id: c.secret, email: u.username, level: 0 });
+      }
       if (ib.protocol === 'vmess') clients.push({ id: c.secret, alterId: 0, email: u.username, level: 0 });
       if (ib.protocol === 'trojan') clients.push({ password: c.secret, email: u.username, level: 0 });
     }
     if (!clients.length) continue;
-    const stream = { network: 'ws', security: ib.tlsOnServer ? 'tls' : 'none' };
-    if (ib.tlsOnServer && ib.sni) {
-      stream.tlsSettings = {
-        certificates: [{
-          certificateFile: '/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem',
-          keyFile: '/etc/letsencrypt/live/' + ib.sni + '/privkey.pem'
-        }]
+
+    const sec = cfg.SECURITY_MODES.includes(ib.security) ? ib.security : 'tls';
+    const net = cfg.NETWORKS.includes(ib.network) ? ib.network : 'ws';
+    const stream = { network: net, security: sec };
+
+    if (sec === 'tls') {
+      if (ib.tlsOnServer && ib.sni) {
+        stream.tlsSettings = {
+          certificates: [{
+            certificateFile: '/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem',
+            keyFile: '/etc/letsencrypt/live/' + ib.sni + '/privkey.pem'
+          }]
+        };
+      } else {
+        // پشت تونل/CDN، خودِ لبه TLS را پایان می‌دهد
+        stream.tlsSettings = { serverName: ib.sni || undefined, certificates: [] };
+      }
+    } else if (sec === 'reality') {
+      stream.realitySettings = {
+        show: false,
+        dest: (ib.realityDest || ib.sni || 'www.microsoft.com') + ':443',
+        xver: 0,
+        serverNames: [ib.sni || 'www.microsoft.com'],
+        privateKey: ib.privateKey || '',
+        shortIds: [ib.shortId || ''],
+        spiderX: ib.spiderX || '/'
       };
+      if (!ib.privateKey) {
+        // بدون کلید خصوصی، REALITY بالا نمی‌آید؛ برای همین به TLS ساده برمی‌گردیم
+        stream.security = 'tls';
+        stream.tlsSettings = { certificates: [] };
+        delete stream.realitySettings;
+        pushLog('⚠️ اینباند «' + ib.name + '»: کلید خصوصی REALITY ندارد؛ موقتاً TLS ساده شد');
+      }
     }
-    stream.wsSettings = { path: ib.path || '/', headers: { Host: '' } };
+
+    if (net === 'ws' || net === 'httpupgrade') {
+      stream.wsSettings = { path: ib.path || '/', headers: ib.wsHost ? { Host: ib.wsHost } : {} };
+      if (net === 'httpupgrade') { stream.network = 'httpupgrade'; stream.httpupgradeSettings = { path: ib.path || '/', headers: ib.wsHost ? { Host: ib.wsHost } : {} }; }
+    }
+    if (net === 'grpc') {
+      stream.grpcSettings = { serviceName: ib.grpcService || String(ib.path || '/').replace(/^\/+/, '') };
+    }
+    if (net === 'tcp') {
+      stream.tcpSettings = { header: { type: (ib.tcpHeader && ib.tcpHeader.type) || 'none' } };
+    }
+
     inbounds.push({
       tag: 'in-' + ib.id, listen: '0.0.0.0', port: ib.port, protocol: ib.protocol,
       settings: ib.protocol === 'vless' ? { decryption: 'none', clients } : { clients },
@@ -245,6 +306,33 @@ function buildXrayConfig() {
       { protocol: 'blackhole', tag: 'block' }
     ]
   };
+}
+
+/* ---------------- نگهبان ۲۴/۷ هسته ----------------
+   اگر هسته Xray به هر دلیلی بمیرد (کرش، ری‌استارت رانر، خطای پیکربندی)
+   حداکثر ۱۵ ثانیه بعد خودکار بالا می‌آید. خروج از پنل هیچ اثری روی
+   کانفیگ‌ها ندارد، چون هسته مستقل از نشست ادمین اجرا می‌شود. */
+const coreHealth = { restarts: 0, lastRestart: null, lastOk: null, lastError: '' };
+const SERVER_STARTED_AT = Date.now();
+let coreWatchdog = null;
+
+function coreIsUp() {
+  return !!(xrayState.proc && xrayState.proc.exitCode === null);
+}
+
+function startCoreWatchdog() {
+  if (coreWatchdog) clearInterval(coreWatchdog);
+  coreWatchdog = setInterval(() => {
+    try {
+      if (!fs.existsSync(XRAY_BIN)) return;              // هسته نصب نشده
+      if (!db.inbounds.some(i => i.enabled)) return;      // اینباند فعالی نیست
+      if (coreIsUp()) { coreHealth.lastOk = Date.now(); return; }
+      coreHealth.restarts++;
+      coreHealth.lastRestart = Date.now();
+      pushLog('♻️ نگهبان: هسته Xray خاموش بود — راه‌اندازی خودکار (#' + coreHealth.restarts + ')');
+      restartXray();
+    } catch (e) { coreHealth.lastError = e.message; }
+  }, 15000);
 }
 
 let restartTimer = null;
@@ -398,6 +486,34 @@ route('POST', '/api/logout', ctx => {
   sendJSON(ctx.res, 200, { ok: true });
 }, { noauth: true });
 
+/* تولید جفت‌کلید REALITY (x25519) — برای اینباندهای reality لازم است */
+route('GET', '/api/reality/keypair', ctx => {
+  const { publicKey, privateKey } = crypto.generateKeyPairSync('x25519');
+  const raw = k => Buffer.from(k.export({ format: 'der', type: 'pkcs8' }).subarray(-32));
+  const b64u = buf => buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  sendJSON(ctx.res, 200, {
+    privateKey: b64u(raw(privateKey)),
+    publicKey: b64u(Buffer.from(publicKey.export({ format: 'der', type: 'spki' }).subarray(-32))),
+    shortId: rand(4),
+    note: 'privateKey را در اینباند بگذارید؛ publicKey و shortId در لینک کلاینت استفاده می‌شوند.'
+  });
+});
+
+/* سلامت واقعی هسته و همه اینباندهای فعال — برای پایش ۲۴/۷ */
+route('GET', '/api/core', ctx => sendJSON(ctx.res, 200, {
+  ok: coreIsUp(),
+  installed: fs.existsSync(XRAY_BIN),
+  status: xrayState.status,
+  uptime: xrayState.startedAt ? Math.floor((Date.now() - xrayState.startedAt) / 1000) : 0,
+  watchdog: coreHealth,
+  inbounds: db.inbounds.filter(i => i.enabled).map(ib => ({
+    id: ib.id, name: ib.name, protocol: ib.protocol,
+    network: ib.network || 'ws', security: ib.security,
+    port: ib.port, users: db.users.filter(u => activeUser(u) && (u.configs || []).some(c => c.inboundId === ib.id && c.enabled)).length
+  })),
+  time: new Date().toISOString()
+}, { 'Access-Control-Allow-Origin': '*' }), { noauth: true });
+
 route('GET', '/api/health', ctx => sendJSON(ctx.res, 200, { ok: true, version: VERSION, time: new Date().toISOString() }, { 'Access-Control-Allow-Origin': '*' }), { noauth: true });
 
 /* وضعیت پایداری — بدون احراز هویت، فقط اطلاعات غیرحساس.
@@ -478,10 +594,16 @@ route('GET', '/api/stats', ctx => {
       status: xrayState.status,
       pid: xrayState.pid,
       uptime: xrayState.startedAt ? Math.floor((Date.now() - xrayState.startedAt) / 1000) : 0,
-      lastError: xrayState.lastError
+      lastError: xrayState.lastError,
+      watchdog: {
+        restarts: coreHealth.restarts,
+        lastRestart: coreHealth.lastRestart,
+        lastOk: coreHealth.lastOk
+      }
     },
     version: VERSION,
-    nodeUptime: Math.floor(process.uptime())
+    nodeUptime: Math.floor(process.uptime()),
+    serverUptime: Math.floor((Date.now() - SERVER_STARTED_AT) / 1000)
   });
 });
 
@@ -509,6 +631,21 @@ route('POST', '/api/inbounds', ctx => {
     serverId: b.serverId || null,
     host: b.host || '',
     tlsOnServer: !!b.tlsOnServer,
+    network: b.network,
+    flow: b.flow,
+    ssMethod: b.ssMethod,
+    wsHost: b.wsHost,
+    grpcService: b.grpcService,
+    tcpHeader: b.tcpHeader,
+    fingerprint: b.fingerprint,
+    publicKey: b.publicKey,
+    privateKey: b.privateKey,
+    shortId: b.shortId,
+    spiderX: b.spiderX,
+    realityDest: b.realityDest,
+    mirrorHost: b.mirrorHost,
+    mirrorSni: b.mirrorSni,
+    mirrorPort: b.mirrorPort,
     note: b.note || ''
   });
   saveDB();
@@ -520,7 +657,10 @@ route('PATCH', '/api/inbounds/:id', ctx => {
   const ib = db.inbounds.find(i => i.id === ctx.params.id);
   if (!ib) return sendErr(ctx.res, 404, 'اینباند پیدا نشد');
   const b = ctx.body;
-  const fields = ['name', 'path', 'sni', 'security', 'publicPort', 'host', 'serverId', 'tlsOnServer', 'enabled', 'note'];
+  const fields = ['name', 'path', 'sni', 'security', 'publicPort', 'host', 'serverId', 'tlsOnServer', 'enabled', 'note',
+    'network', 'flow', 'ssMethod', 'wsHost', 'grpcService', 'tcpHeader', 'fingerprint',
+    'publicKey', 'privateKey', 'shortId', 'spiderX', 'realityDest',
+    'mirrorHost', 'mirrorSni', 'mirrorPort'];
   for (const f of fields) if (f in b) {
     if (f === 'path' && b.path && !String(b.path).startsWith('/')) continue;
     ib[f] = b[f];
@@ -1149,6 +1289,7 @@ if (BACKUP_REPO && BACKUP_TOKEN) pushLog('بکاپ: ' + BACKUP_REPO + ' | شاخ
 else pushLog('بکاپ گیت‌هاب تنظیم نشده — دیتابیس موقتی است');
 restoreFromGitHub();
 restartXray();
+startCoreWatchdog();
 setInterval(backupToGitHub, 5 * 60 * 1000);
 setTimeout(backupToGitHub, 8000);   // اولین بکاپ بلافاصله پس از بالا آمدن
 setInterval(adoptRelayHost, 5 * 60 * 1000);

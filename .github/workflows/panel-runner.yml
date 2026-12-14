@@ -13,6 +13,8 @@ on:
     # دقیقه زنده می‌ماند تا حتی با تأخیر، بین دو اجرا فاصله نیفتد. ساعت ۱۷:۱۷
     # همان ۲۰:۴۷ تهران است.
     - cron: '17 1,9,17 * * *'
+    # پشتیبان: هر ۴ ساعت، در صورت قطع زنجیره جانشینی
+    - cron: '43 */4 * * *'
 
 concurrency:
   # نام ثابت localtunnel فقط با یک تونل هم‌زمان قابل استفاده است؛ اجرای جدید
@@ -264,9 +266,25 @@ jobs:
               fi
             fi
 
+            # اگر هسته Xray مرده باشد، از پنل بخواه خودش بالا بیاورد (راه دور زدن باگ‌های نشست)
+            CORE=$(curl -fsS --max-time 8 http://127.0.0.1:${PORT}/api/health >/dev/null 2>&1 && echo up || echo down)
+            if [ "$CORE" = "down" ]; then
+              echo "[$(date -u +%H:%M:%S)] panel process is down — restarting"
+              nohup bash scripts/run-tunnel.sh >> runner.log 2>&1 &
+              echo $! > runner.pid
+              sleep 8
+            fi
+
             if [ $((i % 5)) -eq 0 ]; then
               echo "[$(date -u +%H:%M:%S)] alive — ${URL:-no public url}"
               node scripts/publish-status.mjs || true
+            fi
+
+            # ۲۴/۷: پیش از پایان عمر رانر، جانشین را شروع کن تا هیچ ثانیه‌ای قطع نشود
+            if [ "$i" -eq 300 ]; then
+              echo "زمان جانشینی: شروع اجرای بعدی پیش از توقف این رانر"
+              gh workflow run panel-runner.yml --ref main -f reason="early-succession from ${GITHUB_RUN_ID}" || true
+              sleep 45
             fi
           done
 
