@@ -1,21 +1,21 @@
 {
  "total": 6,
- "pass": 0,
+ "pass": 1,
  "results": [
   {
    "name": "vless/ws",
-   "ok": false,
-   "why": "profile: Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-0.json] > infra/conf: failed to build outbound config with tag proxy > infra/conf: failed to build stream settings for outbound detour > infra/conf: Failed to build TLS config. > common/errors: The feature \"allowInsecure\" has been removed and migrated to \"pinnedPeerCertSha256\"(pcs) and \"verifyPeerCertByName\"(vcn). Please update your config(s) according to release note and documentation."
+   "ok": true,
+   "why": "204"
   },
   {
    "name": "vmess/ws",
    "ok": false,
-   "why": "profile: Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-1.json] > infra/conf: failed to build outbound config with tag proxy > infra/conf: failed to build stream settings for outbound detour > infra/conf: Failed to build TLS config. > common/errors: The feature \"allowInsecure\" has been removed and migrated to \"pinnedPeerCertSha256\"(pcs) and \"verifyPeerCertByName\"(vcn). Please update your config(s) according to release note and documentation."
+   "why": []
   },
   {
    "name": "trojan/ws",
    "ok": false,
-   "why": "profile: Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-2.json] > infra/conf: failed to build outbound config with tag proxy > infra/conf: failed to build stream settings for outbound detour > infra/conf: Failed to build TLS config. > common/errors: The feature \"allowInsecure\" has been removed and migrated to \"pinnedPeerCertSha256\"(pcs) and \"verifyPeerCertByName\"(vcn). Please update your config(s) according to release note and documentation."
+   "why": []
   },
   {
    "name": "ss/tcp",
@@ -25,12 +25,12 @@
   {
    "name": "vless/grpc",
    "ok": false,
-   "why": "profile: Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-4.json] > infra/conf: failed to build outbound config with tag proxy > infra/conf: failed to build stream settings for outbound detour > infra/conf: Failed to build TLS config. > common/errors: The feature \"allowInsecure\" has been removed and migrated to \"pinnedPeerCertSha256\"(pcs) and \"verifyPeerCertByName\"(vcn). Please update your config(s) according to release note and documentation."
+   "why": []
   },
   {
    "name": "vless/httpupgrade",
    "ok": false,
-   "why": "profile: Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-5.json] > infra/conf: failed to build outbound config with tag proxy > infra/conf: failed to build stream settings for outbound detour > infra/conf: Failed to build TLS config. > common/errors: The feature \"allowInsecure\" has been removed and migrated to \"pinnedPeerCertSha256\"(pcs) and \"verifyPeerCertByName\"(vcn). Please update your config(s) according to release note and documentation."
+   "why": []
   }
  ]
 }
