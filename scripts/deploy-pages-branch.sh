@@ -6,6 +6,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 BRANCH="${PAGES_BRANCH:-gh-pages}"
+# محافظ: این اسکریپت با force push می‌نویسد، پس فقط شاخه‌های محتوا مجازند.
+case "$BRANCH" in
+  main|master|HEAD|arena/*) echo "❌ انتشار force روی شاخه کد ممنوع است: $BRANCH" >&2; exit 2 ;;
+esac
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 

@@ -21,6 +21,11 @@ const argBranch = (() => {
   return i > -1 ? process.argv[i + 1] : '';
 })();
 const BRANCH = argBranch || process.env.PAGES_BRANCH || 'gh-pages';
+/* محافظ حیاتی: انتشار روی شاخه‌های کد ممنوع (قبلاً main به تک‌کامیت تبدیل شد). */
+if (['main', 'master', 'HEAD', 'arena/ef775fab-config-panel'].includes(BRANCH)) {
+  console.error('❌ انتشار روی شاخه کد (' + BRANCH + ') ممنوع است.');
+  process.exit(2);
+}
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 const REPO = process.env.GITHUB_REPOSITORY || '';
 
@@ -37,14 +42,26 @@ const WORK = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'ghbe-'));
 const url = `https://x-access-token:${TOKEN}@github.com/${REPO}.git`;
 const git = (...a) => execFileSync('git', a, { cwd: WORK, stdio: 'pipe' }).toString().trim();
 
-let cloned = false;
+/* محافظ: هرگز شاخه‌ی کد را لمس نکن و هرگز از صفر شاخه نساز؛
+   قبلاً یک git init اشتباه، main را به تک‌کامیت تبدیل کرد و تاریخچه رفت. */
+function remoteBranches() {
+  try {
+    return execFileSync('git', ['ls-remote', '--heads', url], { stdio: 'pipe' }).toString();
+  } catch (e) { return ''; }
+}
+const branchList = remoteBranches();
+const exists = branchList.split('\n').some(l => l.endsWith('refs/heads/' + BRANCH));
+if (!exists) {
+  console.error('❌ شاخه ' + BRANCH + ' روی مخزن نیست؛ برای امنیت تاریخچه چیزی push نشد.');
+  fs.rmSync(WORK, { recursive: true, force: true });
+  process.exit(3);
+}
 try {
   execFileSync('git', ['clone', '-q', '--depth', '1', '--branch', BRANCH, url, WORK], { stdio: 'pipe' });
-  cloned = true;
 } catch (e) {
-  execFileSync('git', ['init', '-q'], { cwd: WORK });
-  git('checkout', '-q', '-b', BRANCH);
-  try { git('remote', 'add', 'origin', url); } catch (e) { git('remote', 'set-url', 'origin', url); }
+  console.error('❌ clone شاخه ' + BRANCH + ' ناموفق بود: ' + e.message);
+  fs.rmSync(WORK, { recursive: true, force: true });
+  process.exit(4);
 }
 
 /* ۱) اگر شاخه خالی/بدون سایت است، فرانت پنل را از main بساز */

@@ -214,10 +214,9 @@ jobs:
             --db "${PANEL_DB_FILE:-data/panel-db.json}" \
             --pages "$PAGES_BASE" || true
           node scripts/publish-github-backend.mjs .ghbackend || true
-          # نسخه عمومی (بدون توکن/سکرت) روی شاخه main که Pages از آن سرو می‌کند
-          GH_BACKEND_PUBLIC_ONLY=1 node scripts/build-github-backend.mjs --out .ghbackend-public \
-            --db "${PANEL_DB_FILE:-data/panel-db.json}" --pages "$PAGES_BASE" || true
-          node scripts/publish-github-backend.mjs .ghbackend-public --branch main || true
+          # نکته امنیتی/عملیاتی: هرگز روی main منتشر نکن؛ main فقط کد است.
+          # نسخه دائمی از شاخه gh-pages سرو می‌شود و صفحه اصلی/فرانت هم همان‌جاست.
+          echo "بک‌اند دائمی فقط روی gh-pages منتشر می‌شود (main دست‌نخورده می‌ماند)"
 
       - name: نگه‌دارنده رانر
         id: hold
