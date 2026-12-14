@@ -120,6 +120,30 @@ try {
       await fetch(docsApi, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(dbody) });
     }
   } catch (e) { /* اختیاری */ }
+
+  /* نسخه‌ی هم‌ریشه‌ی پوشه panel/ روی main هم باید تازه بماند:
+     GitHub Pages از main سرو می‌کند و صفحه عیب‌یابی همین فایل را می‌خواند.
+     قبلاً هیچ‌چیز این فایل را به‌روز نمی‌کرد و برای همیشه کهنه می‌ماند. */
+  const panelApi = `https://api.github.com/repos/${repo}/contents/panel/panel-status.json`;
+  try {
+    const cur = await fetch(`${panelApi}?ref=main`, { headers });
+    let psha = null;
+    let same = false;
+    if (cur.ok) {
+      const j = await cur.json();
+      psha = j.sha;
+      try {
+        const prev = JSON.parse(Buffer.from(j.content || '', 'base64').toString('utf8'));
+        same = prev && prev.panelUrl === content.panelUrl;
+      } catch (e) { /* بازنویسی */ }
+    }
+    if (!same) {
+      const pbody = { message: `status: ${host}`, content: Buffer.from(JSON.stringify(content, null, 2) + '\n').toString('base64'), branch: 'main' };
+      if (psha) pbody.sha = psha;
+      const r = await fetch(panelApi, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(pbody) });
+      console.log(r.ok ? 'وضعیت panel/panel-status.json روی main به‌روز شد' : 'به‌روزرسانی panel/panel-status.json ناموفق: HTTP ' + r.status);
+    }
+  } catch (e) { /* اختیاری */ }
 } catch (e) {
   console.log('ذخیره وضعیت ناموفق بود: ' + e.message);
 }

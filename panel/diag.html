@@ -37,22 +37,64 @@ pre{direction:ltr;text-align:left;background:#0b1224;border:1px solid var(--line
 </main>
 <script>
 const $ = s => document.querySelector(s);
-const log = m => { $('#log').textContent += '\\n' + m; };
+const log = m => { $('#log').textContent += '\n' + m; };
 const set = (id, ok, txt) => { const e = $('#' + id); e.className = 'res ' + (ok === null ? 'wait' : ok ? 'ok' : 'bad'); e.textContent = txt; };
 
-async function getStatusUrl() {
-  for (const u of ['panel-status.json', '/config-panel/panel-status.json',
-    'https://api.github.com/repos/morymahrad-hue/config-panel/contents/panel-status.json?ref=main',
-    'https://raw.githubusercontent.com/morymahrad-hue/config-panel/main/panel-status.json']) {
+const REPO_STATUS = 'morymahrad-hue/config-panel';
+const STATUS_SOURCES = [
+  'panel-status.json',
+  '/config-panel/panel-status.json',
+  'https://raw.githubusercontent.com/' + REPO_STATUS + '/panel-status/panel-status.json',
+  'https://api.github.com/repos/' + REPO_STATUS + '/contents/panel-status.json?ref=panel-status',
+  'https://raw.githubusercontent.com/' + REPO_STATUS + '/main/panel-status.json',
+  'https://cdn.jsdelivr.net/gh/' + REPO_STATUS + '@panel-status/panel-status.json'
+];
+
+function statusUrlsFrom(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { return []; }
+  if (o && o.content) { try { o = JSON.parse(atob(String(o.content).replace(/\s/g, ''))); } catch (e) { return []; } }
+  if (!o) return [];
+  const raw = [];
+  if (o.panelUrl) raw.push(o.panelUrl);
+  (o.altUrls || []).forEach(u => raw.push(u));
+  return raw.map(u => String(u || '').trim().replace(/\/+$/, '')).filter(u => /^https?:\/\//.test(u));
+}
+
+async function getStatusCandidates() {
+  const list = [];
+  for (const src of STATUS_SOURCES) {
     try {
-      const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'x=' + Date.now(), { cache: 'no-store' });
-      if (!r.ok) { log('✗ ' + u + ' → HTTP ' + r.status); continue; }
-      const t = await r.text();
-      let o; try { o = JSON.parse(t); } catch (e) { o = JSON.parse(atob(JSON.parse(t).content.replace(/\s/g, ''))); }
-      if (o.panelUrl) { log('✓ وضعیت از ' + u + ' → ' + o.panelUrl); return o.panelUrl.replace(/\/+$/, ''); }
-    } catch (e) { log('✗ ' + u + ' → ' + e.message); }
+      const r = await fetch(src + (src.includes('?') ? '&' : '?') + 'x=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) { log('✗ ' + src + ' → HTTP ' + r.status); continue; }
+      const urls = statusUrlsFrom(await r.text());
+      log((urls.length ? '✓ ' : '… ') + 'وضعیت از ' + src + (urls.length ? ' → ' + urls.join(', ') : ' (خالی)'));
+      urls.forEach(u => { if (!list.includes(u)) list.push(u); });
+    } catch (e) { log('✗ ' + src + ' → ' + e.message); }
   }
-  return '';
+  return list;
+}
+
+async function probe(url) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), 9000);
+  try {
+    const r = await fetch(url + '/api/health', { cache: 'no-store', signal: c.signal });
+    return r.ok;
+  } catch (e) { return false; } finally { clearTimeout(t); }
+}
+
+/* همه آدرس‌های کاندید را از همه منابع جمع می‌کنیم و اولین آدرسی که واقعاً
+   جواب می‌دهد انتخاب می‌شود؛ یک فایل وضعیت کهنه دیگر باعث خطا نمی‌شود. */
+async function getStatusUrl() {
+  const list = await getStatusCandidates();
+  if (!list.length) return '';
+  for (const u of list) {
+    const ok = await probe(u);
+    log((ok ? '✓' : '✗') + ' تست ' + u + ' → ' + (ok ? 'سالم' : 'بی‌پاسخ'));
+    if (ok) return u;
+  }
+  log('⚠️ هیچ‌کدام از آدرس‌ها پاسخ نداد؛ آدرس اول استفاده می‌شود.');
+  return list[0];
 }
 
 async function run() {

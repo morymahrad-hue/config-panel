@@ -108,11 +108,78 @@ git('add', '-A');
 let changed = true;
 try { git('diff', '--cached', '--quiet'); changed = false; } catch (e) { changed = true; }
 if (!changed) {
-  console.log('بک‌اند بدون تغییر است؛ commitی ساخته نشد');
+  console.log('بک‌اند روی ' + BRANCH + ' بدون تغییر است؛ commitی ساخته نشد');
   fs.rmSync(WORK, { recursive: true, force: true });
-  process.exit(0);
+} else {
+  git('commit', '-qm', 'backend: github static snapshot ' + new Date().toISOString());
+  execFileSync('git', ['push', '-q', 'origin', `HEAD:${BRANCH}`], { cwd: WORK, stdio: 'pipe' });
+  fs.rmSync(WORK, { recursive: true, force: true });
+  console.log(`✅ بک‌اند روی شاخه ${BRANCH} منتشر شد`);
 }
-git('commit', '-qm', 'backend: github static snapshot ' + new Date().toISOString());
-execFileSync('git', ['push', '-q', 'origin', `HEAD:${BRANCH}`], { cwd: WORK, stdio: 'pipe' });
-fs.rmSync(WORK, { recursive: true, force: true });
-console.log(`✅ بک‌اند روی شاخه ${BRANCH} منتشر شد`);
+
+/* ------------------------------------------------------------------
+   آینه‌ی backend/ روی شاخه‌ی main:
+   GitHub Pages این مخزن از شاخه main سرو می‌شود (سوییچ خودکار به
+   gh-pages ممکن نشد). پس همان بک‌اند تازه باید روی main هم باشد تا
+   لینک دائمی /backend/s/<token>/ واقعاً کار کند. یک commit واحد
+   می‌سازیم (blobs + tree + commit) تا تاریخچه شلوغ نشود.
+------------------------------------------------------------------- */
+async function mirrorBackendToMain() {
+  const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
+  const REPO = process.env.GITHUB_REPOSITORY || '';
+  if (!TOKEN || !REPO) return;
+  const api = `https://api.github.com/repos/${REPO}/git`;
+  const H = { Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', 'User-Agent': 'config-panel-mirror' };
+  const j = async (r) => { if (!r.ok) throw new Error(`HTTP ${r.status} ${await r.text()}`); return r.json(); };
+
+  const ref = await j(await fetch(`${api}/ref/heads/main`, { headers: H }));
+  const baseSha = ref.object.sha;
+  const baseCommit = await j(await fetch(`${api}/commits/${baseSha}`, { headers: H }));
+
+  const entries = [];
+  const walk = (dir, rel) => {
+    for (const name of fs.readdirSync(dir)) {
+      const full = path.join(dir, name);
+      const r = rel ? `${rel}/${name}` : name;
+      if (fs.statSync(full).isDirectory()) walk(full, r);
+      else entries.push({ full, rel: `backend/${r}` });
+    }
+  };
+  walk(SRC, '');
+
+  const tree = [];
+  for (const e of entries) {
+    const blob = await j(await fetch(`${api}/blobs`, {
+      method: 'POST', headers: H,
+      body: JSON.stringify({ content: fs.readFileSync(e.full).toString('base64'), encoding: 'base64' })
+    }));
+    tree.push({ path: e.rel, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+
+  /* اگر درختی دقیقاً مثل امروز main بود، commit نساز */
+  const newTree = await j(await fetch(`${api}/trees`, {
+    method: 'POST', headers: H,
+    body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree })
+  }));
+  if (newTree.sha === baseCommit.tree.sha) {
+    console.log('آینه‌ی backend روی main بدون تغییر است');
+    return;
+  }
+
+  const commit = await j(await fetch(`${api}/commits`, {
+    method: 'POST', headers: H,
+    body: JSON.stringify({ message: 'backend: sync static snapshot to main (pages source)', tree: newTree.sha, parents: [baseSha] })
+  }));
+  try {
+    await j(await fetch(`${api}/refs/heads/main`, {
+      method: 'PATCH', headers: H,
+      body: JSON.stringify({ sha: commit.sha, force: false })
+    }));
+    console.log('✅ آینه‌ی backend روی main به‌روز شد');
+  } catch (e) {
+    /* main ممکن است محافظت‌شده باشد؛ نسخه‌ی gh-pages همچنان تازه است */
+    console.log('آینه‌سازی روی main ممکن نشد (محافظت شاخه؟): ' + e.message);
+  }
+}
+
+try { await mirrorBackendToMain(); } catch (e) { console.log('mirror خطا: ' + e.message); }
