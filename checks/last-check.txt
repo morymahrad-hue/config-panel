@@ -1,0 +1,5 @@
+URL: https://sunglasses-event-pete-lips.trycloudflare.com/api/diag
+--- body:
+{"error":"مسیر پیدا نشد"}
+--- page:
+{"ok":true,"checks":[{"name":"هسته Xray","ok":true,"detail":"running"},{"name":"مسیر WebSocket/HTTPUpgrade","ok":true,"detail":"/mainws [vless], /vmessws [vmess], /trojanws [trojan], /7fb0f9737b83 [ss], /hu [vless]"},{"name":"لینک سابسکریپشن","ok":true,"detail":"https://sunglasses-event-pete-lips.trycloudflare.com/s/<token>/"},{"name":"امنیت هسته","ok":true,"detail":
