@@ -1,8 +1,8 @@
 {
-  "panelUrl": "https://plumbing-rating-listed-lower.trycloudflare.com",
-  "altUrls": [],
-  "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
+  "panelUrl": "https://white-tall-warnings-hold.trycloudflare.com",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-11T10:00:19.215Z",
-  "source": "github-backend"
+  "updatedAt": "2026-12-14T08:10:18.951Z",
+  "source": "panel-runner",
+  "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
+  "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
 }
