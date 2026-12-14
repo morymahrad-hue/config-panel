@@ -1,0 +1,36 @@
+{
+ "total": 6,
+ "pass": 0,
+ "results": [
+  {
+   "name": "vless/ws",
+   "ok": false,
+   "why": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64) | A unified platform for anti-censorship. | 2026/12/14 10:16:34.208679 [Info] infra/conf/serial: Reading config: &{Name:/home/runner/work/config-panel/config-panel/.e2e/client-0.json Format:json} | Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-0.json] > infra/co"
+  },
+  {
+   "name": "vmess/ws",
+   "ok": false,
+   "why": "تجزیه لینک: پروتکل پشتیبانی‌نشده: vmess"
+  },
+  {
+   "name": "trojan/ws",
+   "ok": false,
+   "why": "A unified platform for anti-censorship. | 2026/12/14 10:16:35.812931 [Info] infra/conf/serial: Reading config: &{Name:/home/runner/work/config-panel/config-panel/.e2e/client-2.json Format:json} | 2026/12/14 10:16:35.813979 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H"
+  },
+  {
+   "name": "ss/tcp",
+   "ok": false,
+   "why": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64) | A unified platform for anti-censorship. | 2026/12/14 10:16:37.417779 [Info] infra/conf/serial: Reading config: &{Name:/home/runner/work/config-panel/config-panel/.e2e/client-3.json Format:json} | Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-3.json] > infra/co"
+  },
+  {
+   "name": "vless/grpc",
+   "ok": false,
+   "why": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64) | A unified platform for anti-censorship. | 2026/12/14 10:16:39.020984 [Info] infra/conf/serial: Reading config: &{Name:/home/runner/work/config-panel/config-panel/.e2e/client-4.json Format:json} | Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-4.json] > infra/co"
+  },
+  {
+   "name": "vless/httpupgrade",
+   "ok": false,
+   "why": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64) | A unified platform for anti-censorship. | 2026/12/14 10:16:40.625819 [Info] infra/conf/serial: Reading config: &{Name:/home/runner/work/config-panel/config-panel/.e2e/client-5.json Format:json} | Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-5.json] > infra/co"
+  }
+ ]
+}
