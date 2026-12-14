@@ -67,7 +67,7 @@ function linkToOutbound(link, tag) {
     };
     if (net === 'ws') ob.streamSettings.wsSettings = { path: j.path || '/', headers: j.host ? { Host: j.host } : {} };
     if (net === 'grpc') ob.streamSettings.grpcSettings = { serviceName: j.path || '' };
-    if (tls) ob.streamSettings.tlsSettings = { serverName: sni, allowInsecure: true };
+    if (tls) ob.streamSettings.tlsSettings = { serverName: sni };
     return ob;
   }
 
@@ -105,7 +105,7 @@ function linkToOutbound(link, tag) {
   if (net === 'ws') ob.streamSettings.wsSettings = { path: pth, headers: hostHdr ? { Host: hostHdr } : {} };
   if (net === 'grpc') ob.streamSettings.grpcSettings = { serviceName: q.get('serviceName') || pth.replace(/^\//, '') };
   if (net === 'httpupgrade') ob.streamSettings.httpupgradeSettings = { path: pth, host: hostHdr || sni };
-  if (sec === 'tls') ob.streamSettings.tlsSettings = { serverName: sni, allowInsecure: true, fingerprint: q.get('fp') || 'chrome' };
+  if (sec === 'tls') ob.streamSettings.tlsSettings = { serverName: sni, fingerprint: q.get('fp') || 'chrome' };
   return ob;
 }
 
