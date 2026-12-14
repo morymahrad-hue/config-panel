@@ -195,156 +195,27 @@
   ],
   "users": [
     {
-      "id": "u_8c35b47852aa",
-      "username": "Mahrad12",
-      "token": "081319af7e2a0d7812bb1616",
+      "id": "u_ca5e23b0010b",
+      "username": "laptop",
+      "token": "6c467137620c58957cbc87a1",
       "enabled": true,
-      "expiresAt": null,
-      "trafficGB": 1000,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "be599f90-cad3-4ff7-9df1-1503e517be91",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_c8930d34684a",
-          "secret": "b06a4484-b236-404a-b44d-c6b750aa9358",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_96ab6b6b7b2c",
-          "secret": "9f85e19256b21018",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_7c5beb8b2816",
-          "secret": "c54b34e5e91bc7b3",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_4e8cdf47e29f",
-          "secret": "fe47dedb-0997-47fa-9711-6679b9e26ef4",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_4d1bf0bbc6a6",
-          "secret": "e13ffd97-0a27-4f78-9f38-c2056c8c1e8f",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796814276045
-    },
-    {
-      "id": "u_0bfba0e8eec6",
-      "username": "azade",
-      "token": "afc24d1768c853dea3df24ae",
-      "enabled": true,
-      "expiresAt": 1799416633647,
-      "trafficGB": 500,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "3741ef9b-79c3-4646-bf4d-1f0bd3970906",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_c8930d34684a",
-          "secret": "1cc02bed-1e22-4f39-beef-ad3eca79fb3f",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_96ab6b6b7b2c",
-          "secret": "02ef7c39e4105ab4",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_7c5beb8b2816",
-          "secret": "c54b34e5e91bc7b3",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_4e8cdf47e29f",
-          "secret": "c430a17d-2763-4d44-bed3-0e022f10ab06",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_4d1bf0bbc6a6",
-          "secret": "f27d2307-6baa-466c-af27-d892db86cb83",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1796824633647
-    },
-    {
-      "id": "u_da990b016c16",
-      "username": "laptap",
-      "token": "6c0b9f27a79b6c5cf96ea8d8",
-      "enabled": true,
-      "expiresAt": 1799817362989,
-      "trafficGB": 50,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "4d8156e7-aca0-4ced-88a8-9d2b1d16f2b2",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_c8930d34684a",
-          "secret": "23054a15-3f00-4060-a3b0-80fe58b56df8",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_96ab6b6b7b2c",
-          "secret": "cf6fe2208a1c1bc3",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_7c5beb8b2816",
-          "secret": "c54b34e5e91bc7b3",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_4e8cdf47e29f",
-          "secret": "a683f386-8293-4d55-b4b4-2c6763141a18",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_4d1bf0bbc6a6",
-          "secret": "a24ced72-139a-4422-9000-f55873f5550d",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1797225362989
-    },
-    {
-      "id": "u_8711be1f534a",
-      "username": "mum",
-      "token": "a9eda5390cce0d35fdfbc284",
-      "enabled": true,
-      "expiresAt": 1799817990831,
+      "expiresAt": 1799831638835,
       "trafficGB": 100,
       "note": "",
       "configs": [
         {
           "inboundId": "ib_262139e1692d",
-          "secret": "8004338f-b791-488a-8192-bf3b8ffcbfa3",
+          "secret": "b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9",
           "enabled": true
         },
         {
           "inboundId": "ib_c8930d34684a",
-          "secret": "fe3293d4-14d2-45bc-afae-9b6bd52a2841",
+          "secret": "6d0fcc9a-019e-4039-921c-98e054d1e5cb",
           "enabled": true
         },
         {
           "inboundId": "ib_96ab6b6b7b2c",
-          "secret": "351783220a5a2b5b",
+          "secret": "858f0b0f84fc744c",
           "enabled": true
         },
         {
@@ -354,17 +225,60 @@
         },
         {
           "inboundId": "ib_4e8cdf47e29f",
-          "secret": "8342ee01-4cc2-4b81-9774-ba3d46ab4cc7",
+          "secret": "eaba8255-78d3-4bea-aee8-29149f7ea7cc",
           "enabled": true
         },
         {
           "inboundId": "ib_4d1bf0bbc6a6",
-          "secret": "de252672-3616-466c-9339-3ad219bd6242",
+          "secret": "164f476c-fe99-4a6e-b1cc-183804814a05",
           "enabled": true
         }
       ],
       "expiredNotified": false,
-      "createdAt": 1797225990831
+      "createdAt": 1797239638835
+    },
+    {
+      "id": "u_e644e780feb6",
+      "username": "mahradmoradpour",
+      "token": "75fcab5e76b933cd0eb62f24",
+      "enabled": true,
+      "expiresAt": null,
+      "trafficGB": 0,
+      "note": "",
+      "configs": [
+        {
+          "inboundId": "ib_262139e1692d",
+          "secret": "f8269f3b-f879-4c77-9cbb-6f3ab94e4222",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_c8930d34684a",
+          "secret": "a53d6801-7572-4209-9280-f7b97aaa3160",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_96ab6b6b7b2c",
+          "secret": "1e9e094f1136138f",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_7c5beb8b2816",
+          "secret": "c54b34e5e91bc7b3",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4e8cdf47e29f",
+          "secret": "371e4d6f-f986-4a89-8947-b598e2049dec",
+          "enabled": true
+        },
+        {
+          "inboundId": "ib_4d1bf0bbc6a6",
+          "secret": "8de49572-00ab-454c-b889-94c65fae6e88",
+          "enabled": true
+        }
+      ],
+      "expiredNotified": false,
+      "createdAt": 1797239701150
     }
   ],
   "servers": [],
@@ -419,7 +333,7 @@
     },
     "968ab590744f53e8845508ee679c86a07ef43401ae397174": {
       "user": "admin",
-      "ts": 1797239499199
+      "ts": 1797239705361
     }
   }
 }
