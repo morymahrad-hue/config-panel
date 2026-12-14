@@ -250,7 +250,8 @@ function buildXrayConfig() {
     const stream = { network: net, security: sec };
 
     if (sec === 'tls') {
-      if (ib.tlsOnServer && ib.sni) {
+      const certOk = ib.sni && fs.existsSync('/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem');
+      if (ib.tlsOnServer && ib.sni && certOk) {
         stream.tlsSettings = {
           certificates: [{
             certificateFile: '/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem',

@@ -146,6 +146,15 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: «همه‌نوع»سازی اینباندهای اپراتورها
+        if: always()
+        continue-on-error: true
+        env:
+          PANEL_URL: http://127.0.0.1:3000
+          ADMIN_USER: admin
+          ADMIN_PASS: ${{ secrets.ADMIN_PASS || 'Mahr@123' }}
+        run: node scripts/seed-inbounds.mjs || true
+
       - name: بررسی بکاپ دیتابیس
         if: always()
         continue-on-error: true
