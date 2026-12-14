@@ -15,7 +15,7 @@ const WANTED = [
   { name: 'Main VLESS', protocol: 'vless', network: 'ws', path: '/mainws', security: 'tls', note: 'WebSocket — اکثر کلاینت‌ها' },
   { name: 'Backup VMess', protocol: 'vmess', network: 'ws', path: '/vmessws', security: 'tls', note: 'VMess برای v2rayNG قدیمی' },
   { name: 'Trojan WS', protocol: 'trojan', network: 'ws', path: '/trojanws', security: 'tls', note: 'Trojan برای شبکه‌های محدود' },
-  { name: 'SS 2022', protocol: 'ss', network: 'ws', security: 'none', ssMethod: 'chacha20-ietf-poly1305', note: 'Shadowsocks — کلاینت‌های قدیمی' },
+  { name: 'SS 2022', protocol: 'ss', security: 'none', ssMethod: 'chacha20-ietf-poly1305', note: 'Shadowsocks — کلاینت‌های قدیمی' },
   { name: 'gRPC VLESS', protocol: 'vless', network: 'grpc', grpcService: 'grpcsvc', security: 'tls', note: 'gRPC — شبکه‌های سخت‌گیر' },
   { name: 'HTTPUpgrade VLESS', protocol: 'vless', network: 'httpupgrade', path: '/hu', security: 'tls', note: 'HTTPUpgrade — سازگار با CDN' }
 ];
