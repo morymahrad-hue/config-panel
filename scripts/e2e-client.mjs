@@ -53,8 +53,7 @@ function extractLinks(body) {
 
 /** لینک را به outbound هسته تبدیل می‌کند */
 function linkToOutbound(link, tag) {
-  const scheme = link.slice(0, link.indexOf('://'));
-  if (scheme === 'vmess://') {
+  if (link.startsWith('vmess://')) {
     const j = JSON.parse(b64(link.slice(8)));
     const host = j.add;
     const net = (j.net || 'tcp').toLowerCase();
@@ -73,13 +72,14 @@ function linkToOutbound(link, tag) {
   }
 
   const u = new URL(link);
+  const scheme = u.protocol.replace(':', '');
   const host = u.hostname;
-  const port = Number(u.port || (scheme === 'trojan' ? 443 : 443));
+  const port = Number(u.port || 443);
   const q = u.searchParams;
   const net = (q.get('type') || 'tcp').toLowerCase();
-  let sec = (q.get('security') || (scheme === 'trojan' ? 'tls' : 'none')).toLowerCase();
+  const sec = (q.get('security') || (scheme === 'trojan' ? 'tls' : 'none')).toLowerCase();
   const sni = q.get('sni') || q.get('host') || host;
-  const ob = { tag, protocol: scheme, settings: {}, streamSettings: { network: net, security: sec === 'none' ? 'none' : sec } };
+  const ob = { tag, protocol: scheme, settings: {}, streamSettings: { network: net, security: sec } };
 
   if (scheme === 'vless') {
     ob.settings.vnext = [{ address: host, port, users: [{ id: decodeURIComponent(u.username), encryption: 'none', flow: q.get('flow') || '' }] }];
@@ -97,18 +97,15 @@ function linkToOutbound(link, tag) {
     }
     ob.settings.servers = [{ address: host, port, method, password }];
   } else {
-    throw new Error('پروتکل پشتیبانی‌نشده: ' + scheme);
+    throw new Error('unsupported: ' + scheme);
   }
 
   const hostHdr = q.get('host') || '';
   const pth = q.get('path') || '/';
   if (net === 'ws') ob.streamSettings.wsSettings = { path: pth, headers: hostHdr ? { Host: hostHdr } : {} };
-  if (net === 'grpc') ob.streamSettings.grpcSettings = { serviceName: (q.get('serviceName') || pth.replace(/^\//, '')) };
+  if (net === 'grpc') ob.streamSettings.grpcSettings = { serviceName: q.get('serviceName') || pth.replace(/^\//, '') };
   if (net === 'httpupgrade') ob.streamSettings.httpupgradeSettings = { path: pth, host: hostHdr || sni };
   if (sec === 'tls') ob.streamSettings.tlsSettings = { serverName: sni, allowInsecure: true, fingerprint: q.get('fp') || 'chrome' };
-  if (sec === 'reality') ob.streamSettings.realitySettings = {
-    serverName: sni, publicKey: q.get('pbk') || '', shortId: q.get('sid') || '', fingerprint: q.get('fp') || 'chrome', spiderX: '/',
-  };
   return ob;
 }
 
@@ -116,7 +113,7 @@ function writeClientConfig(link, file) {
   const ob = linkToOutbound(link, 'proxy');
   const cfg = {
     log: { loglevel: 'warning' },
-    inbounds: [{ tag: 'socks', listen: '127.0.0.1', port: 10800, protocol: 'socks', settings: { udp: false } }],
+    inbounds: [{ tag: 'socks', listen: '127.0.0.1', port: 10800, protocol: 'socks', settings: { auth: 'noauth', udp: false } }],
     outbounds: [ob, { tag: 'direct', protocol: 'freedom' }, { tag: 'block', protocol: 'blackhole' }],
     routing: { rules: [{ type: 'field', ip: ['geoip:private'], outboundTag: 'direct' }] },
   };
@@ -235,7 +232,7 @@ async function main() {
       log(`✅ ${name} — ${verdict.code} از ${verdict.target}`);
       results.push({ name, ok: true, why: verdict.code });
     } else {
-      const tail = (core.logs || '').trim().split('\n').slice(-4).join(' | ').slice(0, 400);
+      const tail = (core.logs || '').trim().split('\n').slice(-8).join(' | ').slice(0, 700);
       log(`❌ ${name} — هیچ پاسخی از تونل نیامد ${tail ? ' :: ' + tail : ''}`);
       results.push({ name, ok: false, why: tail || 'timeout' });
     }
