@@ -153,7 +153,13 @@ jobs:
           PANEL_URL: http://127.0.0.1:3000
           ADMIN_USER: admin
           ADMIN_PASS: ${{ secrets.ADMIN_PASS || 'Mahr@123' }}
-        run: node scripts/seed-inbounds.mjs || true
+        run: |
+          # پنل ممکن است چند ثانیه بعد از تونل آماده شود؛ تا ۶۰ ثانیه صبر کن
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 4 http://127.0.0.1:3000/api/health >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          node scripts/seed-inbounds.mjs || true
 
       - name: بررسی بکاپ دیتابیس
         if: always()
