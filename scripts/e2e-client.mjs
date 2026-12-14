@@ -79,7 +79,7 @@ function linkToOutbound(link, tag) {
   const net = (q.get('type') || 'tcp').toLowerCase();
   const sec = (q.get('security') || (scheme === 'trojan' ? 'tls' : 'none')).toLowerCase();
   const sni = q.get('sni') || q.get('host') || host;
-  const ob = { tag, protocol: scheme, settings: {}, streamSettings: { network: net, security: sec } };
+  const ob = { tag, protocol: scheme === 'ss' ? 'shadowsocks' : scheme, settings: {}, streamSettings: { network: net, security: sec } };
 
   if (scheme === 'vless') {
     ob.settings.vnext = [{ address: host, port, users: [{ id: decodeURIComponent(u.username), encryption: 'none', flow: q.get('flow') || '' }] }];
