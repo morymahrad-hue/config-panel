@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "total-vernon-raising-alias.trycloudflare.com",
-    "panelUrl": "https://total-vernon-raising-alias.trycloudflare.com",
+    "publicHost": "marker-sending-concept-haven.trycloudflare.com",
+    "panelUrl": "https://marker-sending-concept-haven.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -362,6 +362,10 @@
     "568eac04724fdc02c71929e875ebf83d01955bc6e2551dc0": {
       "user": "admin",
       "ts": 1797266190459
+    },
+    "eb6756e03143a38bed5523ced4f5b6a25d70bbf17972010b": {
+      "user": "admin",
+      "ts": 1797284516234
     }
   }
 }
