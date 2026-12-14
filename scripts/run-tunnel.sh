@@ -456,7 +456,7 @@ monitor_tunnel() {
   local host failures=0
   host=$(cat "$ROOT/.runtime/public-host" 2>/dev/null || true)
   while true; do
-    sleep 30
+    sleep 15
     if ! panel_healthy; then
       log "پنل از کار افتاد؛ راه‌اندازی مجدد"
       start_panel || true
@@ -475,6 +475,14 @@ monitor_tunnel() {
         if [ "$failures" -ge 2 ]; then
           log "آدرس مرده پاک می‌شود تا لینک اشتباه منتشر نماند"
           clear_public_url
+          # خودِ تونل را بکش تا حلقه‌ی بالا تونل تازه بسازد؛ برگرداندن 1 کافی
+          # نبود چون ممکن بود حلقه به همان تونل مرده برگردد.
+          log "بازسازی کامل تونل (۳۰ ثانیه بعد از تشخیص مرگ)"
+          kill_tunnel 2>/dev/null || true
+          pkill -f 'cloudflared tunnel' 2>/dev/null || true
+          pkill -f 'localtunnel' 2>/dev/null || true
+          pkill -f 'serveo.net' 2>/dev/null || true
+          sleep 3
           return 1
         fi
       fi
@@ -583,6 +591,9 @@ trap 'log "دریافت سیگنال توقف"; kill_tunnel; exit 0' INT TERM
 start_panel || exit 1
 
 while true; do
+  # هر دور یک تونل کاملاً تازه می‌سازیم؛ اگر دور قبل تونل مرده بود کمی صبر می‌کنیم
+  # تا Cloudflare آدرس قبلی را آزاد کند و آدرس تازه سریع کار کند.
+  sleep 5
   # ترتیب بر اساس آزمون واقعی از شبکه گیت‌هاب:
   #   Cloudflare → 200 ، localtunnel → 502 ، Serveo/localhost.run → در دسترس نیست
   # اولویت با تونلی است که واقعاً سرویس می‌دهد.
