@@ -20,7 +20,7 @@
   {
    "name": "ss/tcp",
    "ok": false,
-   "why": "profile: Failed to start: main: failed to load config files: [/home/runner/work/config-panel/config-panel/.e2e/client-3.json] > infra/conf: failed to build outbound config with tag proxy > infra/conf: failed to load outbound detour config for protocol ss > infra/conf: unknown config id: ss"
+   "why": []
   },
   {
    "name": "vless/grpc",
