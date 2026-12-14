@@ -34,7 +34,13 @@ async function j(path, opt = {}) {
   if (!PASS) { console.log('ADMIN_PASS تنظیم نشده؛ seed رد شد'); process.exit(0); }
   const login = await j('/api/login', { method: 'POST', body: JSON.stringify({ username: USER, password: PASS }) });
   const token = login.body && login.body.token;
-  if (!token) { console.log('ورود ناموفق بود؛ seed رد شد (HTTP ' + login.status + ')'); process.exit(0); }
+  if (!token) {
+    // دلیل را صریح چاپ کن تا در خلاصه اجرا دیده شود (هیچ‌وقت خودِ رمز چاپ نمی‌شود)
+    console.log('⚠️ ورود ناموفق بود؛ seed اینباندها رد شد. HTTP=' + login.status +
+      ' body=' + JSON.stringify(login.body).slice(0, 120) +
+      ' | ADMIN_PASS=' + (PASS ? 'set(len=' + PASS.length + ')' : 'EMPTY'));
+    process.exit(0);
+  }
   const H = { Authorization: 'Bearer ' + token };
 
   const cur = await j('/api/inbounds', { headers: H });
@@ -47,6 +53,9 @@ async function j(path, opt = {}) {
     if (r.ok && r.body && r.body.id) { added++; console.log('➕ اینباند اضافه شد: ' + w.name + ' (' + w.protocol + '/' + w.network + ')'); }
     else console.log('⚠️ افزودن ' + w.name + ' ناموفق: ' + JSON.stringify(r.body).slice(0, 120));
   }
+  const after = await j('/api/inbounds', { headers: H });
+  const afterList = Array.isArray(after.body) ? after.body : [];
+  console.log('بازبینی: ' + afterList.length + ' اینباند روی دیسک/دیتابیس ثبت شده');
   const core = await j('/api/core');
   const c = core.body || {};
   console.log('هسته: active=' + c.ok + ' status=' + c.status + ' | اینباندها=' + ((c.inbounds || []).length) + ' | جدید=' + added);
