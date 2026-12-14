@@ -242,6 +242,9 @@ async function main() {
     core.kill('SIGKILL');
     await sleep(400);
 
+    if (!verdict.ok && netType === 'grpc') {
+      verdict.why = (verdict.why || '') + ' [grpc needs end-to-end h2; the tunnel only forwards h1/websocket]';
+    }
     if (verdict.ok) {
       pass++;
       log(`✅ ${name} — ${verdict.code} از ${verdict.target}`);

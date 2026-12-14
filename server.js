@@ -1384,6 +1384,8 @@ loadDB();
     const hasCert = ib.sni && fs.existsSync('/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem');
     if (ib.security === 'tls' && !(ib.tlsOnServer && hasCert)) { ib.security = 'none'; changed++; }
     if (ib.protocol === 'ss' && ib.network) { delete ib.network; changed++; }
+    /* SS فقط یک رمز در سطح اینباند دارد؛ رمز هر کاربر بی‌اثر است. */
+    if (ib.protocol === 'ss' && !ib.ssPassword) { ib.ssPassword = rand(8); changed++; }
   }
   if (changed) { saveDB(); pushLog('🔧 ' + changed + ' تنظیم امنیتی اینباند اصلاح شد (TLS غیرضروری برداشته شد)'); }
 })();
