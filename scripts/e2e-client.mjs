@@ -121,6 +121,13 @@ function writeClientConfig(link, file) {
   return ob;
 }
 
+function errLines(out) {
+  return String(out || '').split('\n')
+    .map((l) => l.replace(/^\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d+\s*/, '').trim())
+    .filter((l) => l && !/^\[Info\]/.test(l) && !/unified platform/i.test(l) && !/^Xray \d/.test(l))
+    .slice(-3).join(' || ').slice(0, 300);
+}
+
 function run(cmd, args, opts = {}) {
   return new Promise((resolve) => {
     const p = spawn(cmd, args, { ...opts, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -216,11 +223,18 @@ async function main() {
       continue;
     }
 
+    const t = await run('./xray', ['run', '-test', '-c', file], { killAfter: 20000 });
+    if (t.code !== 0) {
+      const why = errLines(t.out);
+      log('❌ ' + name + ' — پروفایل نامعتبر: ' + why);
+      results.push({ name, ok: false, why: 'profile: ' + why });
+      continue;
+    }
     const core = await startCore(file);
     await sleep(1200);
     let verdict;
     if (core.exitCode !== null) {
-      verdict = { ok: false, why: 'هسته بالا نیامد: ' + core.logs.split('\n').slice(-2).join(' ') };
+      verdict = { ok: false, why: 'core: ' + errLines(core.logs) };
     } else {
       verdict = await probeThroughSocks();
     }
@@ -232,7 +246,7 @@ async function main() {
       log(`✅ ${name} — ${verdict.code} از ${verdict.target}`);
       results.push({ name, ok: true, why: verdict.code });
     } else {
-      const tail = (core.logs || '').trim().split('\n').slice(-8).join(' | ').slice(0, 700);
+      const tail = (core.logs || '').trim().split('\n').slice(0, 0);
       log(`❌ ${name} — هیچ پاسخی از تونل نیامد ${tail ? ' :: ' + tail : ''}`);
       results.push({ name, ok: false, why: tail || 'timeout' });
     }
