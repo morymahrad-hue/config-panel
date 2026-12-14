@@ -194,6 +194,7 @@ function rewireApiLinks(base) {
 document.addEventListener('DOMContentLoaded', rewireApiLinks);
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDur = sec => { sec = Number(sec) || 0; if (sec < 60) return sec + ' ثانیه'; const m = Math.floor(sec/60); if (m < 60) return m + ' دقیقه'; const h = Math.floor(m/60); if (h < 24) return h + ' ساعت ' + (m%60) + ' دقیقه'; return Math.floor(h/24) + ' روز ' + (h%24) + ' ساعت'; };
 const fmtDate = ts => ts ? new Date(ts).toLocaleDateString('fa-IR') + ' ' + new Date(ts).toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'}) : '∞';
 const protoBadge = p => '<span class="badge p-' + esc(p) + '">' + esc(p.toUpperCase()) + '</span>';
 
@@ -353,6 +354,15 @@ async dash() {
       </div>
       ${st.xray.lastError ? '<div class="mut" style="color:var(--bad);margin-top:8px">' + esc(st.xray.lastError) + '</div>' : ''}
     </div>
+  </div>
+  <div class="card section">
+    <h3>🕒 پایداری کانفیگ‌ها (۲۴/۷)</h3>
+    <div class="grid" style="margin:10px 0 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div><div class="mut">مدت روشن بودن هسته</div><div class="stat-num" style="font-size:16px">${fmtDur(st.xray.uptime)}</div></div>
+      <div><div class="mut">راه‌اندازی خودکار</div><div class="stat-num" style="font-size:16px">${(st.xray.watchdog && st.xray.watchdog.restarts) || 0} بار</div></div>
+      <div><div class="mut">آخرین بررسی سالم</div><div class="stat-num" style="font-size:16px">${st.xray.watchdog && st.xray.watchdog.lastOk ? new Date(st.xray.watchdog.lastOk).toLocaleTimeString('fa-IR') : '—'}</div></div>
+    </div>
+    <div class="mut" style="margin-top:10px;line-height:2">کانفیگ‌ها به نشست شما وابسته نیستند: خروج از پنل، بستن مرورگر یا ری‌استارت رانر، هسته و لینک‌ها را قطع نمی‌کند. اگر هسته خاموش شود، نگهبان حداکثر ۱۵ ثانیه بعد خودکار روشنش می‌کند.</div>
   </div>
   <div class="card section">
     <h3>🌐 آدرس‌های پنل</h3>
@@ -680,29 +690,49 @@ async function userConfigsModal(id) {
 function inboundForm(ib, srvs) {
   const edit = !!ib;
   const srvOpts = srvs.map(s => `<option value="${s.id}" ${ib && ib.serverId === s.id ? 'selected' : ''}>${esc(s.name)} (${esc(s.host)})</option>`).join('');
+  const sel = (o, v) => (o === v ? 'selected' : '');
   openModal(`
     <h3>${edit ? '✏️ ویرایش اینباند' : '＋ اینباند جدید'}</h3>
     <div class="frm">
       <div><label>نام</label><input id="iName" value="${edit ? esc(ib.name) : ''}"></div>
       <div><label>پروتکل</label>
         <select id="iProto" ${edit ? 'disabled' : ''}>
-          ${['vless', 'vmess', 'trojan', 'ss'].map(p => `<option value="${p}" ${ib && ib.protocol === p ? 'selected' : ''}>${p.toUpperCase()}</option>`).join('')}
+          ${['vless', 'vmess', 'trojan', 'ss'].map(p => `<option value="${p}" ${sel(ib && ib.protocol, p)}>${p.toUpperCase()}</option>`).join('')}
+        </select>
+      </div>
+      <div><label>ترنسپورت</label>
+        <select id="iNet">
+          ${[['ws','WebSocket'],['grpc','gRPC'],['httpupgrade','HTTPUpgrade'],['tcp','TCP']].map(([v,t]) => `<option value="${v}" ${sel(ib && ib.network, v)}>${t}</option>`).join('')}
+        </select>
+      </div>
+      <div><label>امنیت</label>
+        <select id="iSec">
+          ${[['tls','TLS'],['reality','REALITY'],['none','بدون TLS']].map(([v,t]) => `<option value="${v}" ${sel((ib && ib.security) || 'tls', v)}>${t}</option>`).join('')}
         </select>
       </div>
       <div><label>پورت داخلی Xray</label><input id="iPort" type="number" class="ltr" value="${edit ? ib.port : ''}" placeholder="خودکار"></div>
-      <div><label>مسیر WS</label><input id="iPath" class="ltr" value="${edit ? esc(ib.path) : ''}" placeholder="/auto"></div>
       <div><label>پورت عمومی (در لینک)</label><input id="iPPort" type="number" class="ltr" value="${edit ? ib.publicPort : 443}"></div>
-      <div><label>امنیت در لینک</label>
-        <select id="iSec">
-          <option value="tls" ${ib && ib.security === 'tls' ? 'selected' : ''}>TLS</option>
-          <option value="none" ${ib && ib.security === 'none' ? 'selected' : ''}>بدون TLS</option>
-        </select>
+      <div><label>مسیر WS / سرویس gRPC</label><input id="iPath" class="ltr" value="${edit ? esc(ib.path) : ''}" placeholder="/auto"></div>
+      <div><label>SNI (برای REALITY حتماً پر شود)</label><input id="iSni" class="ltr" value="${edit ? esc(ib.sni) : ''}" placeholder="www.microsoft.com"></div>
+      <div><label>دامنه ثابت شما (هاست آینه)</label><input id="iMirror" class="ltr" value="${edit ? esc(ib.mirrorHost || '') : ''}" placeholder="relay.example.workers.dev"></div>
+      <div><label>Fingerprint</label>
+        <select id="iFp">${['chrome','firefox','safari','ios','android','edge','random'].map(f => `<option value="${f}" ${sel((ib && ib.fingerprint) || 'chrome', f)}>${f}</option>`).join('')}</select>
       </div>
-      <div><label>SNI (خالی = هاست)</label><input id="iSni" class="ltr" value="${edit ? esc(ib.sni) : ''}" placeholder="example.com"></div>
+      <div class="full" id="iRealityBox" style="display:none">
+        <label>کلیدهای REALITY <button type="button" class="btn sm" id="iGenKeys">🔑 ساخت خودکار</button></label>
+        <div class="row" style="gap:8px">
+          <input id="iPriv" class="ltr" placeholder="privateKey" value="${edit ? esc(ib.privateKey || '') : ''}" style="flex:1">
+          <input id="iPub" class="ltr" placeholder="publicKey" value="${edit ? esc(ib.publicKey || '') : ''}" style="flex:1">
+          <input id="iSid" class="ltr" placeholder="shortId" value="${edit ? esc(ib.shortId || '') : ''}" style="width:110px">
+        </div>
+        <div class="mut" style="font-size:12px;margin-top:6px">کلیدها فقط یک بار تولید می‌شوند؛ privateKey در سرور می‌ماند و publicKey+shortId در لینک کلاینت می‌آید.</div>
+      </div>
+      <div class="full" id="iSsBox" style="display:none"><label>روش رمزنگاری Shadowsocks</label>
+        <select id="iSsM">${['chacha20-ietf-poly1305','aes-256-gcm','aes-128-gcm','2022-blake3-aes-128-gcm'].map(m => `<option value="${m}" ${sel((ib && ib.ssMethod) || 'chacha20-ietf-poly1305', m)}>${m}</option>`).join('')}</select>
+      </div>
       <div><label>اتصال به سرور خارجی</label>
         <select id="iSrv"><option value="">— هاست همین پنل (محلی) —</option>${srvOpts}</select>
       </div>
-      ${edit ? '' : '<div class="full"><label>⚡ در حالت محلی، TLS را «TLS» بگذارید (پیش‌نمایش پشت پروکسی HTTPS است). روی VPS مستقیم، تیک TLS-سرور را بزنید و گواهی ست کنید.</label></div>'}
       <div class="full"><label>یادداشت</label><input id="iNote" value="${edit ? esc(ib.note || '') : ''}"></div>
     </div>
     <div class="actions">
@@ -710,12 +740,32 @@ function inboundForm(ib, srvs) {
       <button class="btn" id="iCancel">انصراف</button>
     </div>`);
   $('#iCancel').onclick = closeModal;
+  const syncBoxes = () => {
+    const sec = $('#iSec').value, pr = $('#iProto').value;
+    $('#iRealityBox').style.display = sec === 'reality' ? '' : 'none';
+    $('#iSsBox').style.display = pr === 'ss' ? '' : 'none';
+  };
+  $('#iSec').onchange = syncBoxes; $('#iProto').onchange = syncBoxes; syncBoxes();
+  $('#iGenKeys').onclick = async () => {
+    try {
+      const k = await api('/api/reality/keypair');
+      $('#iPriv').value = k.privateKey; $('#iPub').value = k.publicKey; $('#iSid').value = k.shortId;
+      if (!$('#iSni').value) $('#iSni').value = 'www.microsoft.com';
+      toast('🔑 کلیدهای REALITY ساخته شد');
+    } catch (e) { toast(e.message, true); }
+  };
   $('#iSave').onclick = async () => {
     try {
       const payload = {
-        name: $('#iName').value, path: $('#iPath').value || undefined,
+        name: $('#iName').value,
+        network: $('#iNet').value,
+        path: $('#iPath').value || undefined,
         publicPort: Number($('#iPPort').value) || 443,
         security: $('#iSec').value, sni: $('#iSni').value,
+        mirrorHost: $('#iMirror').value,
+        fingerprint: $('#iFp').value,
+        publicKey: $('#iPub').value, privateKey: $('#iPriv').value, shortId: $('#iSid').value,
+        ssMethod: $('#iSsM').value,
         serverId: $('#iSrv').value || null, note: $('#iNote').value
       };
       if (edit) {
