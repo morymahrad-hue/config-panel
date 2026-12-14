@@ -52,8 +52,11 @@ jobs:
           echo "----- run log -----"
           tail -60 .e2e/run.log 2>/dev/null || true
           B64=$(cat .e2e/summary.json 2>/dev/null | base64 -w0)
-          [ -n "$B64" ] && gh api "repos/${GITHUB_REPOSITORY}/contents/checks/e2e-summary.json" --method PUT \
-            -f message="e2e summary" -f content="$B64" -f branch="panel-status" 2>&1 | tail -2 || true
+          SHA=$(gh api "repos/${GITHUB_REPOSITORY}/contents/checks/e2e-summary.json?ref=panel-status" -q .sha 2>/dev/null || true)
+          if [ -n "$B64" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/contents/checks/e2e-summary.json" --method PUT \
+              -f message="e2e summary" -f content="$B64" -f branch="panel-status" ${SHA:+-f sha="$SHA"} 2>&1 | tail -3
+          fi
 
       - name: publish verdict
         if: always()
