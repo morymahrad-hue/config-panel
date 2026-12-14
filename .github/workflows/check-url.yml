@@ -44,6 +44,18 @@ jobs:
           DESC="health=${H} page=${P} ${SNIP}${BODY}"
           echo "DESC=$DESC" >> "$GITHUB_ENV"
 
+      - name: ذخیره متن کامل پاسخ (برای بازرسی)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/out
+          { echo "URL: ${{ inputs.url }}"; echo "--- body:"; cat body.txt 2>/dev/null; echo; echo "--- page:"; head -c 400 page.html 2>/dev/null; } > /tmp/out/last-check.txt
+          B64=$(base64 -w0 /tmp/out/last-check.txt)
+          gh api "repos/${GITHUB_REPOSITORY}/contents/checks/last-check.txt" --method PUT \
+            -f message="check ${{ inputs.label }}" -f content="$B64" -f branch="panel-status" >/dev/null 2>&1 || true
+
       - name: انتشار نتیجه
         if: always()
         env:
