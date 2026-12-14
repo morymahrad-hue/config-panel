@@ -204,8 +204,8 @@ function subOpts() {
 function resolveEndpoint(ib) { return cfg.resolveEndpoint(db, ib, subOpts()); }
 function buildLink(u, ib, ep, secret) { return cfg.buildLink(u, ib, ep, secret, subOpts()); }
 function activeConfigsFor(u) { return cfg.activeConfigsFor(db, u, subOpts()); }
-function genClash(u) { return cfg.genClash(db, u, subOpts()); }
-function genSingbox(u) { return cfg.genSingbox(db, u, subOpts()); }
+function genClash(u) { return cfg.genClash(db, u, Object.assign(subOpts(), { iranDirect: db.settings.iranDirect !== false })); }
+function genSingbox(u) { return cfg.genSingbox(db, u, Object.assign(subOpts(), { iranDirect: db.settings.iranDirect !== false })); }
 
 /* ---------------- هسته Xray ---------------- */
 const xrayState = {
@@ -859,6 +859,7 @@ route('GET', '/api/settings', ctx => sendJSON(ctx.res, 200, {
   detectedHost: db.settings.detectedHost,
   xrayPort: XRAY_PORT,
   iran: iranRouter.normalizeIran(db.settings.iran),
+  iranDirect: db.settings.iranDirect !== false,   // پیش‌فرض: روشن
   exit: iranRouter.describe(db),
   version: VERSION
 }));
@@ -878,6 +879,7 @@ route('POST', '/api/settings', ctx => {
   }
   if ('stableHost' in b) db.settings.stableHost = String(b.stableHost || '').trim();
   if ('panelUrl' in b) db.settings.panelUrl = String(b.panelUrl || '').trim();
+  if ('iranDirect' in b) db.settings.iranDirect = !!b.iranDirect;
   if ('iran' in b) {
     const cur = iranRouter.normalizeIran(db.settings.iran);
     const inc = b.iran && typeof b.iran === 'object' ? b.iran : {};
