@@ -1,6 +1,6 @@
 {
  "total": 6,
- "pass": 1,
+ "pass": 4,
  "results": [
   {
    "name": "vless/ws",
@@ -9,13 +9,13 @@
   },
   {
    "name": "vmess/ws",
-   "ok": false,
-   "why": []
+   "ok": true,
+   "why": "204"
   },
   {
    "name": "trojan/ws",
-   "ok": false,
-   "why": []
+   "ok": true,
+   "why": "204"
   },
   {
    "name": "ss/tcp",
@@ -29,8 +29,8 @@
   },
   {
    "name": "vless/httpupgrade",
-   "ok": false,
-   "why": []
+   "ok": true,
+   "why": "204"
   }
  ]
 }
