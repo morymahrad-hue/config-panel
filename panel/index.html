@@ -360,6 +360,7 @@ async dash() {
     <div class="grid" style="margin:10px 0 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
       <div><div class="mut">مدت روشن بودن هسته</div><div class="stat-num" style="font-size:16px">${fmtDur(st.xray.uptime)}</div></div>
       <div><div class="mut">راه‌اندازی خودکار</div><div class="stat-num" style="font-size:16px">${(st.xray.watchdog && st.xray.watchdog.restarts) || 0} بار</div></div>
+      <div><div class="mut">مسیر خروج ترافیک</div><div class="stat-num" style="font-size:16px">${st.exit && st.exit.active ? '🇮🇷 ' + esc(st.exit.exit) : 'مستقیم'}</div></div>
       <div><div class="mut">آخرین بررسی سالم</div><div class="stat-num" style="font-size:16px">${st.xray.watchdog && st.xray.watchdog.lastOk ? new Date(st.xray.watchdog.lastOk).toLocaleTimeString('fa-IR') : '—'}</div></div>
     </div>
     <div class="mut" style="margin-top:10px;line-height:2">کانفیگ‌ها به نشست شما وابسته نیستند: خروج از پنل، بستن مرورگر یا ری‌استارت رانر، هسته و لینک‌ها را قطع نمی‌کند. اگر هسته خاموش شود، نگهبان حداکثر ۱۵ ثانیه بعد خودکار روشنش می‌کند.</div>
@@ -507,6 +508,24 @@ async settings() {
       <button class="btn primary" id="sSave" style="margin-top:14px">💾 ذخیره</button>
     </div>
     <div class="card">
+      <h3>🇮🇷 خروجی با آی‌پی ایران</h3>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:6px">
+        <input type="checkbox" id="irOn" ${s.iran && s.iran.enabled ? 'checked' : ''} style="width:auto">
+        <span>ترافیک کاربران از اینباند ایران برود</span>
+      </label>
+      <label>اینباند ایران (از تب سرورها)</label>
+      <select id="irServer"><option value="">— انتخاب کنید —</option></select>
+      <label>حالت مسیریابی</label>
+      <select id="irMode">
+        <option value="all" ${s.iran && s.iran.mode === 'all' ? 'selected' : ''}>همه ترافیک از ایران</option>
+        <option value="iran-only" ${s.iran && s.iran.mode === 'iran-only' ? 'selected' : ''}>فقط سایت‌های ایرانی از ایران</option>
+      </select>
+      <div class="hint" style="font-size:12px;color:#8ea0bf">اگر اینباند ایران قطع شود، هسته ظرف ۲۰ ثانیه خودکار به خروجی مستقیم برمی‌گردد تا کانفیگ‌ها قطع نشوند.</div>
+      <div class="mut" style="margin-top:8px">وضعیت فعلی: <span class="code" id="irNow">${s.exit && s.exit.active ? 'فعال — ' + esc(s.exit.exit) : 'مستقیم (بدون ایران)'}</span></div>
+      <button class="btn primary" id="irSave" style="margin-top:14px">💾 ذخیره خروجی</button>
+      <div class="mut" style="font-size:12px;margin-top:10px;line-height:1.9">نیاز به یک سرور با آی‌پی ایران دارد (VPS ایرانی). در تب «سرورها» با UUID و مسیر ثبتش کنید.</div>
+    </div>
+    <div class="card">
       <h3>🔐 تغییر رمز ادمین</h3>
       <label>رمز فعلی</label><input id="pOld" type="password">
       <label>رمز جدید (حداقل ۶ کاراکتر)</label><input id="pNew" type="password">
@@ -549,6 +568,13 @@ async guide() {
       <li>در تب <b>کاربران</b> روی «کانفیگ‌ها» بزنید: لینک‌های خام، QR و آدرس سابسکریپشن را می‌بینید.</li>
       <li>آدرس سابسکریپشن: <span class="code">{origin}/s/{token}</span> — خروجی Base64 استاندارد.</li>
       <li>خروجی‌های اضافه: <span class="code">/s/{token}/clash</span> و <span class="code">/s/{token}/singbox</span> و <span class="code">/s/{token}/links</span></li>
+    </ul>
+    <h3>۲.۵) آی‌پی ایران برای سایت‌های داخلی</h3>
+    <ul>
+      <li>در <b>سرورها</b> یک سرور با آی‌پی ایران بسازید (UUID و مسیر WS را از سرور ایران بگیرید).</li>
+      <li>در <b>تنظیمات → خروجی با آی‌پی ایران</b> تیک بزنید و همان سرور را انتخاب کنید.</li>
+      <li>حالت «فقط سایت‌های ایرانی» فقط دامنه‌های <span class="code">.ir</span> را از ایران می‌فرستد؛ بقیه از سرور خارج.</li>
+      <li>اگر اینباند ایران قطع شود، ترافیک ظرف ۲۰ ثانیه خودکار مستقیم می‌شود (failover) و کانفیگ‌ها قطع نمی‌شوند.</li>
     </ul>
     <h3>۲) کلاینت‌های پیشنهادی</h3>
     <ul>
@@ -593,6 +619,33 @@ function afterRender(v) {
         toast('✅ تنظیمات ذخیره شد'); setView('settings');
       } catch (e) { toast(e.message, true); }
     });
+    // ---- خروجی ایران ----
+    (async () => {
+      try {
+        const [srvs, cfg] = await Promise.all([api('/api/servers'), api('/api/settings')]);
+        const sel = document.getElementById('irServer');
+        if (sel && cfg) srvs.forEach(x => {
+          const o = document.createElement('option');
+          o.value = x.id; o.textContent = x.name + ' — ' + x.host;
+          if (cfg.iran && cfg.iran.serverId === x.id) o.selected = true;
+          sel.appendChild(o);
+        });
+        const btn = document.getElementById('irSave');
+        if (btn) btn.addEventListener('click', async () => {
+          try {
+            await api('/api/settings', {
+              method: 'POST',
+              json: { iran: { enabled: document.getElementById('irOn').checked,
+                serverId: document.getElementById('irServer').value,
+                mode: document.getElementById('irMode').value } }
+            });
+            toast('✅ خروجی ذخیره شد؛ هسته فوراً اعمال می‌کند');
+            setTimeout(() => setView('settings'), 1200);
+          } catch (e) { toast(e.message, true); }
+        });
+      } catch (e) {}
+    })();
+
     $('#pSave').addEventListener('click', async () => {
       try {
         await api('/api/settings/password', { method: 'POST', json: { oldPassword: $('#pOld').value, newPassword: $('#pNew').value } });
@@ -797,6 +850,11 @@ function serverForm(s) {
           <option value="none" ${s && s.security === 'none' ? 'selected' : ''}>بدون TLS</option>
         </select>
       </div>
+      <div><label>UUID (برای خروجی ایران — خالی = خودکار)</label><input id="vUuid" class="ltr" value="${edit ? esc(s.uuid || '') : ''}" placeholder="auto"></div>
+      <div><label>ترنسپورت</label>
+        <select id="vNet">${[['ws','WebSocket'],['grpc','gRPC'],['httpupgrade','HTTPUpgrade'],['tcp','TCP']].map(([v,t]) => `<option value="${v}" ${s && s.network === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      </div>
+      <div><label>مسیر WS</label><input id="vPath" class="ltr" value="${edit ? esc(s.path || '') : '/irws'}"></div>
       <div><label>یادداشت</label><input id="vNote" value="${edit ? esc(s.note || '') : ''}"></div>
     </div>
     <div class="actions">
@@ -806,7 +864,12 @@ function serverForm(s) {
   $('#vCancel').onclick = closeModal;
   $('#vSave').onclick = async () => {
     try {
-      const payload = { name: $('#vName').value, host: $('#vHost').value, publicPort: Number($('#vPort').value) || 443, sni: $('#vSni').value, security: $('#vSec').value, note: $('#vNote').value };
+      const payload = {
+        name: $('#vName').value, host: $('#vHost').value,
+        publicPort: Number($('#vPort').value) || 443, sni: $('#vSni').value,
+        security: $('#vSec').value, note: $('#vNote').value,
+        uuid: $('#vUuid').value, network: $('#vNet').value, path: $('#vPath').value
+      };
       if (edit) { await api('/api/servers/' + s.id, { method: 'PATCH', json: payload }); toast('✅ ذخیره شد'); }
       else { await api('/api/servers', { method: 'POST', json: payload }); toast('✅ سرور اضافه شد'); }
       closeModal(); setView('servers');

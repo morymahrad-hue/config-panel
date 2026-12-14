@@ -192,6 +192,7 @@ function activeUser(u) {
    استاتیک GitHub (scripts/build-github-backend.mjs) دقیقاً همان
    خروجی سرور زنده را تولید کند. */
 const cfg = require('./lib/configs');
+const iranRouter = require('./lib/outbounds');
 
 function subOpts() {
   return {
@@ -299,14 +300,28 @@ function buildXrayConfig() {
       sniffing: { enabled: true, destOverride: ['http', 'tls'] }
     });
   }
-  return {
+  const iranPlan = iranRouter.applyIran(db, [
+    { protocol: 'freedom', tag: 'direct' },
+    { protocol: 'blackhole', tag: 'block' }
+  ]);
+  const conf = {
     log: { loglevel: 'warning' },
     inbounds,
-    outbounds: [
-      { protocol: 'freedom', tag: 'direct' },
-      { protocol: 'blackhole', tag: 'block' }
-    ]
+    outbounds: iranPlan.outbounds
   };
+  if (iranPlan.routing) {
+    conf.routing = iranPlan.routing;
+    // ترافیک پیش‌فرض از بالانسر «ایران یا مستقیم» برود (failover واقعی)
+    conf.routing.rules = conf.routing.rules.filter(r => !(r.network === 'tcp,udp' && r.outboundTag === 'direct'));
+    // حالت «فقط ایران»: پیش‌فرض مستقیم؛ حالت «همه»: پیش‌فرض بالانسر ایران/مستقیم
+    if (iranPlan.iran && iranPlan.iran.mode === 'iran-only') {
+      conf.routing.rules.push({ type: 'field', network: 'tcp,udp', outboundTag: 'direct' });
+    } else {
+      conf.routing.rules.push({ type: 'field', network: 'tcp,udp', balancerTag: 'iran-or-direct' });
+    }
+  }
+  if (iranPlan.observatory) conf.observatory = iranPlan.observatory;
+  return conf;
 }
 
 /* ---------------- نگهبان ۲۴/۷ هسته ----------------
@@ -507,6 +522,7 @@ route('GET', '/api/core', ctx => sendJSON(ctx.res, 200, {
   status: xrayState.status,
   uptime: xrayState.startedAt ? Math.floor((Date.now() - xrayState.startedAt) / 1000) : 0,
   watchdog: coreHealth,
+  exit: iranRouter.describe(db),
   inbounds: db.inbounds.filter(i => i.enabled).map(ib => ({
     id: ib.id, name: ib.name, protocol: ib.protocol,
     network: ib.network || 'ws', security: ib.security,
@@ -802,6 +818,11 @@ route('POST', '/api/servers', ctx => {
     publicPort: Number(b.publicPort) || 443,
     sni: b.sni || String(b.host).trim(),
     security: b.security === 'none' ? 'none' : 'tls',
+    uuid: String(b.uuid || '').trim() || uuid(),
+    network: ['ws', 'grpc', 'tcp', 'httpupgrade'].includes(b.network) ? b.network : 'ws',
+    path: b.path || '/',
+    grpcService: b.grpcService || 'grpcsvc',
+    wsHost: b.wsHost || '',
     note: b.note || '',
     createdAt: Date.now()
   };
@@ -814,7 +835,7 @@ route('PATCH', '/api/servers/:id', ctx => {
   const s = db.servers.find(x => x.id === ctx.params.id);
   if (!s) return sendErr(ctx.res, 404, 'سرور پیدا نشد');
   const b = ctx.body;
-  for (const f of ['name', 'host', 'publicPort', 'sni', 'security', 'note']) if (f in b) s[f] = b[f];
+  for (const f of ['name', 'host', 'publicPort', 'sni', 'security', 'note', 'uuid', 'network', 'path', 'grpcService', 'wsHost']) if (f in b) s[f] = b[f];
   saveDB();
   sendJSON(ctx.res, 200, s);
 });
@@ -837,6 +858,8 @@ route('GET', '/api/settings', ctx => sendJSON(ctx.res, 200, {
   panelUrl: db.settings.panelUrl,
   detectedHost: db.settings.detectedHost,
   xrayPort: XRAY_PORT,
+  iran: iranRouter.normalizeIran(db.settings.iran),
+  exit: iranRouter.describe(db),
   version: VERSION
 }));
 
@@ -855,6 +878,12 @@ route('POST', '/api/settings', ctx => {
   }
   if ('stableHost' in b) db.settings.stableHost = String(b.stableHost || '').trim();
   if ('panelUrl' in b) db.settings.panelUrl = String(b.panelUrl || '').trim();
+  if ('iran' in b) {
+    const cur = iranRouter.normalizeIran(db.settings.iran);
+    const inc = b.iran && typeof b.iran === 'object' ? b.iran : {};
+    db.settings.iran = iranRouter.normalizeIran(Object.assign({}, cur, inc));
+    scheduleXray(300);   // خروجی جدید فوراً در هسته اعمال شود
+  }
   saveDB();
   sendJSON(ctx.res, 200, { ok: true });
 });
