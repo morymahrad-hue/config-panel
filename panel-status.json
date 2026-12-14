@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://white-tall-warnings-hold.trycloudflare.com",
+  "panelUrl": "https://bull-specialties-dat-rome.trycloudflare.com",
+  "altUrls": [
+    "https://villa-taxes-shapes-mostly.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-14T08:10:18.951Z",
+  "updatedAt": "2026-12-14T08:17:54.534Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
