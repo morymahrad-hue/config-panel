@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "herbs-permanent-views-edition.trycloudflare.com",
-    "panelUrl": "https://herbs-permanent-views-edition.trycloudflare.com",
+    "publicHost": "era-compiled-moment-wishes.trycloudflare.com",
+    "panelUrl": "https://era-compiled-moment-wishes.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -350,6 +350,10 @@
     "810bc59df9b2ea6392c3e4d291b739ae94ba5bc8464e8db8": {
       "user": "admin",
       "ts": 1797244412275
+    },
+    "7b4ba09c2fdd2e98abfe60ad76c98817b90ba530f7746f67": {
+      "user": "admin",
+      "ts": 1797245046218
     }
   }
 }
