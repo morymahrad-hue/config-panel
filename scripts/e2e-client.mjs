@@ -125,7 +125,7 @@ function errLines(out) {
   return String(out || '').split('\n')
     .map((l) => l.replace(/^\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d\.\d+\s*/, '').trim())
     .filter((l) => l && !/^\[Info\]/.test(l) && !/unified platform/i.test(l) && !/^Xray \d/.test(l))
-    .slice(-3).join(' || ').slice(0, 300);
+    .join(' ~~ ').slice(0, 900);
 }
 
 function run(cmd, args, opts = {}) {
