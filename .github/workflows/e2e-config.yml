@@ -24,14 +24,15 @@ jobs:
 
       - name: install xray
         run: |
-          set -e
-          V=25.2.3
-          URL="https://github.com/XTLS/Xray-core/releases/download/v$V/Xray-linux-64.zip"
-          echo "downloading $URL"
-          curl -fL --retry 4 --retry-delay 3 -o x.zip "$URL"
-          unzip -oq x.zip
+          TAG=$(curl -fsSL https://api.github.com/repos/XTLS/Xray-core/releases/latest | jq -r .tag_name)
+          echo "core release: $TAG"
+          URL="https://github.com/XTLS/Xray-core/releases/download/$TAG/Xray-linux-64.zip"
+          curl -fL --retry 5 --retry-delay 3 --max-time 180 -o x.zip "$URL" || { echo "download failed"; exit 1; }
+          ls -l x.zip
+          unzip -oq x.zip || { echo "unzip failed"; exit 1; }
           chmod +x xray
-          ./xray version | head -2
+          ./xray version > ver.txt 2>&1 || { echo "cannot run core"; cat ver.txt; exit 1; }
+          sed -n '1,3p' ver.txt
 
       - name: run client
         env:
