@@ -489,11 +489,21 @@ EXTRA_HOSTS_FILE="$ROOT/.runtime/public-hosts"
 reset_hosts() { : > "$EXTRA_HOSTS_FILE"; }
 
 add_host() {
-  local h="$1"
+  local h="$1" i
   [ -n "$h" ] || return 0
   grep -qxF "$h" "$EXTRA_HOSTS_FILE" 2>/dev/null && return 0
-  printf '%s\n' "$h" >> "$EXTRA_HOSTS_FILE"
-  log "آدرس سالم اضافه شد: https://$h"
+  # فقط آدرسی تبلیغ شود که واقعاً ۲۰۰ می‌دهد (لینک مرده ممنوع)
+  for i in 1 2 3; do
+    if curl -fsS --max-time 8 -A 'panel-add/1.0' -H 'bypass-tunnel-reminder: 1' \
+         "https://$h/api/health" >/dev/null 2>&1; then
+      printf '%s\n' "$h" >> "$EXTRA_HOSTS_FILE"
+      log "آدرس سالم اضافه شد: https://$h"
+      return 0
+    fi
+    sleep 4
+  done
+  log "آدرس $h پاسخ نداد؛ به فهرست آدرس‌ها اضافه نشد"
+  return 1
 }
 
 # تونل cloudflare را به‌عنوان آدرس مکمل بالا می‌آورد (اگر از قبل نبود)
@@ -534,9 +544,27 @@ publish_status_now() {
   [ -n "${GITHUB_TOKEN:-}" ] || return 0
   [ -n "${GITHUB_REPOSITORY:-}" ] || return 0
   command -v node >/dev/null 2>&1 || return 0
+
+  # «لینک باید کار کند»: قبل از انتشار، خودِ آدرس عمومی را از اینترنت چک کن.
+  # Cloudflare گاهی 530 می‌دهد در حالی که پروسه بالاست؛ چنین آدرسی منتشر نشود.
+  local host url ok=0 i
+  host=$(cat "$ROOT/.runtime/public-host" 2>/dev/null | tr -d '\n')
+  if [ -n "$host" ]; then
+    url="https://$host"
+    for i in 1 2 3 4 5 6; do
+      if curl -fsS --max-time 10 -A 'panel-publish/1.0' \
+           -H 'bypass-tunnel-reminder: 1' "$url/api/health" >/dev/null 2>&1; then ok=1; break; fi
+      sleep 5
+    done
+    if [ "$ok" != "1" ]; then
+      log "⚠️ آدرس $url هنوز پاسخ ۲۰۰ نمی‌دهد؛ انتشار انجام نشد تا لینک مرده منتشر نشود"
+      return 1
+    fi
+  fi
+
   ( cd "$ROOT" && GITHUB_TOKEN="$GITHUB_TOKEN" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" \
       PAGES_BASE="${PAGES_BASE:-}" node scripts/publish-status.mjs >>"$ROOT/.runtime/publish.log" 2>&1 ) || true
-  log "وضعیت (همراه آدرس‌های جایگزین) منتشر شد"
+  log "وضعیت (همراه آدرس‌های جایگزین) منتشر شد — تأیید شده"
 }
 
 kill_extra_tunnels() {
