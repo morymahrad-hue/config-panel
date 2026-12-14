@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="ltr"><head><meta charset="utf-8"><title>پنل کانفیگ ساز clash</title><meta name="robots" content="noindex"><style>body{margin:0;background:#0b1220;color:#dbe6ff;font:13px/1.6 ui-monospace,Consolas,monospace}pre{padding:18px;white-space:pre-wrap;word-break:break-all}</style></head><body><pre>port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+  - { name: "laptop | Main VLESS", server: "pamela-equipped-wooden-innocent.trycloudflare.com", port: 443, udp: true, type: "vless", uuid: "b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9", tls: true, servername: "pamela-equipped-wooden-innocent.trycloudflare.com", client-fingerprint: "chrome", network: "ws", ws-opts: { path: "/mainws", headers: { Host: "pamela-equipped-wooden-innocent.trycloudflare.com" } } }
+  - { name: "laptop | Backup VMess", server: "pamela-equipped-wooden-innocent.trycloudflare.com", port: 443, udp: true, type: "vmess", uuid: "6d0fcc9a-019e-4039-921c-98e054d1e5cb", alterId: 0, cipher: "auto", tls: true, servername: "pamela-equipped-wooden-innocent.trycloudflare.com", client-fingerprint: "chrome", network: "ws", ws-opts: { path: "/vmessws", headers: { Host: "pamela-equipped-wooden-innocent.trycloudflare.com" } } }
+  - { name: "laptop | Trojan WS", server: "pamela-equipped-wooden-innocent.trycloudflare.com", port: 443, udp: true, type: "trojan", password: "858f0b0f84fc744c", tls: true, client-fingerprint: "chrome", sni: "pamela-equipped-wooden-innocent.trycloudflare.com", network: "ws", ws-opts: { path: "/trojanws", headers: { Host: "pamela-equipped-wooden-innocent.trycloudflare.com" } } }
+  - { name: "laptop | SS 2022", server: "pamela-equipped-wooden-innocent.trycloudflare.com", port: 443, udp: true, type: "ss", cipher: "chacha20-ietf-poly1305", password: "c54b34e5e91bc7b3" }
+  - { name: "laptop | gRPC VLESS", server: "pamela-equipped-wooden-innocent.trycloudflare.com", port: 443, udp: true, type: "vless", uuid: "eaba8255-78d3-4bea-aee8-29149f7ea7cc", tls: true, servername: "pamela-equipped-wooden-innocent.trycloudflare.com", client-fingerprint: "chrome", network: "grpc", grpc-opts: { grpc-service-name: "grpcsvc" } }
+  - { name: "laptop | HTTPUpgrade VLESS", server: "pamela-equipped-wooden-innocent.trycloudflare.com", port: 443, udp: true, type: "vless", uuid: "164f476c-fe99-4a6e-b1cc-183804814a05", tls: true, servername: "pamela-equipped-wooden-innocent.trycloudflare.com", client-fingerprint: "chrome", network: "ws", ws-opts: { path: "/hu", headers: { Host: "pamela-equipped-wooden-innocent.trycloudflare.com" }, v2ray-http-upgrade: true } }
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - "laptop | Main VLESS"
+      - "laptop | Backup VMess"
+      - "laptop | Trojan WS"
+      - "laptop | SS 2022"
+      - "laptop | gRPC VLESS"
+      - "laptop | HTTPUpgrade VLESS"
+      - DIRECT
+rules:
+  - MATCH,PROXY
+</pre></body></html>
