@@ -540,9 +540,13 @@ route('GET', '/api/diag', ctx => {
   });
   checks.push({ name: 'لینک سابسکریپشن', ok: !!host, detail: base + '/s/<token>/' });
   checks.push({ name: 'امنیت هسته', ok: true, detail: 'پشت تونل، لبه TLS را پایان می‌دهد و هسته HTTP ساده می‌گیرد' });
+  // خطاهای واقعی هسته (بدون لاگ‌های عادی) تا از بیرون قابل تشخیص باشند
+  const coreErrors = xrayState.logs
+    .filter(l => /xray-err|rejected|failed|invalid|refused|unexpected|error/i.test(l))
+    .slice(-8);
   const bad = checks.filter(c => !c.ok);
   sendJSON(ctx.res, 200, {
-    ok: bad.length === 0, checks,
+    ok: bad.length === 0, checks, coreErrors, lastError: xrayState.lastError || '',
     hint: bad.length ? 'موردهای قرمز را برطرف کنید؛ لینک‌ها بعد از آن وصل می‌شوند.' : 'همه مسیرها سالم‌اند.',
     time: new Date().toISOString()
   }, { 'Access-Control-Allow-Origin': '*' });
