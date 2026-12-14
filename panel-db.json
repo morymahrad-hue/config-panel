@@ -281,49 +281,6 @@
       "createdAt": 1796824633647
     },
     {
-      "id": "u_7bdd36ede913",
-      "username": "aghadyeaghasteh",
-      "token": "af56e561678c27701005bd27",
-      "enabled": true,
-      "expiresAt": 1799750712576,
-      "trafficGB": 50,
-      "note": "",
-      "configs": [
-        {
-          "inboundId": "ib_262139e1692d",
-          "secret": "2b68fef9-6620-4bff-b654-cf1d06aca42c",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_c8930d34684a",
-          "secret": "2325a9cf-281c-4374-bdc5-429dd9451948",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_96ab6b6b7b2c",
-          "secret": "95333dfa689a5dc9",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_7c5beb8b2816",
-          "secret": "c54b34e5e91bc7b3",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_4e8cdf47e29f",
-          "secret": "b75278d8-577f-4fb1-9422-d4f7a65ad527",
-          "enabled": true
-        },
-        {
-          "inboundId": "ib_4d1bf0bbc6a6",
-          "secret": "8c5aaf9e-1b49-4e73-95b8-8bbe63169f79",
-          "enabled": true
-        }
-      ],
-      "expiredNotified": false,
-      "createdAt": 1797158712576
-    },
-    {
       "id": "u_da990b016c16",
       "username": "laptap",
       "token": "6c0b9f27a79b6c5cf96ea8d8",
@@ -459,6 +416,10 @@
     "414b3bee6fb0a2bcfa89d50da89b368941f11584c5948a71": {
       "user": "admin",
       "ts": 1797238952083
+    },
+    "968ab590744f53e8845508ee679c86a07ef43401ae397174": {
+      "user": "admin",
+      "ts": 1797239499199
     }
   }
 }
