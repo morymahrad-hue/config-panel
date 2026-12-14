@@ -193,6 +193,12 @@ async function main() {
   log(`== ${links.length} کانفیگ پیدا شد ==`);
   if (!links.length) { log('نمونه پاسخ:', body.slice(0, 300)); process.exit(1); }
 
+  log('--- لینک‌ها (بخش حساس پوشانده شده) ---');
+  for (const l of links) {
+    const masked = l.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '<uuid>')
+                     .replace(/(ss:\/\/)[^@]+@/, '$1<cred>@');
+    log('LINK ' + masked.slice(0, 220));
+  }
   let pass = 0;
   const results = [];
   for (let i = 0; i < links.length; i++) {
@@ -229,7 +235,7 @@ async function main() {
       log(`✅ ${name} — ${verdict.code} از ${verdict.target}`);
       results.push({ name, ok: true, why: verdict.code });
     } else {
-      const tail = (core.logs || '').trim().split('\n').slice(-2).join(' | ').slice(0, 160);
+      const tail = (core.logs || '').trim().split('\n').slice(-4).join(' | ').slice(0, 400);
       log(`❌ ${name} — هیچ پاسخی از تونل نیامد ${tail ? ' :: ' + tail : ''}`);
       results.push({ name, ok: false, why: tail || 'timeout' });
     }

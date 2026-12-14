@@ -12,7 +12,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
   statuses: write
 
 jobs:
@@ -39,7 +39,21 @@ jobs:
           SUB: ${{ inputs.sub }}
           ALT: ${{ inputs.alt }}
         run: |
-          node scripts/e2e-client.mjs 2>&1 | tail -60
+          mkdir -p .e2e
+          node scripts/e2e-client.mjs 2>&1 | tee .e2e/run.log | tail -80
+
+      - name: upload detail
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for f in .e2e/summary.json .e2e/run.log .e2e/desc.txt; do [ -f "$f" ] && cp "$f" "/tmp/$(basename $f)"; done
+          cat .e2e/summary.json 2>/dev/null || true
+          echo "----- run log -----"
+          tail -60 .e2e/run.log 2>/dev/null || true
+          B64=$(cat .e2e/summary.json 2>/dev/null | base64 -w0)
+          [ -n "$B64" ] && gh api "repos/${GITHUB_REPOSITORY}/contents/checks/e2e-summary.json" --method PUT \
+            -f message="e2e summary" -f content="$B64" -f branch="panel-status" 2>&1 | tail -2 || true
 
       - name: publish verdict
         if: always()
