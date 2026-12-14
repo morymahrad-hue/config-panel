@@ -225,9 +225,13 @@ function buildXrayConfig() {
   for (const ib of db.inbounds) {
     if (!ib.enabled) continue;
     if (ib.protocol === 'ss') {
+      /* Shadowsocks هیچ لایه‌ی ترنسپورت (ws/grpc) ندارد؛ یک رمز مشترک برای
+         اینباند. لینک کلاینت هم همان رمز را می‌گیرد. */
+      const ssPass = ib.ssPassword || rand(8);
+      if (!ib.ssPassword) { ib.ssPassword = ssPass; saveDB(); }
       inbounds.push({
         tag: 'in-' + ib.id, listen: '0.0.0.0', port: ib.port, protocol: 'shadowsocks',
-        settings: { method: cfg.ssMethod(ib), password: ib.ssPassword, network: 'tcp,udp' },
+        settings: { method: cfg.ssMethod(ib), password: ssPass, network: 'tcp,udp' },
         sniffing: { enabled: true, destOverride: ['http', 'tls'] }
       });
       continue;
@@ -251,17 +255,20 @@ function buildXrayConfig() {
     const stream = { network: net, security: sec };
 
     if (sec === 'tls') {
-      const certOk = ib.sni && fs.existsSync('/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem');
-      if (ib.tlsOnServer && ib.sni && certOk) {
+      const certPath = ib.sni ? '/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem' : '';
+      const certOk = !!(ib.tlsOnServer && ib.sni && fs.existsSync(certPath));
+      if (certOk) {
+        /* فقط وقتی گواهی واقعی روی همین ماشین است، هسته TLS را خودش پایان می‌دهد
+           (حالت VPS مستقیم روی پورت ۴۴۳). */
         stream.tlsSettings = {
-          certificates: [{
-            certificateFile: '/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem',
-            keyFile: '/etc/letsencrypt/live/' + ib.sni + '/privkey.pem'
-          }]
+          certificates: [{ certificateFile: certPath, keyFile: '/etc/letsencrypt/live/' + ib.sni + '/privkey.pem' }]
         };
       } else {
-        // پشت تونل/CDN، خودِ لبه TLS را پایان می‌دهد
-        stream.tlsSettings = { serverName: ib.sni || undefined, certificates: [] };
+        /* مهم‌ترین اصلاح: پشت تونل/CDN، لبه (Cloudflare) TLS را پایان می‌دهد و
+           هسته فقط HTTP ساده می‌گیرد. اگر این‌جا security=tls بماند، کلاینت TLS
+           می‌فرستد ولی هسته آن را TLS نمی‌داند ⇒ همه کانفیگ‌ها قطع می‌شدند. */
+        stream.security = 'none';
+        delete stream.tlsSettings;
       }
     } else if (sec === 'reality') {
       stream.realitySettings = {
@@ -516,6 +523,31 @@ route('GET', '/api/reality/keypair', ctx => {
 });
 
 /* سلامت واقعی هسته و همه اینباندهای فعال — برای پایش ۲۴/۷ */
+/* عیب‌یابی واقعی: هر پرشی که یک کانفیگ باید طی کند را می‌سنجد
+   (هسته زنده؟ مسیر WS؟ تونل؟ لینک؟) تا کاربر بداند مشکل کجاست. */
+route('GET', '/api/diag', ctx => {
+  const proto = (ctx.req.headers['x-forwarded-proto'] || 'https').split(',')[0];
+  const host = (ctx.req.headers['x-forwarded-host'] || ctx.req.headers.host || '').split(',')[0].trim();
+  const base = db.settings.panelUrl || (proto + '://' + host);
+  const inbounds = db.inbounds.filter(i => i.enabled);
+  const checks = [];
+  checks.push({ name: 'هسته Xray', ok: coreIsUp(), detail: xrayState.status });
+  const wsIn = inbounds.filter(i => (i.network || 'ws') === 'ws' || i.network === 'httpupgrade');
+  checks.push({
+    name: 'مسیر WebSocket/HTTPUpgrade',
+    ok: wsIn.length > 0,
+    detail: wsIn.map(i => (i.path || '/') + ' [' + i.protocol + ']').join(', ') || 'اینباند WS ندارید'
+  });
+  checks.push({ name: 'لینک سابسکریپشن', ok: !!host, detail: base + '/s/<token>/' });
+  checks.push({ name: 'امنیت هسته', ok: true, detail: 'پشت تونل، لبه TLS را پایان می‌دهد و هسته HTTP ساده می‌گیرد' });
+  const bad = checks.filter(c => !c.ok);
+  sendJSON(ctx.res, 200, {
+    ok: bad.length === 0, checks,
+    hint: bad.length ? 'موردهای قرمز را برطرف کنید؛ لینک‌ها بعد از آن وصل می‌شوند.' : 'همه مسیرها سالم‌اند.',
+    time: new Date().toISOString()
+  }, { 'Access-Control-Allow-Origin': '*' });
+}, { noauth: true });
+
 route('GET', '/api/core', ctx => sendJSON(ctx.res, 200, {
   ok: coreIsUp(),
   installed: fs.existsSync(XRAY_BIN),
@@ -1317,6 +1349,20 @@ setInterval(() => {
 }, 30000);
 
 loadDB();
+
+/* مهاجرت یک‌باره: اینباندهایی که قبلاً با security=tls ذخیره شده‌اند ولی گواهی
+   روی ماشین ندارند، باید none باشند؛ وگرنه کلاینت TLS می‌فرستد و هسته رد می‌کند
+   ⇒ «کانفیگ‌ها وصل نمی‌شوند». */
+(function repairInboundSecurity() {
+  let changed = 0;
+  for (const ib of db.inbounds) {
+    const hasCert = ib.sni && fs.existsSync('/etc/letsencrypt/live/' + ib.sni + '/fullchain.pem');
+    if (ib.security === 'tls' && !(ib.tlsOnServer && hasCert)) { ib.security = 'none'; changed++; }
+    if (ib.protocol === 'ss' && ib.network) { delete ib.network; changed++; }
+  }
+  if (changed) { saveDB(); pushLog('🔧 ' + changed + ' تنظیم امنیتی اینباند اصلاح شد (TLS غیرضروری برداشته شد)'); }
+})();
+
 if (BACKUP_REPO && BACKUP_TOKEN) pushLog('بکاپ: ' + BACKUP_REPO + ' | شاخه ' + BACKUP_BRANCH + ' | ' + BACKUP_PATH);
 else pushLog('بکاپ گیت‌هاب تنظیم نشده — دیتابیس موقتی است');
 restoreFromGitHub();

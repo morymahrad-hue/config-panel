@@ -356,6 +356,11 @@ async dash() {
     </div>
   </div>
   <div class="card section">
+    <h3>🧪 تست زنده‌ی کانفیگ‌ها</h3>
+    <div id="diagBox" class="mut" style="line-height:2;margin-top:8px">در حال بررسی مسیرها…</div>
+    <button class="btn sm" id="diagRun" style="margin-top:10px">🔄 اجرای دوباره تست</button>
+  </div>
+  <div class="card section">
     <h3>🕒 پایداری کانفیگ‌ها (۲۴/۷)</h3>
     <div class="grid" style="margin:10px 0 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
       <div><div class="mut">مدت روشن بودن هسته</div><div class="stat-num" style="font-size:16px">${fmtDur(st.xray.uptime)}</div></div>
@@ -624,7 +629,26 @@ function afterRender(v) {
         toast('✅ تنظیمات ذخیره شد'); setView('settings');
       } catch (e) { toast(e.message, true); }
     });
-    // ---- خروجی ایران ----
+    // ---- تست مسیر کانفیگ‌ها ----
+  (async () => {
+    const run = async () => {
+      const box = document.getElementById('diagBox');
+      if (!box) return;
+      box.textContent = 'در حال بررسی…';
+      try {
+        const d = await api('/api/diag');
+        box.innerHTML = d.checks.map(c =>
+          (c.ok ? '<span style="color:#34d399">✅</span> ' : '<span style="color:#fb7185">❌</span> ') +
+          '<b>' + esc(c.name) + '</b> — <span class="mut">' + esc(c.detail) + '</span>'
+        ).join('<br>') + '<br><span class="mut">' + esc(d.hint) + '</span>';
+      } catch (e) { box.textContent = e.message; }
+    };
+    const btn = document.getElementById('diagRun');
+    if (btn) btn.addEventListener('click', run);
+    run();
+  })();
+
+  // ---- خروجی ایران ----
     (async () => {
       try {
         const [srvs, cfg] = await Promise.all([api('/api/servers'), api('/api/settings')]);

@@ -373,7 +373,10 @@ try_cloudflare_once() {
   fi
 
   : >"$TUNNEL_LOG"
-  nohup "$bin" tunnel --no-autoupdate --url "http://127.0.0.1:${PORT}" >>"$TUNNEL_LOG" 2>&1 &
+  # http2-origin: تونل سریع Cloudflare به‌صورت پیش‌فرض ترافیک HTTP/2 را به مبدأ
+  # می‌فرستد و WebSocket کلاینت‌ها ۴۰۰ می‌گیرد؛ با این گزینه ارتقای WS سالم
+  # عبور می‌کند (بدون آن، کانفیگ‌ها وصل نمی‌شوند).
+  nohup "$bin" tunnel --no-autoupdate --protocol http2 --url "http://127.0.0.1:${PORT}" >>"$TUNNEL_LOG" 2>&1 &
   echo $! >"$TUNNEL_PID"
 
   for _ in $(seq 1 40); do
