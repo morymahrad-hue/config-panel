@@ -88,6 +88,7 @@ function linkToOutbound(link, tag) {
   } else if (scheme === 'ss') {
     let method, password;
     if (u.username && !u.password) {
+      // base64url (SIP002) — b64() هر دو حالت را می‌پذیرد
       const dec = b64(decodeURIComponent(u.username));
       method = dec.slice(0, dec.indexOf(':'));
       password = dec.slice(dec.indexOf(':') + 1);
