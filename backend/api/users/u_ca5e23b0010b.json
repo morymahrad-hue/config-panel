@@ -51,30 +51,6 @@
       "security": "tls"
     },
     {
-      "inboundId": "ib_7c5beb8b2816",
-      "name": "SS 2022",
-      "protocol": "ss",
-      "remark": "laptop | SS 2022",
-      "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpjNTRiMzRlNWU5MWJjN2Iz@notifications-curtis-weight-providers.trycloudflare.com:443#laptop%20%7C%20SS%202022",
-      "host": "notifications-curtis-weight-providers.trycloudflare.com",
-      "port": 443,
-      "path": "/7fb0f9737b83",
-      "sni": "notifications-curtis-weight-providers.trycloudflare.com",
-      "security": "none"
-    },
-    {
-      "inboundId": "ib_4e8cdf47e29f",
-      "name": "gRPC VLESS",
-      "protocol": "vless",
-      "remark": "laptop | gRPC VLESS",
-      "link": "vless://eaba8255-78d3-4bea-aee8-29149f7ea7cc@notifications-curtis-weight-providers.trycloudflare.com:443?encryption=none&security=tls&sni=notifications-curtis-weight-providers.trycloudflare.com&type=grpc&serviceName=grpcsvc#laptop%20%7C%20gRPC%20VLESS",
-      "host": "notifications-curtis-weight-providers.trycloudflare.com",
-      "port": 443,
-      "path": "/a95821a7ffb9",
-      "sni": "notifications-curtis-weight-providers.trycloudflare.com",
-      "security": "tls"
-    },
-    {
       "inboundId": "ib_4d1bf0bbc6a6",
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",

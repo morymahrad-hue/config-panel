@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:50:15.582Z",
+  "updatedAt": "2026-12-15T17:01:30.950Z",
   "subPath": "/backend/s/",
   "users": [
     {
@@ -7,14 +7,14 @@
       "token": "6c467137620c58957cbc87a1",
       "username": "laptop",
       "active": true,
-      "count": 6
+      "count": 4
     },
     {
       "id": "u_e644e780feb6",
       "token": "75fcab5e76b933cd0eb62f24",
       "username": "mahradmoradpour",
       "active": true,
-      "count": 6
+      "count": 4
     }
   ]
 }
