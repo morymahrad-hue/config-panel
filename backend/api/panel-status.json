@@ -1,11 +1,9 @@
 {
-  "panelUrl": "https://time-valid-contracts-representation.trycloudflare.com",
-  "altUrls": [
-    "https://thermal-money-startup-updates.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-15T05:43:05.397Z",
+  "updatedAt": "2026-12-15T06:47:32.924Z",
   "source": "github-backend"
 }
