@@ -238,10 +238,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          PAGES_BASE: ${{ vars.PAGES_BASE || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
         run: |
           # ۳۴۰ دقیقه نگه می‌داریم و سپس خودمان جانشین را شروع می‌کنیم؛
           # به cron گیت‌هاب تکیه نمی‌کنیم (اجرای زمان‌بندی‌شده قابل اعتماد نیست).
           FAILS=0
+          # Rebuild subscriptions if the tunnel changes during this run.
+          # Starting empty also retries the initial publication if it failed.
+          SNAPSHOT_URL=''
           for i in $(seq 1 340); do
             sleep 60
             if ! kill -0 "$(cat runner.pid)" 2>/dev/null; then
@@ -294,7 +298,23 @@ jobs:
               node scripts/publish-status.mjs || true
             fi
 
-            # ۲۴/۷: پیش از پایان عمر رانر، جانشین را شروع کن تا هیچ ثانیه‌ای قطع نشود
+            # A healthy new quick-tunnel URL must also reach the static
+            # subscription snapshot, not just panel-status.json. Retry on
+            # failure; never publish a snapshot for an unhealthy tunnel.
+            URL=$(cat .runtime/public-url 2>/dev/null | tr -d '\n')
+            if [ -n "$URL" ] && [ "$URL" != "$SNAPSHOT_URL" ] && \
+               curl -fsS --max-time 12 -H 'bypass-tunnel-reminder: 1' "$URL/api/health" >/dev/null 2>&1; then
+              if node scripts/build-github-backend.mjs --out .ghbackend \
+                   --db "${PANEL_DB_FILE:-data/panel-db.json}" --pages "$PAGES_BASE" && \
+                 node scripts/publish-github-backend.mjs .ghbackend; then
+                SNAPSHOT_URL="$URL"
+              else
+                echo "Static subscription publication failed; will retry."
+              fi
+            fi
+
+            # پیش از پایان عمر رانر جانشین را درخواست کن. به‌علت concurrency و
+            # زمان راه‌اندازی، این روش بدون قطعی تضمین‌شده نیست.
             if [ "$i" -eq 300 ]; then
               echo "زمان جانشینی: شروع اجرای بعدی پیش از توقف این رانر"
               gh workflow run panel-runner.yml --ref main -f reason="early-succession from ${GITHUB_RUN_ID}" || true
@@ -303,7 +323,9 @@ jobs:
           done
 
       - name: شروع اجرای بعدی (جانشینی خودکار)
-        if: always() && (success() || cancelled() || steps.hold.outcome == 'success')
+        # A newer run cancels the old one via concurrency. A cancelled run must
+        # not dispatch another successor: that would cancel the new run again.
+        if: ${{ success() && steps.hold.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

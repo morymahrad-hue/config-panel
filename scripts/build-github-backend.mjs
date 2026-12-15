@@ -89,7 +89,12 @@ function main() {
   const tunnel = statusFromTunnel();
   /* اگر هاست پایدار تنظیم نشده، detectedHost (زنده‌ترین تونل) دامنه‌ی کانفیگ است */
   if (!db.settings.stableHost && tunnel.primary) db.settings.detectedHost = tunnel.primary;
-  const opts = { xrayPort: Number(process.env.XRAY_PORT || 8443) };
+  // Match the live subscription: HTTP tunnels cannot carry raw SS or gRPC.
+  const opts = {
+    xrayPort: Number(process.env.XRAY_PORT || 8443),
+    tunnelHost: db.settings.publicHost || db.settings.detectedHost || '',
+    allowAllTransports: String(process.env.ALLOW_ALL_TRANSPORTS || '') === '1'
+  };
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
