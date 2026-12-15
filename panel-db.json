@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "marker-sending-concept-haven.trycloudflare.com",
-    "panelUrl": "https://marker-sending-concept-haven.trycloudflare.com",
+    "publicHost": "kilometers-beth-data-alert.trycloudflare.com",
+    "panelUrl": "https://kilometers-beth-data-alert.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -366,6 +366,10 @@
     "eb6756e03143a38bed5523ced4f5b6a25d70bbf17972010b": {
       "user": "admin",
       "ts": 1797284516234
+    },
+    "313f7d5e05d7602d924415f515305f510c754e5ac64592e4": {
+      "user": "admin",
+      "ts": 1797302686042
     }
   }
 }
