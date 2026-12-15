@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "kilometers-beth-data-alert.trycloudflare.com",
-    "panelUrl": "https://kilometers-beth-data-alert.trycloudflare.com",
+    "publicHost": "time-valid-contracts-representation.trycloudflare.com",
+    "panelUrl": "https://time-valid-contracts-representation.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -370,6 +370,10 @@
     "313f7d5e05d7602d924415f515305f510c754e5ac64592e4": {
       "user": "admin",
       "ts": 1797302686042
+    },
+    "63428fc30a794748f278a16e55a8ff2ca76ac25c07fd6843": {
+      "user": "admin",
+      "ts": 1797313373869
     }
   }
 }
