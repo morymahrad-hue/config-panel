@@ -54,5 +54,8 @@ jobs:
           fi
           echo "custom password OK ✓"
 
+      - name: بررسی استقلال کانفیگ از خروج مدیر
+        run: node tests/logout-independence.test.js
+
       - name: تست Docker build
         run: docker build -t config-panel:ci .

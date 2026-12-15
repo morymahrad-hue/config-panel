@@ -35,7 +35,7 @@ if (!fs.existsSync(SRC)) {
 }
 if (!TOKEN || !REPO) {
   console.error('GITHUB_TOKEN / GITHUB_REPOSITORY تنظیم نشده؛ انتشار رد شد');
-  process.exit(0);
+  process.exit(1);
 }
 
 const WORK = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'ghbe-'));
@@ -177,9 +177,14 @@ async function mirrorBackendToMain() {
     }));
     console.log('✅ آینه‌ی backend روی main به‌روز شد');
   } catch (e) {
-    /* main ممکن است محافظت‌شده باشد؛ نسخه‌ی gh-pages همچنان تازه است */
-    console.log('آینه‌سازی روی main ممکن نشد (محافظت شاخه؟): ' + e.message);
+    /* gh-pages may be current, but main can still be the actual Pages source. */
+    throw new Error('آینه‌سازی روی main ممکن نشد: ' + e.message);
   }
 }
 
-try { await mirrorBackendToMain(); } catch (e) { console.log('mirror خطا: ' + e.message); }
+try {
+  await mirrorBackendToMain();
+} catch (e) {
+  console.error('mirror خطا: ' + e.message);
+  process.exitCode = 1;
+}
