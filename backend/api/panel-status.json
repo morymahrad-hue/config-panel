@@ -1,9 +1,11 @@
 {
-  "panelUrl": "",
-  "altUrls": [],
+  "panelUrl": "https://notifications-curtis-weight-providers.trycloudflare.com",
+  "altUrls": [
+    "https://spray-publisher-merchandise-drunk.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-15T06:47:32.924Z",
+  "updatedAt": "2026-12-15T11:50:15.582Z",
   "source": "github-backend"
 }
