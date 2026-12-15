@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "exciting-americans-brussels-gloves.trycloudflare.com",
-    "panelUrl": "https://exciting-americans-brussels-gloves.trycloudflare.com",
+    "publicHost": "notifications-curtis-weight-providers.trycloudflare.com",
+    "panelUrl": "https://notifications-curtis-weight-providers.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -374,6 +374,10 @@
     "70867f8249debeedaf0a5913f998e11d10c00a6a59b0f1f6": {
       "user": "admin",
       "ts": 1797317072188
+    },
+    "19e0c205561c48a14ec4e80e9cf3023f6c864fc368b43ef6": {
+      "user": "admin",
+      "ts": 1797335404109
     }
   }
 }
