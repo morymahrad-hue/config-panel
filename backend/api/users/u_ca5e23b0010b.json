@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@marker-sending-concept-haven.trycloudflare.com:443?encryption=none&security=tls&sni=marker-sending-concept-haven.trycloudflare.com&type=ws&host=marker-sending-concept-haven.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "marker-sending-concept-haven.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@kilometers-beth-data-alert.trycloudflare.com:443?encryption=none&security=tls&sni=kilometers-beth-data-alert.trycloudflare.com&type=ws&host=kilometers-beth-data-alert.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "kilometers-beth-data-alert.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "marker-sending-concept-haven.trycloudflare.com",
+      "sni": "kilometers-beth-data-alert.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoibWFya2VyLXNlbmRpbmctY29uY2VwdC1oYXZlbi50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJtYXJrZXItc2VuZGluZy1jb25jZXB0LWhhdmVuLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoibWFya2VyLXNlbmRpbmctY29uY2VwdC1oYXZlbi50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "marker-sending-concept-haven.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoia2lsb21ldGVycy1iZXRoLWRhdGEtYWxlcnQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0Ijoia2lsb21ldGVycy1iZXRoLWRhdGEtYWxlcnQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJraWxvbWV0ZXJzLWJldGgtZGF0YS1hbGVydC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "kilometers-beth-data-alert.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "marker-sending-concept-haven.trycloudflare.com",
+      "sni": "kilometers-beth-data-alert.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@marker-sending-concept-haven.trycloudflare.com:443?security=tls&sni=marker-sending-concept-haven.trycloudflare.com&type=ws&host=marker-sending-concept-haven.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "marker-sending-concept-haven.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@kilometers-beth-data-alert.trycloudflare.com:443?security=tls&sni=kilometers-beth-data-alert.trycloudflare.com&type=ws&host=kilometers-beth-data-alert.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "kilometers-beth-data-alert.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "marker-sending-concept-haven.trycloudflare.com",
+      "sni": "kilometers-beth-data-alert.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "SS 2022",
       "protocol": "ss",
       "remark": "laptop | SS 2022",
-      "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpjNTRiMzRlNWU5MWJjN2Iz@marker-sending-concept-haven.trycloudflare.com:443#laptop%20%7C%20SS%202022",
-      "host": "marker-sending-concept-haven.trycloudflare.com",
+      "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpjNTRiMzRlNWU5MWJjN2Iz@kilometers-beth-data-alert.trycloudflare.com:443#laptop%20%7C%20SS%202022",
+      "host": "kilometers-beth-data-alert.trycloudflare.com",
       "port": 443,
       "path": "/7fb0f9737b83",
-      "sni": "marker-sending-concept-haven.trycloudflare.com",
+      "sni": "kilometers-beth-data-alert.trycloudflare.com",
       "security": "none"
     },
     {
@@ -67,11 +67,11 @@
       "name": "gRPC VLESS",
       "protocol": "vless",
       "remark": "laptop | gRPC VLESS",
-      "link": "vless://eaba8255-78d3-4bea-aee8-29149f7ea7cc@marker-sending-concept-haven.trycloudflare.com:443?encryption=none&security=tls&sni=marker-sending-concept-haven.trycloudflare.com&type=grpc&serviceName=grpcsvc#laptop%20%7C%20gRPC%20VLESS",
-      "host": "marker-sending-concept-haven.trycloudflare.com",
+      "link": "vless://eaba8255-78d3-4bea-aee8-29149f7ea7cc@kilometers-beth-data-alert.trycloudflare.com:443?encryption=none&security=tls&sni=kilometers-beth-data-alert.trycloudflare.com&type=grpc&serviceName=grpcsvc#laptop%20%7C%20gRPC%20VLESS",
+      "host": "kilometers-beth-data-alert.trycloudflare.com",
       "port": 443,
       "path": "/a95821a7ffb9",
-      "sni": "marker-sending-concept-haven.trycloudflare.com",
+      "sni": "kilometers-beth-data-alert.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -79,11 +79,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@marker-sending-concept-haven.trycloudflare.com:443?encryption=none&security=tls&sni=marker-sending-concept-haven.trycloudflare.com&type=httpupgrade&host=marker-sending-concept-haven.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "marker-sending-concept-haven.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@kilometers-beth-data-alert.trycloudflare.com:443?encryption=none&security=tls&sni=kilometers-beth-data-alert.trycloudflare.com&type=httpupgrade&host=kilometers-beth-data-alert.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "kilometers-beth-data-alert.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "marker-sending-concept-haven.trycloudflare.com",
+      "sni": "kilometers-beth-data-alert.trycloudflare.com",
       "security": "tls"
     }
   ]
