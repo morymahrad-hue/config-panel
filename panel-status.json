@@ -1,10 +1,7 @@
 {
-  "panelUrl": "https://fog-offline-restore-panel.trycloudflare.com",
-  "altUrls": [
-    "https://treasure-soon-confirmed-capture.trycloudflare.com"
-  ],
+  "panelUrl": "https://pointer-sharp-prophet-gpl.trycloudflare.com",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-16T03:58:14.758Z",
+  "updatedAt": "2026-12-16T04:20:47.764Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
