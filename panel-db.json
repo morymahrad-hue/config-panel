@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "pointer-sharp-prophet-gpl.trycloudflare.com",
-    "panelUrl": "https://pointer-sharp-prophet-gpl.trycloudflare.com",
+    "publicHost": "fda-bugs-navy-existed.trycloudflare.com",
+    "panelUrl": "https://fda-bugs-navy-existed.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -394,6 +394,10 @@
     "30a13e139b8d4cbeb31edfbeb2d6b810bbf9836b56e01bc3": {
       "user": "admin",
       "ts": 1797394813547
+    },
+    "6e3819e8b11e00e2742349c28dd16d521966e3334785e0e3": {
+      "user": "admin",
+      "ts": 1797413192392
     }
   }
 }
