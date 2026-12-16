@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "novelty-attractions-curriculum-portion.trycloudflare.com",
-    "panelUrl": "https://novelty-attractions-curriculum-portion.trycloudflare.com",
+    "publicHost": "clicks-dealtime-survey-meaning.trycloudflare.com",
+    "panelUrl": "https://clicks-dealtime-survey-meaning.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -410,6 +410,10 @@
     "d29ff0fce01f10af485a6e2d980c483ff836063c4b098556": {
       "user": "admin",
       "ts": 1797449580938
+    },
+    "bc1f4e6e8e5a4be223d72b314fc370780d218281d76ac20f": {
+      "user": "admin",
+      "ts": 1797462961548
     }
   }
 }
