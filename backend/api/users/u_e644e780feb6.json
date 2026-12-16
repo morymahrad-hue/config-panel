@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@pointer-sharp-prophet-gpl.trycloudflare.com:443?encryption=none&security=tls&sni=pointer-sharp-prophet-gpl.trycloudflare.com&type=ws&host=pointer-sharp-prophet-gpl.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "pointer-sharp-prophet-gpl.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@fda-bugs-navy-existed.trycloudflare.com:443?encryption=none&security=tls&sni=fda-bugs-navy-existed.trycloudflare.com&type=ws&host=fda-bugs-navy-existed.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "fda-bugs-navy-existed.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "pointer-sharp-prophet-gpl.trycloudflare.com",
+      "sni": "fda-bugs-navy-existed.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicG9pbnRlci1zaGFycC1wcm9waGV0LWdwbC50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJwb2ludGVyLXNoYXJwLXByb3BoZXQtZ3BsLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoicG9pbnRlci1zaGFycC1wcm9waGV0LWdwbC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "pointer-sharp-prophet-gpl.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZmRhLWJ1Z3MtbmF2eS1leGlzdGVkLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiYTUzZDY4MDEtNzU3Mi00MjA5LTkyODAtZjdiOTdhYWEzMTYwIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6ImZkYS1idWdzLW5hdnktZXhpc3RlZC50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6ImZkYS1idWdzLW5hdnktZXhpc3RlZC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "fda-bugs-navy-existed.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "pointer-sharp-prophet-gpl.trycloudflare.com",
+      "sni": "fda-bugs-navy-existed.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@pointer-sharp-prophet-gpl.trycloudflare.com:443?security=tls&sni=pointer-sharp-prophet-gpl.trycloudflare.com&type=ws&host=pointer-sharp-prophet-gpl.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "pointer-sharp-prophet-gpl.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@fda-bugs-navy-existed.trycloudflare.com:443?security=tls&sni=fda-bugs-navy-existed.trycloudflare.com&type=ws&host=fda-bugs-navy-existed.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "fda-bugs-navy-existed.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "pointer-sharp-prophet-gpl.trycloudflare.com",
+      "sni": "fda-bugs-navy-existed.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@pointer-sharp-prophet-gpl.trycloudflare.com:443?encryption=none&security=tls&sni=pointer-sharp-prophet-gpl.trycloudflare.com&type=httpupgrade&host=pointer-sharp-prophet-gpl.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "pointer-sharp-prophet-gpl.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@fda-bugs-navy-existed.trycloudflare.com:443?encryption=none&security=tls&sni=fda-bugs-navy-existed.trycloudflare.com&type=httpupgrade&host=fda-bugs-navy-existed.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "fda-bugs-navy-existed.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "pointer-sharp-prophet-gpl.trycloudflare.com",
+      "sni": "fda-bugs-navy-existed.trycloudflare.com",
       "security": "tls"
     }
   ]
