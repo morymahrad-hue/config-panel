@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@notifications-curtis-weight-providers.trycloudflare.com:443?encryption=none&security=tls&sni=notifications-curtis-weight-providers.trycloudflare.com&type=ws&host=notifications-curtis-weight-providers.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "notifications-curtis-weight-providers.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@halo-classification-curves-reliability.trycloudflare.com:443?encryption=none&security=tls&sni=halo-classification-curves-reliability.trycloudflare.com&type=ws&host=halo-classification-curves-reliability.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "halo-classification-curves-reliability.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "notifications-curtis-weight-providers.trycloudflare.com",
+      "sni": "halo-classification-curves-reliability.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoibm90aWZpY2F0aW9ucy1jdXJ0aXMtd2VpZ2h0LXByb3ZpZGVycy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJub3RpZmljYXRpb25zLWN1cnRpcy13ZWlnaHQtcHJvdmlkZXJzLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoibm90aWZpY2F0aW9ucy1jdXJ0aXMtd2VpZ2h0LXByb3ZpZGVycy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "notifications-curtis-weight-providers.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiaGFsby1jbGFzc2lmaWNhdGlvbi1jdXJ2ZXMtcmVsaWFiaWxpdHkudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiaGFsby1jbGFzc2lmaWNhdGlvbi1jdXJ2ZXMtcmVsaWFiaWxpdHkudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJoYWxvLWNsYXNzaWZpY2F0aW9uLWN1cnZlcy1yZWxpYWJpbGl0eS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "halo-classification-curves-reliability.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "notifications-curtis-weight-providers.trycloudflare.com",
+      "sni": "halo-classification-curves-reliability.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@notifications-curtis-weight-providers.trycloudflare.com:443?security=tls&sni=notifications-curtis-weight-providers.trycloudflare.com&type=ws&host=notifications-curtis-weight-providers.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "notifications-curtis-weight-providers.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@halo-classification-curves-reliability.trycloudflare.com:443?security=tls&sni=halo-classification-curves-reliability.trycloudflare.com&type=ws&host=halo-classification-curves-reliability.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "halo-classification-curves-reliability.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "notifications-curtis-weight-providers.trycloudflare.com",
+      "sni": "halo-classification-curves-reliability.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@notifications-curtis-weight-providers.trycloudflare.com:443?encryption=none&security=tls&sni=notifications-curtis-weight-providers.trycloudflare.com&type=httpupgrade&host=notifications-curtis-weight-providers.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "notifications-curtis-weight-providers.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@halo-classification-curves-reliability.trycloudflare.com:443?encryption=none&security=tls&sni=halo-classification-curves-reliability.trycloudflare.com&type=httpupgrade&host=halo-classification-curves-reliability.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "halo-classification-curves-reliability.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "notifications-curtis-weight-providers.trycloudflare.com",
+      "sni": "halo-classification-curves-reliability.trycloudflare.com",
       "security": "tls"
     }
   ]

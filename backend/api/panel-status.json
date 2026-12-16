@@ -1,9 +1,11 @@
 {
-  "panelUrl": "",
-  "altUrls": [],
+  "panelUrl": "https://halo-classification-curves-reliability.trycloudflare.com",
+  "altUrls": [
+    "https://gently-vat-ward-plaza.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-15T22:10:23.170Z",
+  "updatedAt": "2026-12-16T03:02:41.789Z",
   "source": "github-backend"
 }
