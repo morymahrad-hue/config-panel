@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@fog-offline-restore-panel.trycloudflare.com:443?encryption=none&security=tls&sni=fog-offline-restore-panel.trycloudflare.com&type=ws&host=fog-offline-restore-panel.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "fog-offline-restore-panel.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@pointer-sharp-prophet-gpl.trycloudflare.com:443?encryption=none&security=tls&sni=pointer-sharp-prophet-gpl.trycloudflare.com&type=ws&host=pointer-sharp-prophet-gpl.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "pointer-sharp-prophet-gpl.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "fog-offline-restore-panel.trycloudflare.com",
+      "sni": "pointer-sharp-prophet-gpl.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZm9nLW9mZmxpbmUtcmVzdG9yZS1wYW5lbC50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJmb2ctb2ZmbGluZS1yZXN0b3JlLXBhbmVsLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiZm9nLW9mZmxpbmUtcmVzdG9yZS1wYW5lbC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "fog-offline-restore-panel.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicG9pbnRlci1zaGFycC1wcm9waGV0LWdwbC50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJwb2ludGVyLXNoYXJwLXByb3BoZXQtZ3BsLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoicG9pbnRlci1zaGFycC1wcm9waGV0LWdwbC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "pointer-sharp-prophet-gpl.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "fog-offline-restore-panel.trycloudflare.com",
+      "sni": "pointer-sharp-prophet-gpl.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@fog-offline-restore-panel.trycloudflare.com:443?security=tls&sni=fog-offline-restore-panel.trycloudflare.com&type=ws&host=fog-offline-restore-panel.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "fog-offline-restore-panel.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@pointer-sharp-prophet-gpl.trycloudflare.com:443?security=tls&sni=pointer-sharp-prophet-gpl.trycloudflare.com&type=ws&host=pointer-sharp-prophet-gpl.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "pointer-sharp-prophet-gpl.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "fog-offline-restore-panel.trycloudflare.com",
+      "sni": "pointer-sharp-prophet-gpl.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@fog-offline-restore-panel.trycloudflare.com:443?encryption=none&security=tls&sni=fog-offline-restore-panel.trycloudflare.com&type=httpupgrade&host=fog-offline-restore-panel.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "fog-offline-restore-panel.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@pointer-sharp-prophet-gpl.trycloudflare.com:443?encryption=none&security=tls&sni=pointer-sharp-prophet-gpl.trycloudflare.com&type=httpupgrade&host=pointer-sharp-prophet-gpl.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "pointer-sharp-prophet-gpl.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "fog-offline-restore-panel.trycloudflare.com",
+      "sni": "pointer-sharp-prophet-gpl.trycloudflare.com",
       "security": "tls"
     }
   ]
