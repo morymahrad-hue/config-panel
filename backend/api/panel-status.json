@@ -1,9 +1,11 @@
 {
-  "panelUrl": "https://novelty-attractions-curriculum-portion.trycloudflare.com",
-  "altUrls": [],
+  "panelUrl": "https://clicks-dealtime-survey-meaning.trycloudflare.com",
+  "altUrls": [
+    "https://said-economic-gen-wagner.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-16T21:57:16.611Z",
+  "updatedAt": "2026-12-16T23:17:26.947Z",
   "source": "github-backend"
 }
