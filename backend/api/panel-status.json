@@ -1,9 +1,9 @@
 {
-  "panelUrl": "",
+  "panelUrl": "https://novelty-attractions-curriculum-portion.trycloudflare.com",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-16T19:36:01.788Z",
+  "updatedAt": "2026-12-16T21:57:16.611Z",
   "source": "github-backend"
 }
