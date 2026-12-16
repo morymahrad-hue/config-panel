@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "halo-classification-curves-reliability.trycloudflare.com",
-    "panelUrl": "https://halo-classification-curves-reliability.trycloudflare.com",
+    "publicHost": "desire-introducing-conclusion-reliability.trycloudflare.com",
+    "panelUrl": "https://desire-introducing-conclusion-reliability.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -390,6 +390,10 @@
     "e662ccfdce0d9d6da1733e96f952e51548e966e3adc03f9a": {
       "user": "admin",
       "ts": 1797372442439
+    },
+    "085d6e27d88b52db32ac3b6522adbc6c36c76c9bf9440c13": {
+      "user": "admin",
+      "ts": 1797390708191
     }
   }
 }
