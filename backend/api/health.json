@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-16T09:30:44.845Z",
-  "host": "fda-bugs-navy-existed.trycloudflare.com",
+  "time": "2026-12-16T14:39:55.281Z",
+  "host": "127.0.0.1",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }
