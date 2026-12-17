@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "clicks-dealtime-survey-meaning.trycloudflare.com",
-    "panelUrl": "https://clicks-dealtime-survey-meaning.trycloudflare.com",
+    "publicHost": "salon-reporting-ultra-hostels.trycloudflare.com",
+    "panelUrl": "https://salon-reporting-ultra-hostels.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -414,6 +414,10 @@
     "bc1f4e6e8e5a4be223d72b314fc370780d218281d76ac20f": {
       "user": "admin",
       "ts": 1797462961548
+    },
+    "81d33e63a252a74dcd0c2cfd166d3cc46c378c859b3a6ca1": {
+      "user": "admin",
+      "ts": 1797481179674
     }
   }
 }
