@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "remark-consistent-rating-scanning.trycloudflare.com",
-    "panelUrl": "https://remark-consistent-rating-scanning.trycloudflare.com",
+    "publicHost": "instructions-update-completed-dynamic.trycloudflare.com",
+    "panelUrl": "https://instructions-update-completed-dynamic.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -426,6 +426,10 @@
     "b9779410429d584e17929c76a5f318b3531362ebd0631d7f": {
       "user": "admin",
       "ts": 1797491936053
+    },
+    "c295629d74004add68ea1c57bc65ccb5fc956eff3bd56090": {
+      "user": "admin",
+      "ts": 1797510135648
     }
   }
 }
