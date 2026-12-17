@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "route-units-engineer-inkjet.trycloudflare.com",
-    "panelUrl": "https://route-units-engineer-inkjet.trycloudflare.com",
+    "publicHost": "sentences-gage-violation-joining.trycloudflare.com",
+    "panelUrl": "https://sentences-gage-violation-joining.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -418,6 +418,10 @@
     "81d33e63a252a74dcd0c2cfd166d3cc46c378c859b3a6ca1": {
       "user": "admin",
       "ts": 1797481179674
+    },
+    "4d438c43e61e3b3398d0f93758e66276f5ea1f894d9d70f0": {
+      "user": "admin",
+      "ts": 1797489604441
     }
   }
 }
