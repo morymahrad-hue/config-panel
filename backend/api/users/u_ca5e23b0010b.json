@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@clicks-dealtime-survey-meaning.trycloudflare.com:443?encryption=none&security=tls&sni=clicks-dealtime-survey-meaning.trycloudflare.com&type=ws&host=clicks-dealtime-survey-meaning.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "clicks-dealtime-survey-meaning.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@salon-reporting-ultra-hostels.trycloudflare.com:443?encryption=none&security=tls&sni=salon-reporting-ultra-hostels.trycloudflare.com&type=ws&host=salon-reporting-ultra-hostels.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "salon-reporting-ultra-hostels.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "clicks-dealtime-survey-meaning.trycloudflare.com",
+      "sni": "salon-reporting-ultra-hostels.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiY2xpY2tzLWRlYWx0aW1lLXN1cnZleS1tZWFuaW5nLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6ImNsaWNrcy1kZWFsdGltZS1zdXJ2ZXktbWVhbmluZy50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6ImNsaWNrcy1kZWFsdGltZS1zdXJ2ZXktbWVhbmluZy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "clicks-dealtime-survey-meaning.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoic2Fsb24tcmVwb3J0aW5nLXVsdHJhLWhvc3RlbHMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0Ijoic2Fsb24tcmVwb3J0aW5nLXVsdHJhLWhvc3RlbHMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJzYWxvbi1yZXBvcnRpbmctdWx0cmEtaG9zdGVscy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "salon-reporting-ultra-hostels.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "clicks-dealtime-survey-meaning.trycloudflare.com",
+      "sni": "salon-reporting-ultra-hostels.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@clicks-dealtime-survey-meaning.trycloudflare.com:443?security=tls&sni=clicks-dealtime-survey-meaning.trycloudflare.com&type=ws&host=clicks-dealtime-survey-meaning.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "clicks-dealtime-survey-meaning.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@salon-reporting-ultra-hostels.trycloudflare.com:443?security=tls&sni=salon-reporting-ultra-hostels.trycloudflare.com&type=ws&host=salon-reporting-ultra-hostels.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "salon-reporting-ultra-hostels.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "clicks-dealtime-survey-meaning.trycloudflare.com",
+      "sni": "salon-reporting-ultra-hostels.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@clicks-dealtime-survey-meaning.trycloudflare.com:443?encryption=none&security=tls&sni=clicks-dealtime-survey-meaning.trycloudflare.com&type=httpupgrade&host=clicks-dealtime-survey-meaning.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "clicks-dealtime-survey-meaning.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@salon-reporting-ultra-hostels.trycloudflare.com:443?encryption=none&security=tls&sni=salon-reporting-ultra-hostels.trycloudflare.com&type=httpupgrade&host=salon-reporting-ultra-hostels.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "salon-reporting-ultra-hostels.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "clicks-dealtime-survey-meaning.trycloudflare.com",
+      "sni": "salon-reporting-ultra-hostels.trycloudflare.com",
       "security": "tls"
     }
   ]
