@@ -1,11 +1,9 @@
 {
-  "panelUrl": "https://instructions-update-completed-dynamic.trycloudflare.com",
-  "altUrls": [
-    "https://though-then-holders-august.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-17T12:23:36.753Z",
+  "updatedAt": "2026-12-17T15:32:06.825Z",
   "source": "github-backend"
 }
