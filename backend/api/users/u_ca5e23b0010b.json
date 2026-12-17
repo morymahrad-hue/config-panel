@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@route-units-engineer-inkjet.trycloudflare.com:443?encryption=none&security=tls&sni=route-units-engineer-inkjet.trycloudflare.com&type=ws&host=route-units-engineer-inkjet.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "route-units-engineer-inkjet.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@sentences-gage-violation-joining.trycloudflare.com:443?encryption=none&security=tls&sni=sentences-gage-violation-joining.trycloudflare.com&type=ws&host=sentences-gage-violation-joining.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "sentences-gage-violation-joining.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "route-units-engineer-inkjet.trycloudflare.com",
+      "sni": "sentences-gage-violation-joining.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicm91dGUtdW5pdHMtZW5naW5lZXItaW5ramV0LnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6InJvdXRlLXVuaXRzLWVuZ2luZWVyLWlua2pldC50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6InJvdXRlLXVuaXRzLWVuZ2luZWVyLWlua2pldC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "route-units-engineer-inkjet.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoic2VudGVuY2VzLWdhZ2UtdmlvbGF0aW9uLWpvaW5pbmcudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0Ijoic2VudGVuY2VzLWdhZ2UtdmlvbGF0aW9uLWpvaW5pbmcudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJzZW50ZW5jZXMtZ2FnZS12aW9sYXRpb24tam9pbmluZy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "sentences-gage-violation-joining.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "route-units-engineer-inkjet.trycloudflare.com",
+      "sni": "sentences-gage-violation-joining.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@route-units-engineer-inkjet.trycloudflare.com:443?security=tls&sni=route-units-engineer-inkjet.trycloudflare.com&type=ws&host=route-units-engineer-inkjet.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "route-units-engineer-inkjet.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@sentences-gage-violation-joining.trycloudflare.com:443?security=tls&sni=sentences-gage-violation-joining.trycloudflare.com&type=ws&host=sentences-gage-violation-joining.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "sentences-gage-violation-joining.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "route-units-engineer-inkjet.trycloudflare.com",
+      "sni": "sentences-gage-violation-joining.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@route-units-engineer-inkjet.trycloudflare.com:443?encryption=none&security=tls&sni=route-units-engineer-inkjet.trycloudflare.com&type=httpupgrade&host=route-units-engineer-inkjet.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "route-units-engineer-inkjet.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@sentences-gage-violation-joining.trycloudflare.com:443?encryption=none&security=tls&sni=sentences-gage-violation-joining.trycloudflare.com&type=httpupgrade&host=sentences-gage-violation-joining.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "sentences-gage-violation-joining.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "route-units-engineer-inkjet.trycloudflare.com",
+      "sni": "sentences-gage-violation-joining.trycloudflare.com",
       "security": "tls"
     }
   ]
