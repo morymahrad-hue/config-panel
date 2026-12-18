@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "consistent-diagnosis-shuttle-isolated.trycloudflare.com",
-    "panelUrl": "https://consistent-diagnosis-shuttle-isolated.trycloudflare.com",
+    "publicHost": "freedom-pix-scholarships-suit.trycloudflare.com",
+    "panelUrl": "https://freedom-pix-scholarships-suit.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -470,6 +470,10 @@
     "24866972e2ff512f7b9af5350e31d76cd6680d596ecb4681": {
       "user": "admin",
       "ts": 1797627289668
+    },
+    "ac4fbb8cdae7836c1edc882b28ed0805c0748034c04f2dbf": {
+      "user": "admin",
+      "ts": 1797628174270
     }
   }
 }
