@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://life-harder-pays-facts.trycloudflare.com",
+  "panelUrl": "https://search-frankfurt-venture-inter.trycloudflare.com",
+  "altUrls": [
+    "https://intellectual-alloy-occasions-idle.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-18T09:02:23.466Z",
+  "updatedAt": "2026-12-18T11:46:02.426Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
