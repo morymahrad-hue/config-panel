@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@cayman-exhibitions-feed-baby.trycloudflare.com:443?encryption=none&security=tls&sni=cayman-exhibitions-feed-baby.trycloudflare.com&type=ws&host=cayman-exhibitions-feed-baby.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@life-harder-pays-facts.trycloudflare.com:443?encryption=none&security=tls&sni=life-harder-pays-facts.trycloudflare.com&type=ws&host=life-harder-pays-facts.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "life-harder-pays-facts.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "cayman-exhibitions-feed-baby.trycloudflare.com",
+      "sni": "life-harder-pays-facts.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiY2F5bWFuLWV4aGliaXRpb25zLWZlZWQtYmFieS50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJjYXltYW4tZXhoaWJpdGlvbnMtZmVlZC1iYWJ5LnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiY2F5bWFuLWV4aGliaXRpb25zLWZlZWQtYmFieS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoibGlmZS1oYXJkZXItcGF5cy1mYWN0cy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJsaWZlLWhhcmRlci1wYXlzLWZhY3RzLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoibGlmZS1oYXJkZXItcGF5cy1mYWN0cy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "life-harder-pays-facts.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "cayman-exhibitions-feed-baby.trycloudflare.com",
+      "sni": "life-harder-pays-facts.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@cayman-exhibitions-feed-baby.trycloudflare.com:443?security=tls&sni=cayman-exhibitions-feed-baby.trycloudflare.com&type=ws&host=cayman-exhibitions-feed-baby.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@life-harder-pays-facts.trycloudflare.com:443?security=tls&sni=life-harder-pays-facts.trycloudflare.com&type=ws&host=life-harder-pays-facts.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "life-harder-pays-facts.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "cayman-exhibitions-feed-baby.trycloudflare.com",
+      "sni": "life-harder-pays-facts.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@cayman-exhibitions-feed-baby.trycloudflare.com:443?encryption=none&security=tls&sni=cayman-exhibitions-feed-baby.trycloudflare.com&type=httpupgrade&host=cayman-exhibitions-feed-baby.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@life-harder-pays-facts.trycloudflare.com:443?encryption=none&security=tls&sni=life-harder-pays-facts.trycloudflare.com&type=httpupgrade&host=life-harder-pays-facts.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "life-harder-pays-facts.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "cayman-exhibitions-feed-baby.trycloudflare.com",
+      "sni": "life-harder-pays-facts.trycloudflare.com",
       "security": "tls"
     }
   ]

@@ -1,9 +1,9 @@
 {
-  "panelUrl": "",
+  "panelUrl": "https://life-harder-pays-facts.trycloudflare.com",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-18T06:43:42.945Z",
+  "updatedAt": "2026-12-18T09:01:56.266Z",
   "source": "github-backend"
 }
