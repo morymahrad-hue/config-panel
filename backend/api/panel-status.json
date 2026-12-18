@@ -1,9 +1,9 @@
 {
-  "panelUrl": "",
+  "panelUrl": "https://consistent-diagnosis-shuttle-isolated.trycloudflare.com",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-18T15:30:20.703Z",
+  "updatedAt": "2026-12-18T15:54:53.096Z",
   "source": "github-backend"
 }
