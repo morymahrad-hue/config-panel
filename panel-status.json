@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://consistent-diagnosis-shuttle-isolated.trycloudflare.com",
+  "panelUrl": "https://freedom-pix-scholarships-suit.trycloudflare.com",
+  "altUrls": [
+    "https://flip-sounds-band-daniel.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-18T15:54:48.294Z",
+  "updatedAt": "2026-12-18T21:09:43.894Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
