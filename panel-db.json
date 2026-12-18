@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "winners-exclusive-guidelines-nice.trycloudflare.com",
-    "panelUrl": "https://winners-exclusive-guidelines-nice.trycloudflare.com",
+    "publicHost": "maker-passive-henderson-ratings.trycloudflare.com",
+    "panelUrl": "https://maker-passive-henderson-ratings.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -446,6 +446,10 @@
     "8fed4e6020d572373073b34288f69a4cf660428ade919674": {
       "user": "admin",
       "ts": 1797542296032
+    },
+    "adf996c63ad8efff65cca22ba4c64bea6c43ade535b82c5c": {
+      "user": "admin",
+      "ts": 1797560684282
     }
   }
 }
