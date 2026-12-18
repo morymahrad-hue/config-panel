@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "maker-passive-henderson-ratings.trycloudflare.com",
-    "panelUrl": "https://maker-passive-henderson-ratings.trycloudflare.com",
+    "publicHost": "cayman-exhibitions-feed-baby.trycloudflare.com",
+    "panelUrl": "https://cayman-exhibitions-feed-baby.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -450,6 +450,10 @@
     "adf996c63ad8efff65cca22ba4c64bea6c43ade535b82c5c": {
       "user": "admin",
       "ts": 1797560684282
+    },
+    "19d27c29fb6dfa8e0e147193abd9a9f5d19d0dee4f1d880d": {
+      "user": "admin",
+      "ts": 1797573410129
     }
   }
 }
