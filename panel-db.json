@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "search-frankfurt-venture-inter.trycloudflare.com",
-    "panelUrl": "https://search-frankfurt-venture-inter.trycloudflare.com",
+    "publicHost": "consistent-diagnosis-shuttle-isolated.trycloudflare.com",
+    "panelUrl": "https://consistent-diagnosis-shuttle-isolated.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -466,6 +466,10 @@
     "d3e0c0d44a07f0cc61b33dfa1ff6ca4bada121e1cbb37870": {
       "user": "admin",
       "ts": 1797607639861
+    },
+    "4962d5aa1918d12a1f8f0bc0dd478089cf4f88da63b7d55b": {
+      "user": "admin",
+      "ts": 1797609107492
     }
   }
 }
