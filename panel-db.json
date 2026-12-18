@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "life-harder-pays-facts.trycloudflare.com",
-    "panelUrl": "https://life-harder-pays-facts.trycloudflare.com",
+    "publicHost": "search-frankfurt-venture-inter.trycloudflare.com",
+    "panelUrl": "https://search-frankfurt-venture-inter.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -458,6 +458,10 @@
     "195370c0f5ea32c7d6700e359fa1d8ce3477615d1b57ed23": {
       "user": "admin",
       "ts": 1797576042278
+    },
+    "130474ca632c48fcebe9122238073e6934205912561fb3e5": {
+      "user": "admin",
+      "ts": 1797594353139
     }
   }
 }
