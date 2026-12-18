@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@winners-exclusive-guidelines-nice.trycloudflare.com:443?encryption=none&security=tls&sni=winners-exclusive-guidelines-nice.trycloudflare.com&type=ws&host=winners-exclusive-guidelines-nice.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "winners-exclusive-guidelines-nice.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@maker-passive-henderson-ratings.trycloudflare.com:443?encryption=none&security=tls&sni=maker-passive-henderson-ratings.trycloudflare.com&type=ws&host=maker-passive-henderson-ratings.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "maker-passive-henderson-ratings.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "winners-exclusive-guidelines-nice.trycloudflare.com",
+      "sni": "maker-passive-henderson-ratings.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoid2lubmVycy1leGNsdXNpdmUtZ3VpZGVsaW5lcy1uaWNlLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6Indpbm5lcnMtZXhjbHVzaXZlLWd1aWRlbGluZXMtbmljZS50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6Indpbm5lcnMtZXhjbHVzaXZlLWd1aWRlbGluZXMtbmljZS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "winners-exclusive-guidelines-nice.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoibWFrZXItcGFzc2l2ZS1oZW5kZXJzb24tcmF0aW5ncy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJtYWtlci1wYXNzaXZlLWhlbmRlcnNvbi1yYXRpbmdzLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoibWFrZXItcGFzc2l2ZS1oZW5kZXJzb24tcmF0aW5ncy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "maker-passive-henderson-ratings.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "winners-exclusive-guidelines-nice.trycloudflare.com",
+      "sni": "maker-passive-henderson-ratings.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@winners-exclusive-guidelines-nice.trycloudflare.com:443?security=tls&sni=winners-exclusive-guidelines-nice.trycloudflare.com&type=ws&host=winners-exclusive-guidelines-nice.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "winners-exclusive-guidelines-nice.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@maker-passive-henderson-ratings.trycloudflare.com:443?security=tls&sni=maker-passive-henderson-ratings.trycloudflare.com&type=ws&host=maker-passive-henderson-ratings.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "maker-passive-henderson-ratings.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "winners-exclusive-guidelines-nice.trycloudflare.com",
+      "sni": "maker-passive-henderson-ratings.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@winners-exclusive-guidelines-nice.trycloudflare.com:443?encryption=none&security=tls&sni=winners-exclusive-guidelines-nice.trycloudflare.com&type=httpupgrade&host=winners-exclusive-guidelines-nice.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "winners-exclusive-guidelines-nice.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@maker-passive-henderson-ratings.trycloudflare.com:443?encryption=none&security=tls&sni=maker-passive-henderson-ratings.trycloudflare.com&type=httpupgrade&host=maker-passive-henderson-ratings.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "maker-passive-henderson-ratings.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "winners-exclusive-guidelines-nice.trycloudflare.com",
+      "sni": "maker-passive-henderson-ratings.trycloudflare.com",
       "security": "tls"
     }
   ]
