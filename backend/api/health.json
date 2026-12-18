@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-18T11:47:13.299Z",
-  "host": "search-frankfurt-venture-inter.trycloudflare.com",
+  "time": "2026-12-18T15:30:20.703Z",
+  "host": "127.0.0.1",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }

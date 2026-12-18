@@ -1,11 +1,9 @@
 {
-  "panelUrl": "https://search-frankfurt-venture-inter.trycloudflare.com",
-  "altUrls": [
-    "https://intellectual-alloy-occasions-idle.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-18T11:47:13.299Z",
+  "updatedAt": "2026-12-18T15:30:20.703Z",
   "source": "github-backend"
 }
