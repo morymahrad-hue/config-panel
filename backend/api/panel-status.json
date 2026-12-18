@@ -1,11 +1,9 @@
 {
-  "panelUrl": "https://cayman-exhibitions-feed-baby.trycloudflare.com",
-  "altUrls": [
-    "https://sunny-schedules-lounge-confidence.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-18T05:58:21.186Z",
+  "updatedAt": "2026-12-18T06:43:42.945Z",
   "source": "github-backend"
 }

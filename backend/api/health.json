@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-18T05:58:21.186Z",
-  "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
+  "time": "2026-12-18T06:43:42.945Z",
+  "host": "127.0.0.1",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }
