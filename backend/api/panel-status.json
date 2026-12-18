@@ -1,11 +1,11 @@
 {
-  "panelUrl": "https://maker-passive-henderson-ratings.trycloudflare.com",
+  "panelUrl": "https://cayman-exhibitions-feed-baby.trycloudflare.com",
   "altUrls": [
-    "https://approx-revelation-translate-old.trycloudflare.com"
+    "https://sunny-schedules-lounge-confidence.trycloudflare.com"
   ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-18T02:26:03.736Z",
+  "updatedAt": "2026-12-18T05:57:11.556Z",
   "source": "github-backend"
 }

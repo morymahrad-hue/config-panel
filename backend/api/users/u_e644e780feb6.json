@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@maker-passive-henderson-ratings.trycloudflare.com:443?encryption=none&security=tls&sni=maker-passive-henderson-ratings.trycloudflare.com&type=ws&host=maker-passive-henderson-ratings.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "maker-passive-henderson-ratings.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@cayman-exhibitions-feed-baby.trycloudflare.com:443?encryption=none&security=tls&sni=cayman-exhibitions-feed-baby.trycloudflare.com&type=ws&host=cayman-exhibitions-feed-baby.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "maker-passive-henderson-ratings.trycloudflare.com",
+      "sni": "cayman-exhibitions-feed-baby.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoibWFrZXItcGFzc2l2ZS1oZW5kZXJzb24tcmF0aW5ncy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJtYWtlci1wYXNzaXZlLWhlbmRlcnNvbi1yYXRpbmdzLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoibWFrZXItcGFzc2l2ZS1oZW5kZXJzb24tcmF0aW5ncy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "maker-passive-henderson-ratings.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiY2F5bWFuLWV4aGliaXRpb25zLWZlZWQtYmFieS50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJjYXltYW4tZXhoaWJpdGlvbnMtZmVlZC1iYWJ5LnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiY2F5bWFuLWV4aGliaXRpb25zLWZlZWQtYmFieS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "maker-passive-henderson-ratings.trycloudflare.com",
+      "sni": "cayman-exhibitions-feed-baby.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@maker-passive-henderson-ratings.trycloudflare.com:443?security=tls&sni=maker-passive-henderson-ratings.trycloudflare.com&type=ws&host=maker-passive-henderson-ratings.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "maker-passive-henderson-ratings.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@cayman-exhibitions-feed-baby.trycloudflare.com:443?security=tls&sni=cayman-exhibitions-feed-baby.trycloudflare.com&type=ws&host=cayman-exhibitions-feed-baby.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "maker-passive-henderson-ratings.trycloudflare.com",
+      "sni": "cayman-exhibitions-feed-baby.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@maker-passive-henderson-ratings.trycloudflare.com:443?encryption=none&security=tls&sni=maker-passive-henderson-ratings.trycloudflare.com&type=httpupgrade&host=maker-passive-henderson-ratings.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "maker-passive-henderson-ratings.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@cayman-exhibitions-feed-baby.trycloudflare.com:443?encryption=none&security=tls&sni=cayman-exhibitions-feed-baby.trycloudflare.com&type=httpupgrade&host=cayman-exhibitions-feed-baby.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "cayman-exhibitions-feed-baby.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "maker-passive-henderson-ratings.trycloudflare.com",
+      "sni": "cayman-exhibitions-feed-baby.trycloudflare.com",
       "security": "tls"
     }
   ]
