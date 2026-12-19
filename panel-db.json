@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "life-massive-jake-barcelona.trycloudflare.com",
-    "panelUrl": "https://life-massive-jake-barcelona.trycloudflare.com",
+    "publicHost": "strategy-touring-highlighted-league.trycloudflare.com",
+    "panelUrl": "https://strategy-touring-highlighted-league.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -502,6 +502,10 @@
     "718b9bbf728946ea84e334bc83f3fc2d2cc3a8c35b7e4b20": {
       "user": "admin",
       "ts": 1797710345229
+    },
+    "1d058184fd3e31e5b73161a337a54faa75f6bdf25d74dee2": {
+      "user": "admin",
+      "ts": 1797711410455
     }
   }
 }
