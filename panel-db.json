@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "margin-curves-personals-tide.trycloudflare.com",
-    "panelUrl": "https://margin-curves-personals-tide.trycloudflare.com",
+    "publicHost": "sauce-usr-infants-planned.trycloudflare.com",
+    "panelUrl": "https://sauce-usr-infants-planned.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -482,6 +482,10 @@
     "4cacdd4418b32146f57af9281c16ed901c7cc1ac2a6bcbc5": {
       "user": "admin",
       "ts": 1797659160922
+    },
+    "9dcb122139d664aef1ea3d619f0e85a060af033b3c538f01": {
+      "user": "admin",
+      "ts": 1797660777542
     }
   }
 }
