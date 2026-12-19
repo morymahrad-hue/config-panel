@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@life-massive-jake-barcelona.trycloudflare.com:443?encryption=none&security=tls&sni=life-massive-jake-barcelona.trycloudflare.com&type=ws&host=life-massive-jake-barcelona.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "life-massive-jake-barcelona.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@strategy-touring-highlighted-league.trycloudflare.com:443?encryption=none&security=tls&sni=strategy-touring-highlighted-league.trycloudflare.com&type=ws&host=strategy-touring-highlighted-league.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "strategy-touring-highlighted-league.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "life-massive-jake-barcelona.trycloudflare.com",
+      "sni": "strategy-touring-highlighted-league.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoibGlmZS1tYXNzaXZlLWpha2UtYmFyY2Vsb25hLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiYTUzZDY4MDEtNzU3Mi00MjA5LTkyODAtZjdiOTdhYWEzMTYwIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6ImxpZmUtbWFzc2l2ZS1qYWtlLWJhcmNlbG9uYS50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6ImxpZmUtbWFzc2l2ZS1qYWtlLWJhcmNlbG9uYS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "life-massive-jake-barcelona.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoic3RyYXRlZ3ktdG91cmluZy1oaWdobGlnaHRlZC1sZWFndWUudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0Ijoic3RyYXRlZ3ktdG91cmluZy1oaWdobGlnaHRlZC1sZWFndWUudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJzdHJhdGVneS10b3VyaW5nLWhpZ2hsaWdodGVkLWxlYWd1ZS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "strategy-touring-highlighted-league.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "life-massive-jake-barcelona.trycloudflare.com",
+      "sni": "strategy-touring-highlighted-league.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@life-massive-jake-barcelona.trycloudflare.com:443?security=tls&sni=life-massive-jake-barcelona.trycloudflare.com&type=ws&host=life-massive-jake-barcelona.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "life-massive-jake-barcelona.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@strategy-touring-highlighted-league.trycloudflare.com:443?security=tls&sni=strategy-touring-highlighted-league.trycloudflare.com&type=ws&host=strategy-touring-highlighted-league.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "strategy-touring-highlighted-league.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "life-massive-jake-barcelona.trycloudflare.com",
+      "sni": "strategy-touring-highlighted-league.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@life-massive-jake-barcelona.trycloudflare.com:443?encryption=none&security=tls&sni=life-massive-jake-barcelona.trycloudflare.com&type=httpupgrade&host=life-massive-jake-barcelona.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "life-massive-jake-barcelona.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@strategy-touring-highlighted-league.trycloudflare.com:443?encryption=none&security=tls&sni=strategy-touring-highlighted-league.trycloudflare.com&type=httpupgrade&host=strategy-touring-highlighted-league.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "strategy-touring-highlighted-league.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "life-massive-jake-barcelona.trycloudflare.com",
+      "sni": "strategy-touring-highlighted-league.trycloudflare.com",
       "security": "tls"
     }
   ]
