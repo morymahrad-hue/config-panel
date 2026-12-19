@@ -1,9 +1,11 @@
 {
-  "panelUrl": "https://old-department-simpson-patches.trycloudflare.com",
-  "altUrls": [],
+  "panelUrl": "https://political-bicycle-riders-combination.trycloudflare.com",
+  "altUrls": [
+    "https://competition-liver-did-dare.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-19T11:20:45.008Z",
+  "updatedAt": "2026-12-19T14:41:41.184Z",
   "source": "github-backend"
 }
