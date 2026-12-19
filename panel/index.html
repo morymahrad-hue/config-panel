@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%235b7cfa'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%2322d3ee'/%3E%3C/svg%3E">
+<title>پنل کانفیگ ساز</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b14;--panel:#0d1424;--card:#111a2e;--card2:#17233c;--line:#1f2c4a;
+  --txt:#e6edf7;--mut:#8ea0bf;--acc:#5b7cfa;--acc2:#22d3ee;
+  --ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--r:14px
+}
+html,body{height:100%}
+body{
+  font-family:'Vazirmatn',Vazirmatn,Tahoma,'Segoe UI',sans-serif;
+  background:radial-gradient(1100px 550px at 85% -10%,#13234a 0%,var(--bg) 55%);
+  background-attachment:fixed;color:var(--txt);min-height:100vh;font-size:14px
+}
+.hidden{display:none!important}
+.ltr{direction:ltr;text-align:left}
+a{color:var(--acc2);text-decoration:none}
+/* ---------- ورود ---------- */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:380px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 30px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin-bottom:8px}
+.logo-dot{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 18px rgba(91,124,250,.8)}
+.sub{color:var(--mut);font-size:12px;line-height:1.9;margin-bottom:22px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px}
+input,select,textarea{
+  width:100%;background:#0b1224;border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;color:var(--txt);font-family:inherit;font-size:14px;outline:none;transition:border .15s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:64px}
+.err{color:var(--bad);font-size:12px;margin-top:10px;min-height:16px}
+.hint{color:var(--mut);font-size:11px;margin-top:14px;line-height:1.9;background:#0b1224;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+/* ---------- دکمه‌ها ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;background:var(--card2);color:var(--txt);
+  border:1px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer;
+  font-family:inherit;font-size:13px;transition:.15s;white-space:nowrap
+}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#041224;font-weight:700;border:none}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.danger{color:var(--bad)}
+.btn.danger:hover{border-color:var(--bad)}
+.btn.sm{padding:4px 10px;font-size:12px;border-radius:8px}
+.btn.w100{width:100%;justify-content:center;padding:12px;margin-top:18px}
+/* ---------- چیدمان ---------- */
+header{
+  height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  background:rgba(13,20,36,.85);border-bottom:1px solid var(--line);position:sticky;top:0;backdrop-filter:blur(8px);z-index:50
+}
+.h-title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.h-actions{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.layout{display:flex;min-height:calc(100vh - 58px)}
+aside{
+  width:212px;flex-shrink:0;padding:16px 12px;border-left:1px solid var(--line);
+  display:flex;flex-direction:column;gap:4px
+}
+aside nav{display:flex;flex-direction:column;gap:4px}
+#nav a{
+  display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:10px;
+  color:var(--mut);cursor:pointer;font-size:13.5px;transition:.15s
+}
+#nav a:hover{color:var(--txt);background:var(--card2)}
+#nav a.active{color:#fff;background:linear-gradient(135deg,rgba(91,124,250,.25),rgba(34,211,238,.15));border:1px solid rgba(91,124,250,.4)}
+.ver{margin-top:auto;font-size:11px;color:var(--mut);text-align:center}
+main{flex:1;padding:22px;max-width:1200px}
+h2{font-size:18px;margin-bottom:4px}
+.page-sub{color:var(--mut);font-size:12.5px;margin-bottom:18px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.toolbar input{width:220px}
+.spacer{flex:1}
+/* ---------- کارت‌ها ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:13px;color:var(--mut);margin-bottom:10px;font-weight:600}
+.stat-num{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.section{margin-bottom:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:12px}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:12px;direction:ltr;text-align:left;background:#0b1224;border:1px solid var(--line);border-radius:8px;padding:8px 10px;word-break:break-all;color:#a5c0ff}
+/* ---------- جدول ---------- */
+.tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px;background:rgba(11,18,36,.6)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(91,124,250,.05)}
+/* ---------- بج ---------- */
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.badge.ok{background:rgba(52,211,153,.15);color:var(--ok)}
+.badge.bad{background:rgba(251,113,133,.15);color:var(--bad)}
+.badge.warn{background:rgba(251,191,36,.15);color:var(--warn)}
+.badge.p-vless{background:rgba(52,211,153,.15);color:var(--ok)}
+.badge.p-vmess{background:rgba(34,211,238,.15);color:var(--acc2)}
+.badge.p-trojan{background:rgba(251,191,36,.15);color:var(--warn)}
+.badge.p-ss{background:rgba(167,139,250,.15);color:#a78bfa}
+/* ---------- مودال ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(3,7,15,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:640px;max-width:100%;max-height:88vh;overflow-y:auto}
+.modal h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.modal .x{cursor:pointer;color:var(--mut);font-size:18px;background:none;border:none}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.frm .full{grid-column:1/-1}
+.actions{display:flex;gap:8px;justify-content:flex-start;margin-top:16px;flex-wrap:wrap}
+/* ---------- ساب و کانفیگ‌ها ---------- */
+.cfg-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--card2)}
+.cfg-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.qrbox{background:#fff;border-radius:10px;padding:8px;display:inline-block;margin-top:8px}
+.qrbox svg{display:block;width:180px;height:180px}
+.sub-box{margin-top:12px}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+/* ---------- توست ---------- */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;
+  background:#0b1224;border:1px solid var(--acc);color:var(--txt);
+  padding:10px 20px;border-radius:12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5);
+  animation:tin .2s
+}
+.toast.bad{border-color:var(--bad)}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+/* ---------- راهنما ---------- */
+.guide h3{margin:18px 0 8px;font-size:15px;color:var(--acc2)}
+.guide p,.guide li{line-height:2.1;font-size:13.5px;color:#c9d6ec}
+.guide ul{padding-right:20px}
+.kbd{background:#0b1224;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12px;direction:ltr;display:inline-block}
+@media(max-width:860px){
+  aside{width:64px;padding:12px 8px}
+  #nav a{justify-content:center;font-size:16px;padding:10px 6px}
+  #nav a .lbl,.ver{display:none}
+  main{padding:14px}
+  .frm{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- صفحه ورود -->
+<div id="login" class="login-wrap hidden">
+  <div class="login-card">
+    <div class="logo"><div class="logo-dot"></div>پنل کانفیگ ساز</div>
+    <div class="sub">ساخت و مدیریت کانفیگ‌های واقعی VLESS / VMess / Trojan / Shadowsocks با هسته Xray</div>
+    <label>نام کاربری</label>
+    <input id="luser" class="ltr" autocomplete="username" value="admin">
+    <label>رمز عبور</label>
+    <input id="lpass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button id="lbtn" class="btn primary w100">ورود به پنل</button>
+    <div id="lerr" class="err"></div>
+    <div class="hint" id="lhint">🔑 نام کاربری پیش‌فرض <b>admin</b> است. اگر رمز پیش‌فرض (admin1234) هنوز فعال است، همان را وارد کنید و سپس از تنظیمات عوضش کنید.</div>
+  </div>
+</div>
+
+<!-- اپ -->
+<div id="app" class="hidden">
+  <header>
+    <div class="h-title"><div class="logo-dot"></div><span id="hTitle">پنل کانفیگ ساز</span></div>
+    <div class="h-actions">
+      <span id="hUser"></span>
+      <button class="btn sm" id="logoutBtn">خروج ⎋</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside>
+      <nav id="nav">
+        <a data-v="dash" class="active">📊 <span class="lbl">داشبورد</span></a>
+        <a data-v="users">👥 <span class="lbl">کاربران</span></a>
+        <a data-v="inbounds">🧩 <span class="lbl">اینباندها</span></a>
+        <a data-v="servers">🖥 <span class="lbl">سرورها</span></a>
+        <a data-v="settings">⚙️ <span class="lbl">تنظیمات</span></a>
+        <a data-v="guide">📖 <span class="lbl">راهنما</span></a>
+      </nav>
+      <div class="ver">نسخه 1.0.0</div>
+    </aside>
+    <main id="main"></main>
+  </div>
+</div>
+
+<!-- مودال -->
+<div id="modalBg" class="modal-bg hidden"><div class="modal" id="modalBox"></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="qr.js"></script>
+<script>
+/* ================= اپ ادمین ================= */
+function rewireApiLinks(base) {
+  const b = base === undefined ? API_BASE : base;
+  document.querySelectorAll('[data-api-href]').forEach(a => { a.href = b + a.dataset.apiHref; });
+}
+document.addEventListener('DOMContentLoaded', rewireApiLinks);
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDur = sec => { sec = Number(sec) || 0; if (sec < 60) return sec + ' ثانیه'; const m = Math.floor(sec/60); if (m < 60) return m + ' دقیقه'; const h = Math.floor(m/60); if (h < 24) return h + ' ساعت ' + (m%60) + ' دقیقه'; return Math.floor(h/24) + ' روز ' + (h%24) + ' ساعت'; };
+const fmtDate = ts => ts ? new Date(ts).toLocaleDateString('fa-IR') + ' ' + new Date(ts).toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'}) : '∞';
+const protoBadge = p => '<span class="badge p-' + esc(p) + '">' + esc(p.toUpperCase()) + '</span>';
+
+/* میزبانِ فرانت می‌تواند روی GitHub Pages باشد؛ در آن حالت API_BASE آدرس بک‌اند است.
+   خالی = همان دامنه (وقتی همان سرور پنل را سرو می‌کند). */
+const API_BASE = (window.PANEL_API_BASE || '').replace(/\/+$/, '');
+
+function IS_STATIC_HOST_FN() { return location.protocol === 'https:' && /\.github\.io$/i.test(location.hostname); }
+
+/* این helperها همیشه در دسترس باشند، حتی وقتی اسکریپت کش شده قدیمی است */
+/* یک منبع بک‌اند ثابت وقتی معتبر است که هم وضعیتش درست باشد و هم
+   فهرست کاربرانش (api/gw.json) واقعاً وجود داشته باشد. بدون این بررسی،
+   نسخه‌ی ناقص/کهنه‌ی backend روی شاخه‌ی دیگر انتخاب می‌شد و داده‌ها خالی
+   می‌ماندند. */
+async function ghBackendUsable(base) {
+  try {
+    const r = await fetch(base + '/api/gw.json?x=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return false;
+    const j = await r.json();
+    return !!(j && Array.isArray(j.users));
+  } catch (e) { return false; }
+}
+
+async function resolveGithubBackend() {
+  if (GH_BACKEND) return GH_BACKEND;
+  const found = [];
+  for (const src of GH_BACKEND_SOURCES) {
+    try {
+      const r = await fetch(src + (src.includes('?') ? '&' : '?') + 'x=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (!j || (j.ok !== true && j.githubBackend !== true)) continue;
+      found.push(src.replace(/\/api\/panel-status\.json.*$/, ''));
+    } catch (e) { /* منبع بعدی */ }
+  }
+  for (const base of found) {
+    if (await ghBackendUsable(base)) {
+      GH_BACKEND = base;
+      try { localStorage.setItem('panelGhBackend', GH_BACKEND); } catch (e) {}
+      return GH_BACKEND;
+    }
+  }
+  /* اگر هیچ‌کدام کامل نبود، نسخه‌ی ذخیره‌شده در مرورگر را نگه دار */
+  try { GH_BACKEND = localStorage.getItem('panelGhBackend') || ''; } catch (e) { GH_BACKEND = ''; }
+  return GH_BACKEND;
+}
+
+/* خواندن یک فایل JSON از بک‌اند دائمی GitHub؛ اگر نبود null */
+async function ghJSON(rel) {
+  const base = await resolveGithubBackend();
+  if (!base) return null;
+  try {
+    const r = await fetch(base + rel + '?x=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+
+/* لیست کاربران از بک‌اند GitHub (پشتیبانِ مسیر /api/users زنده) */
+async function ghUsers() {
+  const gw = await ghJSON('/api/gw.json');
+  if (!gw || !Array.isArray(gw.users)) return null;
+  const out = [];
+  for (const x of gw.users) {
+    if (!x.id) continue;
+    const u = await ghJSON('/api/users/' + encodeURIComponent(x.id) + '.json');
+    if (u && u.user) out.push(u.user);
+  }
+  return out;
+}
+
+async function healthy(base) {
+  try {
+    const r = await fetch(base + '/api/health', { cache: 'no-store' });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+function showBanner(msg, kind) {
+  const old = document.getElementById('p-banner'); if (old) old.remove();
+  const el = document.createElement('div');
+  el.id = 'p-banner';
+  const bg = kind === 'bad' ? '#7f1d1d' : kind === 'ok' ? '#064e3b' : '#0f2a4a';
+  el.style.cssText = 'position:sticky;top:0;z-index:9;background:' + bg + ';color:#e6edf7;padding:10px 14px;font-size:13px;border-radius:10px;margin:8px;text-align:center;font-family:Tahoma';
+  el.textContent = msg + ' ';
+  const a = document.createElement('a');
+  a.href = 'diag.html'; a.textContent = '🩺 عیب‌یابی';
+  a.style.cssText = 'color:#22d3ee;margin-inline-start:8px;text-decoration:underline';
+  el.appendChild(a);
+  document.body.prepend(el);
+}
+
+/* لینک سابسکریپشن دائمی روی GitHub (مستقل از تونل) */
+function ghSubLink(token) {
+  return (GH_BACKEND || 'https://morymahrad-hue.github.io/config-panel/backend') + '/s/' + token + '/';
+}
+
+function bindApiBase(base) {
+  window.__panelFetch = (p, o) => fetch(base + p, o);
+  rewireApiLinks(base);
+}
+
+/* اگر بک‌اند از این شبکه بلاک باشد، همه آدرس‌های جایگزین را نشان بده */
+async function renderAltLinks() {
+  if (document.getElementById('p-alts')) return;
+  const list = [];
+  for (const src of STATUS_SOURCES) {
+    try {
+      const r = await fetch(src + (src.includes('?') ? '&' : '?') + 'x=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) continue;
+      parseStatusAll(await r.text()).forEach(u => { if (!list.includes(u)) list.push(u); });
+      if (list.length) break;
+    } catch (e) {}
+  }
+  if (!list.length) return;
+  const box = document.createElement('div');
+  box.id = 'p-alts';
+  box.style.cssText = 'margin:8px;padding:12px;border:1px solid #1f2c4a;border-radius:10px;background:#0b1224;font-size:13px;font-family:Tahoma';
+  box.innerHTML = '<div style="margin-bottom:8px;color:#8ea0bf">آدرس‌های موجود بک‌اند — هر کدام برای شبکهٔ شما باز شد، همان را استفاده کنید:</div>' +
+    list.map(u => '<div style="margin:4px 0"><a style="color:#22d3ee" target="_blank" rel="noopener" href="' + u + '/api/health">' + u + '</a></div>').join('');
+  document.body.appendChild(box);
+}
+
+function loadLoginHintSoft() {
+  const hint = $('#lhint');
+  if (hint) hint.innerHTML = '🔑 نام کاربری <b>admin</b> — برای ورود، بک‌اند پنل باید فعال باشد.';
+}
+
+/* ورود/خروج و همه درخواست‌ها خودشان تلاش می‌کنند بک‌اند تازه را پیدا کنند */
+async function ensureBase() {
+  if (window.__panelBase) return window.__panelBase;
+  const b = await discoverBase();
+  window.__panelBase = b || '';
+  if (b) bindApiBase(b);
+  return window.__panelBase;
+}
+
+const IS_STATIC_HOST = location.protocol === 'https:' && /\.github\.io$/i.test(location.hostname);
+
+(async function boot() {
+  if (!IS_STATIC_HOST) { loadLoginHint(); tryBoot(); return; }
+
+  showBanner('در حال اتصال به بک‌اند پنل…', 'info');
+  let base = await discoverBase();
+
+  // اگر آدرسی پیدا نشد، از همان دامنه (در صورت پروکسی/سرو مستقیم) امتحان کن
+  if (!base) base = location.origin;
+
+  if (await healthy(base)) {
+    window.__panelBase = base;
+    bindApiBase(base);
+    showBanner('✅ متصل به بک‌اند: ' + base.replace(/^https?:\/\//, ''), 'ok');
+    loadLoginHint(); tryBoot(); return;
+  }
+
+  window.__panelBase = base;
+  bindApiBase(base);
+  showBanner('⚠️ هیچ‌کدام از آدرس‌های بک‌اند از شبکهٔ شما پاسخ نداد (ممکن است دامنه‌ای مثل loca.lt بلاک باشد). صفحه دائمی است و هر ۳۰ ثانیه خودکار تلاش می‌کند.', 'bad');
+  renderAltLinks();
+  loadLoginHintSoft();
+  setInterval(async () => {
+    const b = await discoverBase();
+    const candidate = b || window.__panelBase;
+    if (candidate && await healthy(candidate)) {
+      window.__panelBase = candidate; bindApiBase(candidate);
+      showBanner('✅ اتصال برقرار شد؛ در حال بارگذاری…', 'ok');
+      setTimeout(() => location.reload(), 800);
+    }
+  }, 30000);
+})();
+</script>
+</body>
+</html>

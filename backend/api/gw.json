@@ -1,0 +1,20 @@
+{
+  "updatedAt": "2026-12-19T06:14:19.412Z",
+  "subPath": "/backend/s/",
+  "users": [
+    {
+      "id": "u_ca5e23b0010b",
+      "token": "6c467137620c58957cbc87a1",
+      "username": "laptop",
+      "active": true,
+      "count": 4
+    },
+    {
+      "id": "u_e644e780feb6",
+      "token": "75fcab5e76b933cd0eb62f24",
+      "username": "mahradmoradpour",
+      "active": true,
+      "count": 4
+    }
+  ]
+}

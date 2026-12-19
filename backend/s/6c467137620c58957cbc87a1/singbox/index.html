@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="ltr"><head><meta charset="utf-8"><title>پنل کانفیگ ساز singbox</title><meta name="robots" content="noindex"><style>body{margin:0;background:#0b1220;color:#dbe6ff;font:13px/1.6 ui-monospace,Consolas,monospace}pre{padding:18px;white-space:pre-wrap;word-break:break-all}</style></head><body><pre>{
+  "log": {
+    "level": "info"
+  },
+  "dns": {
+    "servers": [
+      "1.1.1.1",
+      "8.8.8.8"
+    ]
+  },
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "PROXY",
+      "outbounds": [
+        "laptop | Main VLESS",
+        "laptop | Backup VMess",
+        "laptop | Trojan WS",
+        "laptop | HTTPUpgrade VLESS"
+      ]
+    },
+    {
+      "tag": "laptop | Main VLESS",
+      "type": "vless",
+      "server": "sauce-usr-infants-planned.trycloudflare.com",
+      "server_port": 443,
+      "uuid": "b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9",
+      "tls": {
+        "enabled": true,
+        "server_name": "sauce-usr-infants-planned.trycloudflare.com",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/mainws",
+        "headers": {
+          "Host": "sauce-usr-infants-planned.trycloudflare.com"
+        }
+      }
+    },
+    {
+      "tag": "laptop | Backup VMess",
+      "type": "vmess",
+      "server": "sauce-usr-infants-planned.trycloudflare.com",
+      "server_port": 443,
+      "uuid": "6d0fcc9a-019e-4039-921c-98e054d1e5cb",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "sauce-usr-infants-planned.trycloudflare.com",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vmessws",
+        "headers": {
+          "Host": "sauce-usr-infants-planned.trycloudflare.com"
+        }
+      }
+    },
+    {
+      "tag": "laptop | Trojan WS",
+      "type": "trojan",
+      "server": "sauce-usr-infants-planned.trycloudflare.com",
+      "server_port": 443,
+      "password": "858f0b0f84fc744c",
+      "tls": {
+        "enabled": true,
+        "server_name": "sauce-usr-infants-planned.trycloudflare.com",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/trojanws",
+        "headers": {
+          "Host": "sauce-usr-infants-planned.trycloudflare.com"
+        }
+      }
+    },
+    {
+      "tag": "laptop | HTTPUpgrade VLESS",
+      "type": "vless",
+      "server": "sauce-usr-infants-planned.trycloudflare.com",
+      "server_port": 443,
+      "uuid": "164f476c-fe99-4a6e-b1cc-183804814a05",
+      "tls": {
+        "enabled": true,
+        "server_name": "sauce-usr-infants-planned.trycloudflare.com",
+        "insecure": false
+      },
+      "transport": {
+        "type": "httpupgrade",
+        "host": "sauce-usr-infants-planned.trycloudflare.com",
+        "path": "/hu"
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "final": "PROXY",
+    "auto_detect_interface": true
+  }
+}</pre></body></html>
