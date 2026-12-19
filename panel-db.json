@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "matthew-hearing-charm-recall.trycloudflare.com",
-    "panelUrl": "https://matthew-hearing-charm-recall.trycloudflare.com",
+    "publicHost": "life-massive-jake-barcelona.trycloudflare.com",
+    "panelUrl": "https://life-massive-jake-barcelona.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "3ed794555c64966344cd40bd3f8edac91366148c1862290b": {
       "user": "admin",
       "ts": 1797692385806
+    },
+    "718b9bbf728946ea84e334bc83f3fc2d2cc3a8c35b7e4b20": {
+      "user": "admin",
+      "ts": 1797710345229
     }
   }
 }
