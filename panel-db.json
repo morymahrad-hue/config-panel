@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "old-department-simpson-patches.trycloudflare.com",
-    "panelUrl": "https://old-department-simpson-patches.trycloudflare.com",
+    "publicHost": "political-bicycle-riders-combination.trycloudflare.com",
+    "panelUrl": "https://political-bicycle-riders-combination.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "18e554ccea8f0c9320fe22b325a1adc961e3f4896e36e1f1": {
       "user": "admin",
       "ts": 1797678994028
+    },
+    "7bb384caf6d50a51fc6ce049af23229c2f5fe3f25ea43f47": {
+      "user": "admin",
+      "ts": 1797691290038
     }
   }
 }
