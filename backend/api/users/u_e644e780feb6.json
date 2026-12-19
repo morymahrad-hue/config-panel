@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@sauce-usr-infants-planned.trycloudflare.com:443?encryption=none&security=tls&sni=sauce-usr-infants-planned.trycloudflare.com&type=ws&host=sauce-usr-infants-planned.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "sauce-usr-infants-planned.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@old-department-simpson-patches.trycloudflare.com:443?encryption=none&security=tls&sni=old-department-simpson-patches.trycloudflare.com&type=ws&host=old-department-simpson-patches.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "old-department-simpson-patches.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "sauce-usr-infants-planned.trycloudflare.com",
+      "sni": "old-department-simpson-patches.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoic2F1Y2UtdXNyLWluZmFudHMtcGxhbm5lZC50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJzYXVjZS11c3ItaW5mYW50cy1wbGFubmVkLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoic2F1Y2UtdXNyLWluZmFudHMtcGxhbm5lZC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "sauce-usr-infants-planned.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoib2xkLWRlcGFydG1lbnQtc2ltcHNvbi1wYXRjaGVzLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiYTUzZDY4MDEtNzU3Mi00MjA5LTkyODAtZjdiOTdhYWEzMTYwIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6Im9sZC1kZXBhcnRtZW50LXNpbXBzb24tcGF0Y2hlcy50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6Im9sZC1kZXBhcnRtZW50LXNpbXBzb24tcGF0Y2hlcy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "old-department-simpson-patches.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "sauce-usr-infants-planned.trycloudflare.com",
+      "sni": "old-department-simpson-patches.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@sauce-usr-infants-planned.trycloudflare.com:443?security=tls&sni=sauce-usr-infants-planned.trycloudflare.com&type=ws&host=sauce-usr-infants-planned.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "sauce-usr-infants-planned.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@old-department-simpson-patches.trycloudflare.com:443?security=tls&sni=old-department-simpson-patches.trycloudflare.com&type=ws&host=old-department-simpson-patches.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "old-department-simpson-patches.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "sauce-usr-infants-planned.trycloudflare.com",
+      "sni": "old-department-simpson-patches.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@sauce-usr-infants-planned.trycloudflare.com:443?encryption=none&security=tls&sni=sauce-usr-infants-planned.trycloudflare.com&type=httpupgrade&host=sauce-usr-infants-planned.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "sauce-usr-infants-planned.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@old-department-simpson-patches.trycloudflare.com:443?encryption=none&security=tls&sni=old-department-simpson-patches.trycloudflare.com&type=httpupgrade&host=old-department-simpson-patches.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "old-department-simpson-patches.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "sauce-usr-infants-planned.trycloudflare.com",
+      "sni": "old-department-simpson-patches.trycloudflare.com",
       "security": "tls"
     }
   ]
