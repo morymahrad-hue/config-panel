@@ -1,11 +1,9 @@
 {
-  "panelUrl": "https://strategy-touring-highlighted-league.trycloudflare.com",
-  "altUrls": [
-    "https://individually-limited-spa-supports.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-19T20:18:12.720Z",
+  "updatedAt": "2026-12-19T23:42:32.573Z",
   "source": "github-backend"
 }
