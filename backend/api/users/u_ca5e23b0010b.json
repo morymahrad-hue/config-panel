@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@freedom-pix-scholarships-suit.trycloudflare.com:443?encryption=none&security=tls&sni=freedom-pix-scholarships-suit.trycloudflare.com&type=ws&host=freedom-pix-scholarships-suit.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "freedom-pix-scholarships-suit.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@dod-glucose-collaboration-two.trycloudflare.com:443?encryption=none&security=tls&sni=dod-glucose-collaboration-two.trycloudflare.com&type=ws&host=dod-glucose-collaboration-two.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "dod-glucose-collaboration-two.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "freedom-pix-scholarships-suit.trycloudflare.com",
+      "sni": "dod-glucose-collaboration-two.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZnJlZWRvbS1waXgtc2Nob2xhcnNoaXBzLXN1aXQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiZnJlZWRvbS1waXgtc2Nob2xhcnNoaXBzLXN1aXQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJmcmVlZG9tLXBpeC1zY2hvbGFyc2hpcHMtc3VpdC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "freedom-pix-scholarships-suit.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZG9kLWdsdWNvc2UtY29sbGFib3JhdGlvbi10d28udHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiZG9kLWdsdWNvc2UtY29sbGFib3JhdGlvbi10d28udHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJkb2QtZ2x1Y29zZS1jb2xsYWJvcmF0aW9uLXR3by50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "dod-glucose-collaboration-two.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "freedom-pix-scholarships-suit.trycloudflare.com",
+      "sni": "dod-glucose-collaboration-two.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@freedom-pix-scholarships-suit.trycloudflare.com:443?security=tls&sni=freedom-pix-scholarships-suit.trycloudflare.com&type=ws&host=freedom-pix-scholarships-suit.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "freedom-pix-scholarships-suit.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@dod-glucose-collaboration-two.trycloudflare.com:443?security=tls&sni=dod-glucose-collaboration-two.trycloudflare.com&type=ws&host=dod-glucose-collaboration-two.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "dod-glucose-collaboration-two.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "freedom-pix-scholarships-suit.trycloudflare.com",
+      "sni": "dod-glucose-collaboration-two.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@freedom-pix-scholarships-suit.trycloudflare.com:443?encryption=none&security=tls&sni=freedom-pix-scholarships-suit.trycloudflare.com&type=httpupgrade&host=freedom-pix-scholarships-suit.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "freedom-pix-scholarships-suit.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@dod-glucose-collaboration-two.trycloudflare.com:443?encryption=none&security=tls&sni=dod-glucose-collaboration-two.trycloudflare.com&type=httpupgrade&host=dod-glucose-collaboration-two.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "dod-glucose-collaboration-two.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "freedom-pix-scholarships-suit.trycloudflare.com",
+      "sni": "dod-glucose-collaboration-two.trycloudflare.com",
       "security": "tls"
     }
   ]
