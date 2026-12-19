@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "dod-glucose-collaboration-two.trycloudflare.com",
-    "panelUrl": "https://dod-glucose-collaboration-two.trycloudflare.com",
+    "publicHost": "margin-curves-personals-tide.trycloudflare.com",
+    "panelUrl": "https://margin-curves-personals-tide.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -478,6 +478,10 @@
     "a8fcfc477b3e781fdd7909a9489a1aecd902bcc3a29f59ad": {
       "user": "admin",
       "ts": 1797646376606
+    },
+    "4cacdd4418b32146f57af9281c16ed901c7cc1ac2a6bcbc5": {
+      "user": "admin",
+      "ts": 1797659160922
     }
   }
 }
