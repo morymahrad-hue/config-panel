@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "deaf-amenities-crafts-carter.trycloudflare.com",
-    "panelUrl": "https://deaf-amenities-crafts-carter.trycloudflare.com",
+    "publicHost": "dancing-dividend-eat-sending.trycloudflare.com",
+    "panelUrl": "https://dancing-dividend-eat-sending.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -522,6 +522,10 @@
     "1d81007444d4109353d675b5ce917e8ec73f9cb975ff8ebb": {
       "user": "admin",
       "ts": 1797747889344
+    },
+    "c6bf664ae49f3dac81be74a66dc3e72aa34d3c3c997fb33c": {
+      "user": "admin",
+      "ts": 1797766135467
     }
   }
 }
