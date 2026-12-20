@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@coastal-removable-ata-acquisitions.trycloudflare.com:443?encryption=none&security=tls&sni=coastal-removable-ata-acquisitions.trycloudflare.com&type=ws&host=coastal-removable-ata-acquisitions.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "coastal-removable-ata-acquisitions.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@wings-assumption-saw-paragraph.trycloudflare.com:443?encryption=none&security=tls&sni=wings-assumption-saw-paragraph.trycloudflare.com&type=ws&host=wings-assumption-saw-paragraph.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "wings-assumption-saw-paragraph.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "coastal-removable-ata-acquisitions.trycloudflare.com",
+      "sni": "wings-assumption-saw-paragraph.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiY29hc3RhbC1yZW1vdmFibGUtYXRhLWFjcXVpc2l0aW9ucy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJjb2FzdGFsLXJlbW92YWJsZS1hdGEtYWNxdWlzaXRpb25zLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiY29hc3RhbC1yZW1vdmFibGUtYXRhLWFjcXVpc2l0aW9ucy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "coastal-removable-ata-acquisitions.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoid2luZ3MtYXNzdW1wdGlvbi1zYXctcGFyYWdyYXBoLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6IndpbmdzLWFzc3VtcHRpb24tc2F3LXBhcmFncmFwaC50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6IndpbmdzLWFzc3VtcHRpb24tc2F3LXBhcmFncmFwaC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "wings-assumption-saw-paragraph.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "coastal-removable-ata-acquisitions.trycloudflare.com",
+      "sni": "wings-assumption-saw-paragraph.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@coastal-removable-ata-acquisitions.trycloudflare.com:443?security=tls&sni=coastal-removable-ata-acquisitions.trycloudflare.com&type=ws&host=coastal-removable-ata-acquisitions.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "coastal-removable-ata-acquisitions.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@wings-assumption-saw-paragraph.trycloudflare.com:443?security=tls&sni=wings-assumption-saw-paragraph.trycloudflare.com&type=ws&host=wings-assumption-saw-paragraph.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "wings-assumption-saw-paragraph.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "coastal-removable-ata-acquisitions.trycloudflare.com",
+      "sni": "wings-assumption-saw-paragraph.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@coastal-removable-ata-acquisitions.trycloudflare.com:443?encryption=none&security=tls&sni=coastal-removable-ata-acquisitions.trycloudflare.com&type=httpupgrade&host=coastal-removable-ata-acquisitions.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "coastal-removable-ata-acquisitions.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@wings-assumption-saw-paragraph.trycloudflare.com:443?encryption=none&security=tls&sni=wings-assumption-saw-paragraph.trycloudflare.com&type=httpupgrade&host=wings-assumption-saw-paragraph.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "wings-assumption-saw-paragraph.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "coastal-removable-ata-acquisitions.trycloudflare.com",
+      "sni": "wings-assumption-saw-paragraph.trycloudflare.com",
       "security": "tls"
     }
   ]
