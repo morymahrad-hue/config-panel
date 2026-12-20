@@ -1,9 +1,11 @@
 {
-  "panelUrl": "",
-  "altUrls": [],
+  "panelUrl": "https://negotiations-von-empirical-expand.trycloudflare.com",
+  "altUrls": [
+    "https://luis-solve-billion-qualification.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-19T23:42:32.573Z",
+  "updatedAt": "2026-12-20T04:43:54.272Z",
   "source": "github-backend"
 }
