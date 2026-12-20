@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@individuals-does-controversial-lucy.trycloudflare.com:443?encryption=none&security=tls&sni=individuals-does-controversial-lucy.trycloudflare.com&type=ws&host=individuals-does-controversial-lucy.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "individuals-does-controversial-lucy.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@advisory-collectible-indie-bridal.trycloudflare.com:443?encryption=none&security=tls&sni=advisory-collectible-indie-bridal.trycloudflare.com&type=ws&host=advisory-collectible-indie-bridal.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "advisory-collectible-indie-bridal.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "individuals-does-controversial-lucy.trycloudflare.com",
+      "sni": "advisory-collectible-indie-bridal.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiaW5kaXZpZHVhbHMtZG9lcy1jb250cm92ZXJzaWFsLWx1Y3kudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiaW5kaXZpZHVhbHMtZG9lcy1jb250cm92ZXJzaWFsLWx1Y3kudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJpbmRpdmlkdWFscy1kb2VzLWNvbnRyb3ZlcnNpYWwtbHVjeS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "individuals-does-controversial-lucy.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiYWR2aXNvcnktY29sbGVjdGlibGUtaW5kaWUtYnJpZGFsLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6ImFkdmlzb3J5LWNvbGxlY3RpYmxlLWluZGllLWJyaWRhbC50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6ImFkdmlzb3J5LWNvbGxlY3RpYmxlLWluZGllLWJyaWRhbC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "advisory-collectible-indie-bridal.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "individuals-does-controversial-lucy.trycloudflare.com",
+      "sni": "advisory-collectible-indie-bridal.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@individuals-does-controversial-lucy.trycloudflare.com:443?security=tls&sni=individuals-does-controversial-lucy.trycloudflare.com&type=ws&host=individuals-does-controversial-lucy.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "individuals-does-controversial-lucy.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@advisory-collectible-indie-bridal.trycloudflare.com:443?security=tls&sni=advisory-collectible-indie-bridal.trycloudflare.com&type=ws&host=advisory-collectible-indie-bridal.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "advisory-collectible-indie-bridal.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "individuals-does-controversial-lucy.trycloudflare.com",
+      "sni": "advisory-collectible-indie-bridal.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@individuals-does-controversial-lucy.trycloudflare.com:443?encryption=none&security=tls&sni=individuals-does-controversial-lucy.trycloudflare.com&type=httpupgrade&host=individuals-does-controversial-lucy.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "individuals-does-controversial-lucy.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@advisory-collectible-indie-bridal.trycloudflare.com:443?encryption=none&security=tls&sni=advisory-collectible-indie-bridal.trycloudflare.com&type=httpupgrade&host=advisory-collectible-indie-bridal.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "advisory-collectible-indie-bridal.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "individuals-does-controversial-lucy.trycloudflare.com",
+      "sni": "advisory-collectible-indie-bridal.trycloudflare.com",
       "security": "tls"
     }
   ]
