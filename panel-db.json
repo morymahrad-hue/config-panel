@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "coastal-removable-ata-acquisitions.trycloudflare.com",
-    "panelUrl": "https://coastal-removable-ata-acquisitions.trycloudflare.com",
+    "publicHost": "wings-assumption-saw-paragraph.trycloudflare.com",
+    "panelUrl": "https://wings-assumption-saw-paragraph.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -530,6 +530,10 @@
     "f2824de882b90efc1d6bb6652e30b4b4b1d081b559c278f7": {
       "user": "admin",
       "ts": 1797778374642
+    },
+    "446140632b3933f9260c572c3f67cc980a60575bbd8885fb": {
+      "user": "admin",
+      "ts": 1797779743050
     }
   }
 }
