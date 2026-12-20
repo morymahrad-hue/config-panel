@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@deaf-amenities-crafts-carter.trycloudflare.com:443?encryption=none&security=tls&sni=deaf-amenities-crafts-carter.trycloudflare.com&type=ws&host=deaf-amenities-crafts-carter.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "deaf-amenities-crafts-carter.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@dancing-dividend-eat-sending.trycloudflare.com:443?encryption=none&security=tls&sni=dancing-dividend-eat-sending.trycloudflare.com&type=ws&host=dancing-dividend-eat-sending.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "dancing-dividend-eat-sending.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "deaf-amenities-crafts-carter.trycloudflare.com",
+      "sni": "dancing-dividend-eat-sending.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZGVhZi1hbWVuaXRpZXMtY3JhZnRzLWNhcnRlci50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJkZWFmLWFtZW5pdGllcy1jcmFmdHMtY2FydGVyLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiZGVhZi1hbWVuaXRpZXMtY3JhZnRzLWNhcnRlci50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "deaf-amenities-crafts-carter.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZGFuY2luZy1kaXZpZGVuZC1lYXQtc2VuZGluZy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJkYW5jaW5nLWRpdmlkZW5kLWVhdC1zZW5kaW5nLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiZGFuY2luZy1kaXZpZGVuZC1lYXQtc2VuZGluZy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "dancing-dividend-eat-sending.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "deaf-amenities-crafts-carter.trycloudflare.com",
+      "sni": "dancing-dividend-eat-sending.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@deaf-amenities-crafts-carter.trycloudflare.com:443?security=tls&sni=deaf-amenities-crafts-carter.trycloudflare.com&type=ws&host=deaf-amenities-crafts-carter.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "deaf-amenities-crafts-carter.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@dancing-dividend-eat-sending.trycloudflare.com:443?security=tls&sni=dancing-dividend-eat-sending.trycloudflare.com&type=ws&host=dancing-dividend-eat-sending.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "dancing-dividend-eat-sending.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "deaf-amenities-crafts-carter.trycloudflare.com",
+      "sni": "dancing-dividend-eat-sending.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@deaf-amenities-crafts-carter.trycloudflare.com:443?encryption=none&security=tls&sni=deaf-amenities-crafts-carter.trycloudflare.com&type=httpupgrade&host=deaf-amenities-crafts-carter.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "deaf-amenities-crafts-carter.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@dancing-dividend-eat-sending.trycloudflare.com:443?encryption=none&security=tls&sni=dancing-dividend-eat-sending.trycloudflare.com&type=httpupgrade&host=dancing-dividend-eat-sending.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "dancing-dividend-eat-sending.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "deaf-amenities-crafts-carter.trycloudflare.com",
+      "sni": "dancing-dividend-eat-sending.trycloudflare.com",
       "security": "tls"
     }
   ]
