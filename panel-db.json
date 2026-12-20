@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "negotiations-von-empirical-expand.trycloudflare.com",
-    "panelUrl": "https://negotiations-von-empirical-expand.trycloudflare.com",
+    "publicHost": "deaf-amenities-crafts-carter.trycloudflare.com",
+    "panelUrl": "https://deaf-amenities-crafts-carter.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -514,6 +514,10 @@
     "82f8fd6f5fe9f6d9f6ade37b81a97f4a8eed90197804f09f": {
       "user": "admin",
       "ts": 1797741822611
+    },
+    "c07b11f7c610e195b9844cc42eed4fb1c6fc8dc1867ffebf": {
+      "user": "admin",
+      "ts": 1797745262066
     }
   }
 }
