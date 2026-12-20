@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "strategy-touring-highlighted-league.trycloudflare.com",
-    "panelUrl": "https://strategy-touring-highlighted-league.trycloudflare.com",
+    "publicHost": "negotiations-von-empirical-expand.trycloudflare.com",
+    "panelUrl": "https://negotiations-von-empirical-expand.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -510,6 +510,10 @@
     "261d940eafd79bd55575f4c6f127bd5f571bc4bcee2af6a9": {
       "user": "admin",
       "ts": 1797723571838
+    },
+    "82f8fd6f5fe9f6d9f6ade37b81a97f4a8eed90197804f09f": {
+      "user": "admin",
+      "ts": 1797741822611
     }
   }
 }
