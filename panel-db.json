@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "advisory-collectible-indie-bridal.trycloudflare.com",
-    "panelUrl": "https://advisory-collectible-indie-bridal.trycloudflare.com",
+    "publicHost": "ozone-interventions-traditional-testament.trycloudflare.com",
+    "panelUrl": "https://ozone-interventions-traditional-testament.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -538,6 +538,10 @@
     "17139782aa3c450fd94959f2771fc80dc7c2a36f68016f33": {
       "user": "admin",
       "ts": 1797798005232
+    },
+    "b93e3407495a4872a835dd9f79e32cef7eedfb5c832f6bb4": {
+      "user": "admin",
+      "ts": 1797798913300
     }
   }
 }
