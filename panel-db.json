@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "looksmart-mercy-filled-luis.trycloudflare.com",
-    "panelUrl": "https://looksmart-mercy-filled-luis.trycloudflare.com",
+    "publicHost": "ensures-cardiac-parking-diagram.trycloudflare.com",
+    "panelUrl": "https://ensures-cardiac-parking-diagram.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -546,6 +546,10 @@
     "5006a5047210220f7d85dc61e8a2220c24d9d3da1d37e14d": {
       "user": "admin",
       "ts": 1797810755959
+    },
+    "3b82d2be5ff4689552879ef8039c3e57dbebb703b565e833": {
+      "user": "admin",
+      "ts": 1797828923590
     }
   }
 }
