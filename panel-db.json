@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "ext-missions-centres-qualifying.trycloudflare.com",
-    "panelUrl": "https://ext-missions-centres-qualifying.trycloudflare.com",
+    "publicHost": "infrared-guarantee-furniture-catering.trycloudflare.com",
+    "panelUrl": "https://infrared-guarantee-furniture-catering.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "32f85ce1417311085a3cb8d869aff333c771f487ff3cef72": {
       "user": "admin",
       "ts": 1797837447270
+    },
+    "aeba5bfc1782585b380db7c9e2bf44e67fe71d17c1e700a7": {
+      "user": "admin",
+      "ts": 1797855673855
     }
   }
 }
