@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "ensures-cardiac-parking-diagram.trycloudflare.com",
-    "panelUrl": "https://ensures-cardiac-parking-diagram.trycloudflare.com",
+    "publicHost": "dylan-smaller-companies-plate.trycloudflare.com",
+    "panelUrl": "https://dylan-smaller-companies-plate.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -542,6 +542,10 @@
     "3b82d2be5ff4689552879ef8039c3e57dbebb703b565e833": {
       "user": "admin",
       "ts": 1797828923590
+    },
+    "a4d1e67ea99a4602cbaa4e85557cd526af86ca739f324a4f": {
+      "user": "admin",
+      "ts": 1797834186942
     }
   }
 }
