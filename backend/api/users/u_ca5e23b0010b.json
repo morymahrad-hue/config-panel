@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@ext-missions-centres-qualifying.trycloudflare.com:443?encryption=none&security=tls&sni=ext-missions-centres-qualifying.trycloudflare.com&type=ws&host=ext-missions-centres-qualifying.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "ext-missions-centres-qualifying.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@infrared-guarantee-furniture-catering.trycloudflare.com:443?encryption=none&security=tls&sni=infrared-guarantee-furniture-catering.trycloudflare.com&type=ws&host=infrared-guarantee-furniture-catering.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "infrared-guarantee-furniture-catering.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "ext-missions-centres-qualifying.trycloudflare.com",
+      "sni": "infrared-guarantee-furniture-catering.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZXh0LW1pc3Npb25zLWNlbnRyZXMtcXVhbGlmeWluZy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJleHQtbWlzc2lvbnMtY2VudHJlcy1xdWFsaWZ5aW5nLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiZXh0LW1pc3Npb25zLWNlbnRyZXMtcXVhbGlmeWluZy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "ext-missions-centres-qualifying.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiaW5mcmFyZWQtZ3VhcmFudGVlLWZ1cm5pdHVyZS1jYXRlcmluZy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJpbmZyYXJlZC1ndWFyYW50ZWUtZnVybml0dXJlLWNhdGVyaW5nLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiaW5mcmFyZWQtZ3VhcmFudGVlLWZ1cm5pdHVyZS1jYXRlcmluZy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "infrared-guarantee-furniture-catering.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "ext-missions-centres-qualifying.trycloudflare.com",
+      "sni": "infrared-guarantee-furniture-catering.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@ext-missions-centres-qualifying.trycloudflare.com:443?security=tls&sni=ext-missions-centres-qualifying.trycloudflare.com&type=ws&host=ext-missions-centres-qualifying.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "ext-missions-centres-qualifying.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@infrared-guarantee-furniture-catering.trycloudflare.com:443?security=tls&sni=infrared-guarantee-furniture-catering.trycloudflare.com&type=ws&host=infrared-guarantee-furniture-catering.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "infrared-guarantee-furniture-catering.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "ext-missions-centres-qualifying.trycloudflare.com",
+      "sni": "infrared-guarantee-furniture-catering.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@ext-missions-centres-qualifying.trycloudflare.com:443?encryption=none&security=tls&sni=ext-missions-centres-qualifying.trycloudflare.com&type=httpupgrade&host=ext-missions-centres-qualifying.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "ext-missions-centres-qualifying.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@infrared-guarantee-furniture-catering.trycloudflare.com:443?encryption=none&security=tls&sni=infrared-guarantee-furniture-catering.trycloudflare.com&type=httpupgrade&host=infrared-guarantee-furniture-catering.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "infrared-guarantee-furniture-catering.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "ext-missions-centres-qualifying.trycloudflare.com",
+      "sni": "infrared-guarantee-furniture-catering.trycloudflare.com",
       "security": "tls"
     }
   ]
