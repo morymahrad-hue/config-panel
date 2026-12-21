@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@img-springer-colleagues-annually.trycloudflare.com:443?encryption=none&security=tls&sni=img-springer-colleagues-annually.trycloudflare.com&type=ws&host=img-springer-colleagues-annually.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "img-springer-colleagues-annually.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@hawk-lyric-studied-lenders.trycloudflare.com:443?encryption=none&security=tls&sni=hawk-lyric-studied-lenders.trycloudflare.com&type=ws&host=hawk-lyric-studied-lenders.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "hawk-lyric-studied-lenders.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "img-springer-colleagues-annually.trycloudflare.com",
+      "sni": "hawk-lyric-studied-lenders.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiaW1nLXNwcmluZ2VyLWNvbGxlYWd1ZXMtYW5udWFsbHkudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiaW1nLXNwcmluZ2VyLWNvbGxlYWd1ZXMtYW5udWFsbHkudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJpbWctc3ByaW5nZXItY29sbGVhZ3Vlcy1hbm51YWxseS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "img-springer-colleagues-annually.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiaGF3ay1seXJpYy1zdHVkaWVkLWxlbmRlcnMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiaGF3ay1seXJpYy1zdHVkaWVkLWxlbmRlcnMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJoYXdrLWx5cmljLXN0dWRpZWQtbGVuZGVycy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "hawk-lyric-studied-lenders.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "img-springer-colleagues-annually.trycloudflare.com",
+      "sni": "hawk-lyric-studied-lenders.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@img-springer-colleagues-annually.trycloudflare.com:443?security=tls&sni=img-springer-colleagues-annually.trycloudflare.com&type=ws&host=img-springer-colleagues-annually.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "img-springer-colleagues-annually.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@hawk-lyric-studied-lenders.trycloudflare.com:443?security=tls&sni=hawk-lyric-studied-lenders.trycloudflare.com&type=ws&host=hawk-lyric-studied-lenders.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "hawk-lyric-studied-lenders.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "img-springer-colleagues-annually.trycloudflare.com",
+      "sni": "hawk-lyric-studied-lenders.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@img-springer-colleagues-annually.trycloudflare.com:443?encryption=none&security=tls&sni=img-springer-colleagues-annually.trycloudflare.com&type=httpupgrade&host=img-springer-colleagues-annually.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "img-springer-colleagues-annually.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@hawk-lyric-studied-lenders.trycloudflare.com:443?encryption=none&security=tls&sni=hawk-lyric-studied-lenders.trycloudflare.com&type=httpupgrade&host=hawk-lyric-studied-lenders.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "hawk-lyric-studied-lenders.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "img-springer-colleagues-annually.trycloudflare.com",
+      "sni": "hawk-lyric-studied-lenders.trycloudflare.com",
       "security": "tls"
     }
   ]
