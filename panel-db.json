@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "continues-drove-alien-improved.trycloudflare.com",
-    "panelUrl": "https://continues-drove-alien-improved.trycloudflare.com",
+    "publicHost": "img-springer-colleagues-annually.trycloudflare.com",
+    "panelUrl": "https://img-springer-colleagues-annually.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -502,6 +502,10 @@
     "cae8b24bd5300c2ec1be80b1268ed41abdf195126f9f55d3": {
       "user": "admin",
       "ts": 1797873857799
+    },
+    "6fa9c1ea92e347f20cf649485c816d41c122aabbe810e235": {
+      "user": "admin",
+      "ts": 1797876889837
     }
   }
 }
