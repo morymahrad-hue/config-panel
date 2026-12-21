@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-21T06:23:18.283Z",
+  "time": "2026-12-21T06:24:28.441Z",
   "host": "dylan-smaller-companies-plate.trycloudflare.com",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }
