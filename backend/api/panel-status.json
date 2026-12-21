@@ -1,9 +1,11 @@
 {
-  "panelUrl": "https://continues-drove-alien-improved.trycloudflare.com",
-  "altUrls": [],
+  "panelUrl": "https://img-springer-colleagues-annually.trycloudflare.com",
+  "altUrls": [
+    "https://interested-webster-measurement-pole.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-21T17:28:29.718Z",
+  "updatedAt": "2026-12-21T18:15:00.900Z",
   "source": "github-backend"
 }
