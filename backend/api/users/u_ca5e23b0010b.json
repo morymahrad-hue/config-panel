@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@richardson-achieving-planets-thousands.trycloudflare.com:443?encryption=none&security=tls&sni=richardson-achieving-planets-thousands.trycloudflare.com&type=ws&host=richardson-achieving-planets-thousands.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "richardson-achieving-planets-thousands.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@explained-telecharger-complimentary-retail.trycloudflare.com:443?encryption=none&security=tls&sni=explained-telecharger-complimentary-retail.trycloudflare.com&type=ws&host=explained-telecharger-complimentary-retail.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "explained-telecharger-complimentary-retail.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "richardson-achieving-planets-thousands.trycloudflare.com",
+      "sni": "explained-telecharger-complimentary-retail.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicmljaGFyZHNvbi1hY2hpZXZpbmctcGxhbmV0cy10aG91c2FuZHMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoicmljaGFyZHNvbi1hY2hpZXZpbmctcGxhbmV0cy10aG91c2FuZHMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJyaWNoYXJkc29uLWFjaGlldmluZy1wbGFuZXRzLXRob3VzYW5kcy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "richardson-achieving-planets-thousands.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZXhwbGFpbmVkLXRlbGVjaGFyZ2VyLWNvbXBsaW1lbnRhcnktcmV0YWlsLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6ImV4cGxhaW5lZC10ZWxlY2hhcmdlci1jb21wbGltZW50YXJ5LXJldGFpbC50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6ImV4cGxhaW5lZC10ZWxlY2hhcmdlci1jb21wbGltZW50YXJ5LXJldGFpbC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "explained-telecharger-complimentary-retail.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "richardson-achieving-planets-thousands.trycloudflare.com",
+      "sni": "explained-telecharger-complimentary-retail.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@richardson-achieving-planets-thousands.trycloudflare.com:443?security=tls&sni=richardson-achieving-planets-thousands.trycloudflare.com&type=ws&host=richardson-achieving-planets-thousands.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "richardson-achieving-planets-thousands.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@explained-telecharger-complimentary-retail.trycloudflare.com:443?security=tls&sni=explained-telecharger-complimentary-retail.trycloudflare.com&type=ws&host=explained-telecharger-complimentary-retail.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "explained-telecharger-complimentary-retail.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "richardson-achieving-planets-thousands.trycloudflare.com",
+      "sni": "explained-telecharger-complimentary-retail.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@richardson-achieving-planets-thousands.trycloudflare.com:443?encryption=none&security=tls&sni=richardson-achieving-planets-thousands.trycloudflare.com&type=httpupgrade&host=richardson-achieving-planets-thousands.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "richardson-achieving-planets-thousands.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@explained-telecharger-complimentary-retail.trycloudflare.com:443?encryption=none&security=tls&sni=explained-telecharger-complimentary-retail.trycloudflare.com&type=httpupgrade&host=explained-telecharger-complimentary-retail.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "explained-telecharger-complimentary-retail.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "richardson-achieving-planets-thousands.trycloudflare.com",
+      "sni": "explained-telecharger-complimentary-retail.trycloudflare.com",
       "security": "tls"
     }
   ]
