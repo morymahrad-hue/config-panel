@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://minority-institutional-soldier-toolbox.z1.trycloudflare.com",
+  "panelUrl": "https://eyes-plain-normally-acknowledged.trycloudflare.com",
+  "altUrls": [
+    "https://store-boc-resolutions-mel.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-22T19:40:12.203Z",
+  "updatedAt": "2026-12-22T21:58:13.118Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
