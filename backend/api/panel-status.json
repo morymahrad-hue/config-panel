@@ -1,9 +1,9 @@
 {
-  "panelUrl": "",
+  "panelUrl": "https://bookstore-paid-gmc-broader.trycloudflare.com",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-22T02:34:26.159Z",
+  "updatedAt": "2026-12-22T03:41:46.607Z",
   "source": "github-backend"
 }
