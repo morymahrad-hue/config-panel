@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "hawk-lyric-studied-lenders.trycloudflare.com",
-    "panelUrl": "https://hawk-lyric-studied-lenders.trycloudflare.com",
+    "publicHost": "compatibility-alfred-rent-surprising.trycloudflare.com",
+    "panelUrl": "https://compatibility-alfred-rent-surprising.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -506,6 +506,10 @@
     "3f8792fd42c19ec57ae6aeabf2d2f1dc326e7471b449cfab": {
       "user": "admin",
       "ts": 1797879443129
+    },
+    "3c5bea90b3ba5fa721dce625665998b5d9b4f17bd241e985": {
+      "user": "admin",
+      "ts": 1797897633723
     }
   }
 }
