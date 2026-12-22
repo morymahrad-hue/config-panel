@@ -283,10 +283,6 @@
   ],
   "servers": [],
   "sessions": {
-    "575d7e01dcf3de0c67c2a0a20953c564b8937ba55fc4a384": {
-      "user": "admin",
-      "ts": 1797353910368
-    },
     "e662ccfdce0d9d6da1733e96f952e51548e966e3adc03f9a": {
       "user": "admin",
       "ts": 1797372442439
