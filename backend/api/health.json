@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-22T03:41:46.607Z",
-  "host": "bookstore-paid-gmc-broader.trycloudflare.com",
+  "time": "2026-12-22T07:41:36.751Z",
+  "host": "127.0.0.1",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }
