@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "richardson-achieving-planets-thousands.trycloudflare.com",
-    "panelUrl": "https://richardson-achieving-planets-thousands.trycloudflare.com",
+    "publicHost": "explained-telecharger-complimentary-retail.trycloudflare.com",
+    "panelUrl": "https://explained-telecharger-complimentary-retail.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -502,6 +502,10 @@
     "642647efb0f11735957f681e8a46a504d3cef37a86154cfe": {
       "user": "admin",
       "ts": 1797925116185
+    },
+    "e0c8b9d4d7904da5fd2199e91e59fa38fb3eaa9f26980054": {
+      "user": "admin",
+      "ts": 1797941330880
     }
   }
 }
