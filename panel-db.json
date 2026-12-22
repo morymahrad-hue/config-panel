@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "minority-institutional-soldier-toolbox.z1.trycloudflare.com",
-    "panelUrl": "https://minority-institutional-soldier-toolbox.z1.trycloudflare.com",
+    "publicHost": "eyes-plain-normally-acknowledged.trycloudflare.com",
+    "panelUrl": "https://eyes-plain-normally-acknowledged.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -506,6 +506,10 @@
     "91de458a78551d4bac03c4de8cdf79986262f350aab79de5": {
       "user": "admin",
       "ts": 1797968378144
+    },
+    "aaeb4574dc540b8bd5cfdbb4a27771bdf70ee3ff1b3b41c0": {
+      "user": "admin",
+      "ts": 1797976683324
     }
   }
 }
