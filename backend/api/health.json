@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-23T11:56:47.397Z",
-  "host": "seeker-depot-recycling-friendship.trycloudflare.com",
+  "time": "2026-12-23T16:46:54.532Z",
+  "host": "127.0.0.1",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }

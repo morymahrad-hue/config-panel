@@ -1,9 +1,9 @@
 {
-  "panelUrl": "https://seeker-depot-recycling-friendship.trycloudflare.com",
+  "panelUrl": "",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-23T11:56:47.397Z",
+  "updatedAt": "2026-12-23T16:46:54.532Z",
   "source": "github-backend"
 }
