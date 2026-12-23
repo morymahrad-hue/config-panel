@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@shoulder-killing-pike-varied.trycloudflare.com:443?encryption=none&security=tls&sni=shoulder-killing-pike-varied.trycloudflare.com&type=ws&host=shoulder-killing-pike-varied.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "shoulder-killing-pike-varied.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@secondary-dale-burn-fossil.trycloudflare.com:443?encryption=none&security=tls&sni=secondary-dale-burn-fossil.trycloudflare.com&type=ws&host=secondary-dale-burn-fossil.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "secondary-dale-burn-fossil.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "shoulder-killing-pike-varied.trycloudflare.com",
+      "sni": "secondary-dale-burn-fossil.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoic2hvdWxkZXIta2lsbGluZy1waWtlLXZhcmllZC50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJzaG91bGRlci1raWxsaW5nLXBpa2UtdmFyaWVkLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoic2hvdWxkZXIta2lsbGluZy1waWtlLXZhcmllZC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "shoulder-killing-pike-varied.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoic2Vjb25kYXJ5LWRhbGUtYnVybi1mb3NzaWwudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0Ijoic2Vjb25kYXJ5LWRhbGUtYnVybi1mb3NzaWwudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJzZWNvbmRhcnktZGFsZS1idXJuLWZvc3NpbC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "secondary-dale-burn-fossil.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "shoulder-killing-pike-varied.trycloudflare.com",
+      "sni": "secondary-dale-burn-fossil.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@shoulder-killing-pike-varied.trycloudflare.com:443?security=tls&sni=shoulder-killing-pike-varied.trycloudflare.com&type=ws&host=shoulder-killing-pike-varied.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "shoulder-killing-pike-varied.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@secondary-dale-burn-fossil.trycloudflare.com:443?security=tls&sni=secondary-dale-burn-fossil.trycloudflare.com&type=ws&host=secondary-dale-burn-fossil.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "secondary-dale-burn-fossil.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "shoulder-killing-pike-varied.trycloudflare.com",
+      "sni": "secondary-dale-burn-fossil.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@shoulder-killing-pike-varied.trycloudflare.com:443?encryption=none&security=tls&sni=shoulder-killing-pike-varied.trycloudflare.com&type=httpupgrade&host=shoulder-killing-pike-varied.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "shoulder-killing-pike-varied.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@secondary-dale-burn-fossil.trycloudflare.com:443?encryption=none&security=tls&sni=secondary-dale-burn-fossil.trycloudflare.com&type=httpupgrade&host=secondary-dale-burn-fossil.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "secondary-dale-burn-fossil.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "shoulder-killing-pike-varied.trycloudflare.com",
+      "sni": "secondary-dale-burn-fossil.trycloudflare.com",
       "security": "tls"
     }
   ]

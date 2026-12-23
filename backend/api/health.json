@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-23T07:23:31.683Z",
-  "host": "127.0.0.1",
+  "time": "2026-12-23T10:51:55.311Z",
+  "host": "secondary-dale-burn-fossil.trycloudflare.com",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }

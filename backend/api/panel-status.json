@@ -1,9 +1,9 @@
 {
-  "panelUrl": "",
+  "panelUrl": "https://secondary-dale-burn-fossil.trycloudflare.com",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-23T07:23:31.683Z",
+  "updatedAt": "2026-12-23T10:51:55.311Z",
   "source": "github-backend"
 }
