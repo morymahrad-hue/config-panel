@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-23T00:49:10.519Z",
-  "host": "shoulder-killing-pike-varied.trycloudflare.com",
+  "time": "2026-12-23T05:58:59.535Z",
+  "host": "127.0.0.1",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }

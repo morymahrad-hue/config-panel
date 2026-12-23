@@ -1,11 +1,9 @@
 {
-  "panelUrl": "https://shoulder-killing-pike-varied.trycloudflare.com",
-  "altUrls": [
-    "https://learners-winner-nursing-challenged.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-23T00:49:10.519Z",
+  "updatedAt": "2026-12-23T05:58:59.535Z",
   "source": "github-backend"
 }
