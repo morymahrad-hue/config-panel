@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@alien-top-manchester-chemical.trycloudflare.com:443?encryption=none&security=tls&sni=alien-top-manchester-chemical.trycloudflare.com&type=ws&host=alien-top-manchester-chemical.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "alien-top-manchester-chemical.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@hostels-toolbar-maritime-presidential.trycloudflare.com:443?encryption=none&security=tls&sni=hostels-toolbar-maritime-presidential.trycloudflare.com&type=ws&host=hostels-toolbar-maritime-presidential.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "hostels-toolbar-maritime-presidential.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "alien-top-manchester-chemical.trycloudflare.com",
+      "sni": "hostels-toolbar-maritime-presidential.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiYWxpZW4tdG9wLW1hbmNoZXN0ZXItY2hlbWljYWwudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiYWxpZW4tdG9wLW1hbmNoZXN0ZXItY2hlbWljYWwudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJhbGllbi10b3AtbWFuY2hlc3Rlci1jaGVtaWNhbC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "alien-top-manchester-chemical.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiaG9zdGVscy10b29sYmFyLW1hcml0aW1lLXByZXNpZGVudGlhbC50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJob3N0ZWxzLXRvb2xiYXItbWFyaXRpbWUtcHJlc2lkZW50aWFsLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiaG9zdGVscy10b29sYmFyLW1hcml0aW1lLXByZXNpZGVudGlhbC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "hostels-toolbar-maritime-presidential.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "alien-top-manchester-chemical.trycloudflare.com",
+      "sni": "hostels-toolbar-maritime-presidential.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@alien-top-manchester-chemical.trycloudflare.com:443?security=tls&sni=alien-top-manchester-chemical.trycloudflare.com&type=ws&host=alien-top-manchester-chemical.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "alien-top-manchester-chemical.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@hostels-toolbar-maritime-presidential.trycloudflare.com:443?security=tls&sni=hostels-toolbar-maritime-presidential.trycloudflare.com&type=ws&host=hostels-toolbar-maritime-presidential.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "hostels-toolbar-maritime-presidential.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "alien-top-manchester-chemical.trycloudflare.com",
+      "sni": "hostels-toolbar-maritime-presidential.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@alien-top-manchester-chemical.trycloudflare.com:443?encryption=none&security=tls&sni=alien-top-manchester-chemical.trycloudflare.com&type=httpupgrade&host=alien-top-manchester-chemical.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "alien-top-manchester-chemical.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@hostels-toolbar-maritime-presidential.trycloudflare.com:443?encryption=none&security=tls&sni=hostels-toolbar-maritime-presidential.trycloudflare.com&type=httpupgrade&host=hostels-toolbar-maritime-presidential.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "hostels-toolbar-maritime-presidential.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "alien-top-manchester-chemical.trycloudflare.com",
+      "sni": "hostels-toolbar-maritime-presidential.trycloudflare.com",
       "security": "tls"
     }
   ]
