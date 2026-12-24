@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "constraints-residential-lab-justice.trycloudflare.com",
-    "panelUrl": "https://constraints-residential-lab-justice.trycloudflare.com",
+    "publicHost": "weapon-experience-tips-livestock.trycloudflare.com",
+    "panelUrl": "https://weapon-experience-tips-livestock.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "36fed704bd01c778303556a9d2d0c6af9ca974aefdd36ba2": {
       "user": "admin",
       "ts": 1798129833766
+    },
+    "76af47e0769395379ae30b9983b25b19b666a7588b8ba171": {
+      "user": "admin",
+      "ts": 1798139808017
     }
   }
 }
