@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@prepaid-watts-robust-bedding.trycloudflare.com:443?encryption=none&security=tls&sni=prepaid-watts-robust-bedding.trycloudflare.com&type=ws&host=prepaid-watts-robust-bedding.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "prepaid-watts-robust-bedding.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@constraints-residential-lab-justice.trycloudflare.com:443?encryption=none&security=tls&sni=constraints-residential-lab-justice.trycloudflare.com&type=ws&host=constraints-residential-lab-justice.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "constraints-residential-lab-justice.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "prepaid-watts-robust-bedding.trycloudflare.com",
+      "sni": "constraints-residential-lab-justice.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicHJlcGFpZC13YXR0cy1yb2J1c3QtYmVkZGluZy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJwcmVwYWlkLXdhdHRzLXJvYnVzdC1iZWRkaW5nLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoicHJlcGFpZC13YXR0cy1yb2J1c3QtYmVkZGluZy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "prepaid-watts-robust-bedding.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiY29uc3RyYWludHMtcmVzaWRlbnRpYWwtbGFiLWp1c3RpY2UudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiY29uc3RyYWludHMtcmVzaWRlbnRpYWwtbGFiLWp1c3RpY2UudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJjb25zdHJhaW50cy1yZXNpZGVudGlhbC1sYWItanVzdGljZS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "constraints-residential-lab-justice.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "prepaid-watts-robust-bedding.trycloudflare.com",
+      "sni": "constraints-residential-lab-justice.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@prepaid-watts-robust-bedding.trycloudflare.com:443?security=tls&sni=prepaid-watts-robust-bedding.trycloudflare.com&type=ws&host=prepaid-watts-robust-bedding.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "prepaid-watts-robust-bedding.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@constraints-residential-lab-justice.trycloudflare.com:443?security=tls&sni=constraints-residential-lab-justice.trycloudflare.com&type=ws&host=constraints-residential-lab-justice.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "constraints-residential-lab-justice.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "prepaid-watts-robust-bedding.trycloudflare.com",
+      "sni": "constraints-residential-lab-justice.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@prepaid-watts-robust-bedding.trycloudflare.com:443?encryption=none&security=tls&sni=prepaid-watts-robust-bedding.trycloudflare.com&type=httpupgrade&host=prepaid-watts-robust-bedding.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "prepaid-watts-robust-bedding.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@constraints-residential-lab-justice.trycloudflare.com:443?encryption=none&security=tls&sni=constraints-residential-lab-justice.trycloudflare.com&type=httpupgrade&host=constraints-residential-lab-justice.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "constraints-residential-lab-justice.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "prepaid-watts-robust-bedding.trycloudflare.com",
+      "sni": "constraints-residential-lab-justice.trycloudflare.com",
       "security": "tls"
     }
   ]
