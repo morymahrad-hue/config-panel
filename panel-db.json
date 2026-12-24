@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "useful-wars-spring-must.trycloudflare.com",
-    "panelUrl": "https://useful-wars-spring-must.trycloudflare.com",
+    "publicHost": "alien-top-manchester-chemical.trycloudflare.com",
+    "panelUrl": "https://alien-top-manchester-chemical.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -502,6 +502,10 @@
     "a760ae2910c9578266acc00242583b936e26d3f0f7189d42": {
       "user": "admin",
       "ts": 1798063032994
+    },
+    "67df7763477092df269c89e28361d7cc8b6d5be4bd5c6fa8": {
+      "user": "admin",
+      "ts": 1798073574596
     }
   }
 }
