@@ -1,9 +1,11 @@
 {
-  "panelUrl": "https://constraints-residential-lab-justice.trycloudflare.com",
-  "altUrls": [],
+  "panelUrl": "https://weapon-experience-tips-livestock.trycloudflare.com",
+  "altUrls": [
+    "https://frankfurt-audience-fighters-forming.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-24T16:34:45.131Z",
+  "updatedAt": "2026-12-24T19:17:04.264Z",
   "source": "github-backend"
 }
