@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "prepaid-watts-robust-bedding.trycloudflare.com",
-    "panelUrl": "https://prepaid-watts-robust-bedding.trycloudflare.com",
+    "publicHost": "constraints-residential-lab-justice.trycloudflare.com",
+    "panelUrl": "https://constraints-residential-lab-justice.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "16523b52192500b7b84ee93f16d12caf07b301a8746db036": {
       "user": "admin",
       "ts": 1798113496157
+    },
+    "36fed704bd01c778303556a9d2d0c6af9ca974aefdd36ba2": {
+      "user": "admin",
+      "ts": 1798129833766
     }
   }
 }
