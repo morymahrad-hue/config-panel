@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "packaging-match-britannica-mechanics.trycloudflare.com",
-    "panelUrl": "https://packaging-match-britannica-mechanics.trycloudflare.com",
+    "publicHost": "dvd-exclusion-louise-offerings.trycloudflare.com",
+    "panelUrl": "https://dvd-exclusion-louise-offerings.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "f8f83d0d5a4b2778aa1af2e653bb26e7248e9c42e4f4034f": {
       "user": "admin",
       "ts": 1798225378627
+    },
+    "b55f12b23d66f9d1810f1cfdc71b4d1b292f1b6c89f1d0a0": {
+      "user": "admin",
+      "ts": 1798236172915
     }
   }
 }
