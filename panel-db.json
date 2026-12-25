@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "exit-msg-plan-pan.trycloudflare.com",
-    "panelUrl": "https://exit-msg-plan-pan.trycloudflare.com",
+    "publicHost": "mambo-font-hospital-brings.trycloudflare.com",
+    "panelUrl": "https://mambo-font-hospital-brings.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -283,10 +283,6 @@
   ],
   "servers": [],
   "sessions": {
-    "130474ca632c48fcebe9122238073e6934205912561fb3e5": {
-      "user": "admin",
-      "ts": 1797594353139
-    },
     "d3e0c0d44a07f0cc61b33dfa1ff6ca4bada121e1cbb37870": {
       "user": "admin",
       "ts": 1797607639861
@@ -498,6 +494,10 @@
     "2e58e832d13277ac836839aa80cbe3f42edfcb1b828d3e9d": {
       "user": "admin",
       "ts": 1798184473865
+    },
+    "6a9d6c43c02fe1ca1e06744affd0de118f51d2de08395c54": {
+      "user": "admin",
+      "ts": 1798199377995
     }
   }
 }
