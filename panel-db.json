@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "theaters-biotechnology-investors-addition.trycloudflare.com",
-    "panelUrl": "https://theaters-biotechnology-investors-addition.trycloudflare.com",
+    "publicHost": "exit-msg-plan-pan.trycloudflare.com",
+    "panelUrl": "https://exit-msg-plan-pan.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "b16abf5431061d319150719cb94d64c06505f5bd4a8f24b4": {
       "user": "admin",
       "ts": 1798177930538
+    },
+    "2e58e832d13277ac836839aa80cbe3f42edfcb1b828d3e9d": {
+      "user": "admin",
+      "ts": 1798184473865
     }
   }
 }
