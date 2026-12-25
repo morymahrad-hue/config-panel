@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@assessed-demographic-church-selling.trycloudflare.com:443?encryption=none&security=tls&sni=assessed-demographic-church-selling.trycloudflare.com&type=ws&host=assessed-demographic-church-selling.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "assessed-demographic-church-selling.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@packaging-match-britannica-mechanics.trycloudflare.com:443?encryption=none&security=tls&sni=packaging-match-britannica-mechanics.trycloudflare.com&type=ws&host=packaging-match-britannica-mechanics.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "packaging-match-britannica-mechanics.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "assessed-demographic-church-selling.trycloudflare.com",
+      "sni": "packaging-match-britannica-mechanics.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiYXNzZXNzZWQtZGVtb2dyYXBoaWMtY2h1cmNoLXNlbGxpbmcudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiYXNzZXNzZWQtZGVtb2dyYXBoaWMtY2h1cmNoLXNlbGxpbmcudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJhc3Nlc3NlZC1kZW1vZ3JhcGhpYy1jaHVyY2gtc2VsbGluZy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "assessed-demographic-church-selling.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicGFja2FnaW5nLW1hdGNoLWJyaXRhbm5pY2EtbWVjaGFuaWNzLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6InBhY2thZ2luZy1tYXRjaC1icml0YW5uaWNhLW1lY2hhbmljcy50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6InBhY2thZ2luZy1tYXRjaC1icml0YW5uaWNhLW1lY2hhbmljcy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "packaging-match-britannica-mechanics.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "assessed-demographic-church-selling.trycloudflare.com",
+      "sni": "packaging-match-britannica-mechanics.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@assessed-demographic-church-selling.trycloudflare.com:443?security=tls&sni=assessed-demographic-church-selling.trycloudflare.com&type=ws&host=assessed-demographic-church-selling.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "assessed-demographic-church-selling.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@packaging-match-britannica-mechanics.trycloudflare.com:443?security=tls&sni=packaging-match-britannica-mechanics.trycloudflare.com&type=ws&host=packaging-match-britannica-mechanics.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "packaging-match-britannica-mechanics.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "assessed-demographic-church-selling.trycloudflare.com",
+      "sni": "packaging-match-britannica-mechanics.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@assessed-demographic-church-selling.trycloudflare.com:443?encryption=none&security=tls&sni=assessed-demographic-church-selling.trycloudflare.com&type=httpupgrade&host=assessed-demographic-church-selling.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "assessed-demographic-church-selling.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@packaging-match-britannica-mechanics.trycloudflare.com:443?encryption=none&security=tls&sni=packaging-match-britannica-mechanics.trycloudflare.com&type=httpupgrade&host=packaging-match-britannica-mechanics.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "packaging-match-britannica-mechanics.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "assessed-demographic-church-selling.trycloudflare.com",
+      "sni": "packaging-match-britannica-mechanics.trycloudflare.com",
       "security": "tls"
     }
   ]
