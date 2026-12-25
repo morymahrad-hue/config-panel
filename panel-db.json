@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "explicit-soonest-dear-linux.trycloudflare.com",
-    "panelUrl": "https://explicit-soonest-dear-linux.trycloudflare.com",
+    "publicHost": "act-favors-keyword-allows.trycloudflare.com",
+    "panelUrl": "https://act-favors-keyword-allows.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "7851dadfa1d171630366d2babdc2ec4a1b45981a5b49f40b": {
       "user": "admin",
       "ts": 1798149595702
+    },
+    "2f869716ef1cd60678974dc874ed1fe5aa3cde62e26bfc55": {
+      "user": "admin",
+      "ts": 1798159731148
     }
   }
 }
