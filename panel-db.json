@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "assessed-demographic-church-selling.trycloudflare.com",
-    "panelUrl": "https://assessed-demographic-church-selling.trycloudflare.com",
+    "publicHost": "packaging-match-britannica-mechanics.trycloudflare.com",
+    "panelUrl": "https://packaging-match-britannica-mechanics.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "bff89143dea48b2796d5a61e3dd475894157c97f0c85f80b": {
       "user": "admin",
       "ts": 1798216560580
+    },
+    "f8f83d0d5a4b2778aa1af2e653bb26e7248e9c42e4f4034f": {
+      "user": "admin",
+      "ts": 1798225378627
     }
   }
 }
