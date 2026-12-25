@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@mambo-font-hospital-brings.trycloudflare.com:443?encryption=none&security=tls&sni=mambo-font-hospital-brings.trycloudflare.com&type=ws&host=mambo-font-hospital-brings.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "mambo-font-hospital-brings.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@assessed-demographic-church-selling.trycloudflare.com:443?encryption=none&security=tls&sni=assessed-demographic-church-selling.trycloudflare.com&type=ws&host=assessed-demographic-church-selling.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "assessed-demographic-church-selling.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "mambo-font-hospital-brings.trycloudflare.com",
+      "sni": "assessed-demographic-church-selling.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoibWFtYm8tZm9udC1ob3NwaXRhbC1icmluZ3MudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoibWFtYm8tZm9udC1ob3NwaXRhbC1icmluZ3MudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJtYW1iby1mb250LWhvc3BpdGFsLWJyaW5ncy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "mambo-font-hospital-brings.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiYXNzZXNzZWQtZGVtb2dyYXBoaWMtY2h1cmNoLXNlbGxpbmcudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiYXNzZXNzZWQtZGVtb2dyYXBoaWMtY2h1cmNoLXNlbGxpbmcudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJhc3Nlc3NlZC1kZW1vZ3JhcGhpYy1jaHVyY2gtc2VsbGluZy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "assessed-demographic-church-selling.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "mambo-font-hospital-brings.trycloudflare.com",
+      "sni": "assessed-demographic-church-selling.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@mambo-font-hospital-brings.trycloudflare.com:443?security=tls&sni=mambo-font-hospital-brings.trycloudflare.com&type=ws&host=mambo-font-hospital-brings.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "mambo-font-hospital-brings.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@assessed-demographic-church-selling.trycloudflare.com:443?security=tls&sni=assessed-demographic-church-selling.trycloudflare.com&type=ws&host=assessed-demographic-church-selling.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "assessed-demographic-church-selling.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "mambo-font-hospital-brings.trycloudflare.com",
+      "sni": "assessed-demographic-church-selling.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@mambo-font-hospital-brings.trycloudflare.com:443?encryption=none&security=tls&sni=mambo-font-hospital-brings.trycloudflare.com&type=httpupgrade&host=mambo-font-hospital-brings.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "mambo-font-hospital-brings.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@assessed-demographic-church-selling.trycloudflare.com:443?encryption=none&security=tls&sni=assessed-demographic-church-selling.trycloudflare.com&type=httpupgrade&host=assessed-demographic-church-selling.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "assessed-demographic-church-selling.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "mambo-font-hospital-brings.trycloudflare.com",
+      "sni": "assessed-demographic-church-selling.trycloudflare.com",
       "security": "tls"
     }
   ]
