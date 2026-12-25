@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@explicit-soonest-dear-linux.trycloudflare.com:443?encryption=none&security=tls&sni=explicit-soonest-dear-linux.trycloudflare.com&type=ws&host=explicit-soonest-dear-linux.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "explicit-soonest-dear-linux.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@act-favors-keyword-allows.trycloudflare.com:443?encryption=none&security=tls&sni=act-favors-keyword-allows.trycloudflare.com&type=ws&host=act-favors-keyword-allows.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "act-favors-keyword-allows.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "explicit-soonest-dear-linux.trycloudflare.com",
+      "sni": "act-favors-keyword-allows.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZXhwbGljaXQtc29vbmVzdC1kZWFyLWxpbnV4LnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6ImV4cGxpY2l0LXNvb25lc3QtZGVhci1saW51eC50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6ImV4cGxpY2l0LXNvb25lc3QtZGVhci1saW51eC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "explicit-soonest-dear-linux.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiYWN0LWZhdm9ycy1rZXl3b3JkLWFsbG93cy50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6IjZkMGZjYzlhLTAxOWUtNDAzOS05MjFjLTk4ZTA1NGQxZTVjYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJhY3QtZmF2b3JzLWtleXdvcmQtYWxsb3dzLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiYWN0LWZhdm9ycy1rZXl3b3JkLWFsbG93cy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "act-favors-keyword-allows.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "explicit-soonest-dear-linux.trycloudflare.com",
+      "sni": "act-favors-keyword-allows.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@explicit-soonest-dear-linux.trycloudflare.com:443?security=tls&sni=explicit-soonest-dear-linux.trycloudflare.com&type=ws&host=explicit-soonest-dear-linux.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "explicit-soonest-dear-linux.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@act-favors-keyword-allows.trycloudflare.com:443?security=tls&sni=act-favors-keyword-allows.trycloudflare.com&type=ws&host=act-favors-keyword-allows.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "act-favors-keyword-allows.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "explicit-soonest-dear-linux.trycloudflare.com",
+      "sni": "act-favors-keyword-allows.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@explicit-soonest-dear-linux.trycloudflare.com:443?encryption=none&security=tls&sni=explicit-soonest-dear-linux.trycloudflare.com&type=httpupgrade&host=explicit-soonest-dear-linux.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "explicit-soonest-dear-linux.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@act-favors-keyword-allows.trycloudflare.com:443?encryption=none&security=tls&sni=act-favors-keyword-allows.trycloudflare.com&type=httpupgrade&host=act-favors-keyword-allows.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "act-favors-keyword-allows.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "explicit-soonest-dear-linux.trycloudflare.com",
+      "sni": "act-favors-keyword-allows.trycloudflare.com",
       "security": "tls"
     }
   ]
