@@ -1,11 +1,9 @@
 {
-  "panelUrl": "https://law-toolkit-clinical-nerve.trycloudflare.com",
-  "altUrls": [
-    "https://industry-alert-respected-wendy.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-26T07:19:00.780Z",
+  "updatedAt": "2026-12-26T12:28:23.172Z",
   "source": "github-backend"
 }

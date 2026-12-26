@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2026-12-26T07:19:00.780Z",
-  "host": "law-toolkit-clinical-nerve.trycloudflare.com",
+  "time": "2026-12-26T12:28:23.172Z",
+  "host": "127.0.0.1",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }
