@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "law-toolkit-clinical-nerve.trycloudflare.com",
-    "panelUrl": "https://law-toolkit-clinical-nerve.trycloudflare.com",
+    "publicHost": "queensland-galleries-watches-subscriber.trycloudflare.com",
+    "panelUrl": "https://queensland-galleries-watches-subscriber.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "d08dbe7afd6b9706770b125914f5e56e85e3414d455d1436": {
       "user": "admin",
       "ts": 1798287922551
+    },
+    "be0ded9d2cf5f6b54b0b88e44887cbc84de67d23f34dbdba": {
+      "user": "admin",
+      "ts": 1798298327378
     }
   }
 }
