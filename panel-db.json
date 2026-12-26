@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "licensed-museum-test-court.trycloudflare.com",
-    "panelUrl": "https://licensed-museum-test-court.trycloudflare.com",
+    "publicHost": "stadium-des-dem-yrs.trycloudflare.com",
+    "panelUrl": "https://stadium-des-dem-yrs.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "512a7af58da1fb0be7494c24daddc17301fb588573548d65": {
       "user": "admin",
       "ts": 1798263689675
+    },
+    "ba1dd9d51df6beb8c1eebe9b9a5843136a52ebeb1ba94332": {
+      "user": "admin",
+      "ts": 1798267366582
     }
   }
 }
