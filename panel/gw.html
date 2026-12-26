@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دروازه سابسکریپشن</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b14;color:#e6edf7;font-family:Tahoma,sans-serif;padding:24px}
+.b{max-width:620px;background:#111a2e;border:1px solid #1f2c4a;border-radius:16px;padding:26px;text-align:center}
+h1{font-size:18px;margin:0 0 10px}p{color:#8ea0bf;font-size:13px;line-height:2;margin:0 0 8px}
+a{color:#22d3ee}.ok{color:#34d399}.bad{color:#fb7185}code{direction:ltr;background:#0b1224;padding:3px 7px;border-radius:6px;font-size:12px;color:#a5c0ff}</style>
+</head><body><div class="b">
+<h1>🔗 دروازه سابسکریپشن</h1>
+<p id="st">در حال بررسی وضعیت…</p>
+<div id="links" style="margin-top:14px"></div>
+</div>
+<script>
+/* این صفحه روی دامنه دائمی (GitHub Pages) است. لینک سابسکریپشن شما همیشه همین‌جاست:
+     <this>/gw.html#<token>
+   و این صفحه هر بار شما را به آدرس سالم تونل می‌فرستد. پس لینک شما هرگز عوض نمی‌شود. */
+const REPO='morymahrad-hue/config-panel';
+const GH_BACKEND='https://morymahrad-hue.github.io/config-panel/backend';
+const SOURCES=[
+  'panel-status.json','/config-panel/panel-status.json',
+  'https://api.github.com/repos/'+REPO+'/contents/panel-status.json?ref=main',
+  'https://raw.githubusercontent.com/'+REPO+'/main/panel-status.json'
+];
+const token=decodeURIComponent((location.hash||'').replace(/^#/,'')).trim();
+const $=id=>document.getElementById(id);
+
+async function urls(){
+  for(const s of SOURCES){
+    try{
+      const r=await fetch(s+(s.includes('?')?'&':'?')+'x='+Date.now(),{cache:'no-store'});
+      if(!r.ok)continue;
+      const j=await r.json();
+      const list=[j.panelUrl,...(j.altUrls||[])].filter(Boolean);
+      if(list.length)return list;
+    }catch(e){}
+  }
+  return [];
+}
+async function alive(u){
+  try{const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);
+    const r=await fetch(u+'/api/health',{signal:c.signal,cache:'no-store'});clearTimeout(t);return r.ok;}catch(e){return false;}
+}
+(async()=>{
+  if(!token){$('st').innerHTML='<span class="bad">توکن سابسکریپشن در لینک نیست</span><br><small>قالب صحیح: <code>gw.html#TOKEN</code></small>';return;}
+  $('st').textContent='در حال یافتن مسیر سالم…';
+  const list=await urls();
+  if(!list.length){$('st').innerHTML='<span class="bad">وضعیت در دسترس نیست</span>';return;}
+  // بک‌اند دائمی GitHub همیشه اولین گزینه است (به هیچ تونلی وابسته نیست)
+  const gh=GH_BACKEND+'/s/'+token+'/';
+  const ghRow=document.createElement('div');
+  ghRow.style.margin='8px 0';
+  ghRow.innerHTML='<span class="ok">✓ دائمی</span> · <a href="'+gh+'">'+gh.replace(/^https?:\/\//,'')+'</a>';
+  $('links').appendChild(ghRow);
+  for(const base of list){
+    const ok=await alive(base);
+    const a=base.replace(/\/+$/,'')+'/s/'+token+'/';
+    const row=document.createElement('div');
+    row.style.margin='8px 0';
+    row.innerHTML='<span class="'+(ok?'ok':'bad')+'">'+(ok?'✓ سالم':'✗ در دسترس نیست')+'</span> · '+
+      '<a href="'+a+'">'+a.replace(/^https?:\/\//,'')+'</a>';
+    $('links').appendChild(row);
+    if(ok){ $('st').innerHTML='<span class="ok">✅ در حال انتقال به مسیر سالم…</span>'; location.replace(a); return; }
+  }
+  $('st').innerHTML='<span class="bad">هیچ مسیری از شبکه شما پاسخ نداد — خودکار تلاش می‌کند…</span>';
+  setTimeout(()=>location.reload(),15000);
+})();
+</script></body></html>

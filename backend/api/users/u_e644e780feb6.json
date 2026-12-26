@@ -1,0 +1,66 @@
+{
+  "user": {
+    "id": "u_e644e780feb6",
+    "username": "mahradmoradpour",
+    "active": true,
+    "expiresAt": null,
+    "trafficGB": 0,
+    "note": ""
+  },
+  "sub": {
+    "base64": "https://morymahrad-hue.github.io/config-panel/backend/s/75fcab5e76b933cd0eb62f24/",
+    "clash": "https://morymahrad-hue.github.io/config-panel/backend/s/75fcab5e76b933cd0eb62f24/clash/",
+    "singbox": "https://morymahrad-hue.github.io/config-panel/backend/s/75fcab5e76b933cd0eb62f24/singbox/",
+    "links": "https://morymahrad-hue.github.io/config-panel/backend/s/75fcab5e76b933cd0eb62f24/links/"
+  },
+  "configs": [
+    {
+      "inboundId": "ib_262139e1692d",
+      "name": "Main VLESS",
+      "protocol": "vless",
+      "remark": "mahradmoradpour | Main VLESS",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@law-toolkit-clinical-nerve.trycloudflare.com:443?encryption=none&security=tls&sni=law-toolkit-clinical-nerve.trycloudflare.com&type=ws&host=law-toolkit-clinical-nerve.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "law-toolkit-clinical-nerve.trycloudflare.com",
+      "port": 443,
+      "path": "/mainws",
+      "sni": "law-toolkit-clinical-nerve.trycloudflare.com",
+      "security": "tls"
+    },
+    {
+      "inboundId": "ib_c8930d34684a",
+      "name": "Backup VMess",
+      "protocol": "vmess",
+      "remark": "mahradmoradpour | Backup VMess",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoibGF3LXRvb2xraXQtY2xpbmljYWwtbmVydmUudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoibGF3LXRvb2xraXQtY2xpbmljYWwtbmVydmUudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJsYXctdG9vbGtpdC1jbGluaWNhbC1uZXJ2ZS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "law-toolkit-clinical-nerve.trycloudflare.com",
+      "port": 443,
+      "path": "/vmessws",
+      "sni": "law-toolkit-clinical-nerve.trycloudflare.com",
+      "security": "tls"
+    },
+    {
+      "inboundId": "ib_96ab6b6b7b2c",
+      "name": "Trojan WS",
+      "protocol": "trojan",
+      "remark": "mahradmoradpour | Trojan WS",
+      "link": "trojan://1e9e094f1136138f@law-toolkit-clinical-nerve.trycloudflare.com:443?security=tls&sni=law-toolkit-clinical-nerve.trycloudflare.com&type=ws&host=law-toolkit-clinical-nerve.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "law-toolkit-clinical-nerve.trycloudflare.com",
+      "port": 443,
+      "path": "/trojanws",
+      "sni": "law-toolkit-clinical-nerve.trycloudflare.com",
+      "security": "tls"
+    },
+    {
+      "inboundId": "ib_4d1bf0bbc6a6",
+      "name": "HTTPUpgrade VLESS",
+      "protocol": "vless",
+      "remark": "mahradmoradpour | HTTPUpgrade VLESS",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@law-toolkit-clinical-nerve.trycloudflare.com:443?encryption=none&security=tls&sni=law-toolkit-clinical-nerve.trycloudflare.com&type=httpupgrade&host=law-toolkit-clinical-nerve.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "law-toolkit-clinical-nerve.trycloudflare.com",
+      "port": 443,
+      "path": "/hu",
+      "sni": "law-toolkit-clinical-nerve.trycloudflare.com",
+      "security": "tls"
+    }
+  ]
+}
