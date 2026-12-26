@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "somerset-memorabilia-signal-similar.trycloudflare.com",
-    "panelUrl": "https://somerset-memorabilia-signal-similar.trycloudflare.com",
+    "publicHost": "typically-responding-drama-benefit.trycloudflare.com",
+    "panelUrl": "https://typically-responding-drama-benefit.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "fe8588ec9c198b3f6e1bc399018aefa00ab6ec360d41df79": {
       "user": "admin",
       "ts": 1798317301371
+    },
+    "8385c61f5719024c3667fa5197c66b2a6d0610b6fc1bd8e4": {
+      "user": "admin",
+      "ts": 1798318450145
     }
   }
 }
