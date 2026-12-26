@@ -1,9 +1,11 @@
 {
-  "panelUrl": "",
-  "altUrls": [],
+  "panelUrl": "https://queensland-galleries-watches-subscriber.trycloudflare.com",
+  "altUrls": [
+    "https://publishers-transportation-kurt-science.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-26T12:28:23.172Z",
+  "updatedAt": "2026-12-26T15:19:03.758Z",
   "source": "github-backend"
 }
