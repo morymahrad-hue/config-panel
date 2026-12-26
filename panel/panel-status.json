@@ -1,10 +1,8 @@
 {
-  "panelUrl": "https://somerset-memorabilia-signal-similar.trycloudflare.com",
-  "altUrls": [
-    "https://porter-reconstruction-ski-crawford.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-26T15:44:17.181Z",
+  "updatedAt": "2026-12-26T20:38:02.007Z",
   "source": "github-backend"
 }
