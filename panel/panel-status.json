@@ -1,8 +1,10 @@
 {
-  "panelUrl": "",
-  "altUrls": [],
+  "panelUrl": "https://typically-responding-drama-benefit.trycloudflare.com",
+  "altUrls": [
+    "https://lined-diet-indie-dairy.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-26T20:38:02.007Z",
+  "updatedAt": "2026-12-26T20:54:26.351Z",
   "source": "github-backend"
 }
