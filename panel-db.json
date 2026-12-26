@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "stadium-des-dem-yrs.trycloudflare.com",
-    "panelUrl": "https://stadium-des-dem-yrs.trycloudflare.com",
+    "publicHost": "law-toolkit-clinical-nerve.trycloudflare.com",
+    "panelUrl": "https://law-toolkit-clinical-nerve.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "ba1dd9d51df6beb8c1eebe9b9a5843136a52ebeb1ba94332": {
       "user": "admin",
       "ts": 1798267366582
+    },
+    "00395c167aa743a9da66cdcecc6abb8c37496c6c9d507e66": {
+      "user": "admin",
+      "ts": 1798269460614
     }
   }
 }
