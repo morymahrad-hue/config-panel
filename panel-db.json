@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "dvd-exclusion-louise-offerings.trycloudflare.com",
-    "panelUrl": "https://dvd-exclusion-louise-offerings.trycloudflare.com",
+    "publicHost": "tony-data-defensive-partnership.trycloudflare.com",
+    "panelUrl": "https://tony-data-defensive-partnership.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "b55f12b23d66f9d1810f1cfdc71b4d1b292f1b6c89f1d0a0": {
       "user": "admin",
       "ts": 1798236172915
+    },
+    "e5b6821d26ebb301db51f783fdd036618a68bdcc3c1ac3c7": {
+      "user": "admin",
+      "ts": 1798245437957
     }
   }
 }
