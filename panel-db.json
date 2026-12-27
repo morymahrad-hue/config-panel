@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "cool-completing-making-assignment.trycloudflare.com",
-    "panelUrl": "https://cool-completing-making-assignment.trycloudflare.com",
+    "publicHost": "aaron-relax-digit-auctions.trycloudflare.com",
+    "panelUrl": "https://aaron-relax-digit-auctions.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "113846c8f43fed2a91e60a09a35ec2f56d0c275e68226066": {
       "user": "admin",
       "ts": 1798405393461
+    },
+    "16163a9a1de499471f620e35530ab61e12b285bb42a2c501": {
+      "user": "admin",
+      "ts": 1798406859828
     }
   }
 }
