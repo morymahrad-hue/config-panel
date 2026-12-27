@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "venice-minimize-vatican-print.trycloudflare.com",
-    "panelUrl": "https://venice-minimize-vatican-print.trycloudflare.com",
+    "publicHost": "weblogs-street-based-nov.trycloudflare.com",
+    "panelUrl": "https://weblogs-street-based-nov.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "c507a780767b5a27f1f796d2dc4e3500b5c18ed41f7535c7": {
       "user": "admin",
       "ts": 1798348232727
+    },
+    "9929b44f002014a62bf071e4fe0dcc1a5fd54617a99f688d": {
+      "user": "admin",
+      "ts": 1798353415540
     }
   }
 }
