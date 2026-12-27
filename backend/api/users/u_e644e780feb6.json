@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@typically-responding-drama-benefit.trycloudflare.com:443?encryption=none&security=tls&sni=typically-responding-drama-benefit.trycloudflare.com&type=ws&host=typically-responding-drama-benefit.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "typically-responding-drama-benefit.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@proc-generator-characterized-bat.trycloudflare.com:443?encryption=none&security=tls&sni=proc-generator-characterized-bat.trycloudflare.com&type=ws&host=proc-generator-characterized-bat.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "proc-generator-characterized-bat.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "typically-responding-drama-benefit.trycloudflare.com",
+      "sni": "proc-generator-characterized-bat.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoidHlwaWNhbGx5LXJlc3BvbmRpbmctZHJhbWEtYmVuZWZpdC50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJ0eXBpY2FsbHktcmVzcG9uZGluZy1kcmFtYS1iZW5lZml0LnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoidHlwaWNhbGx5LXJlc3BvbmRpbmctZHJhbWEtYmVuZWZpdC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "typically-responding-drama-benefit.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicHJvYy1nZW5lcmF0b3ItY2hhcmFjdGVyaXplZC1iYXQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoicHJvYy1nZW5lcmF0b3ItY2hhcmFjdGVyaXplZC1iYXQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJwcm9jLWdlbmVyYXRvci1jaGFyYWN0ZXJpemVkLWJhdC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "proc-generator-characterized-bat.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "typically-responding-drama-benefit.trycloudflare.com",
+      "sni": "proc-generator-characterized-bat.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@typically-responding-drama-benefit.trycloudflare.com:443?security=tls&sni=typically-responding-drama-benefit.trycloudflare.com&type=ws&host=typically-responding-drama-benefit.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "typically-responding-drama-benefit.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@proc-generator-characterized-bat.trycloudflare.com:443?security=tls&sni=proc-generator-characterized-bat.trycloudflare.com&type=ws&host=proc-generator-characterized-bat.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "proc-generator-characterized-bat.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "typically-responding-drama-benefit.trycloudflare.com",
+      "sni": "proc-generator-characterized-bat.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@typically-responding-drama-benefit.trycloudflare.com:443?encryption=none&security=tls&sni=typically-responding-drama-benefit.trycloudflare.com&type=httpupgrade&host=typically-responding-drama-benefit.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "typically-responding-drama-benefit.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@proc-generator-characterized-bat.trycloudflare.com:443?encryption=none&security=tls&sni=proc-generator-characterized-bat.trycloudflare.com&type=httpupgrade&host=proc-generator-characterized-bat.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "proc-generator-characterized-bat.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "typically-responding-drama-benefit.trycloudflare.com",
+      "sni": "proc-generator-characterized-bat.trycloudflare.com",
       "security": "tls"
     }
   ]
