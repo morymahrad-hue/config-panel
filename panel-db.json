@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "skill-psychological-contractor-modules.trycloudflare.com",
-    "panelUrl": "https://skill-psychological-contractor-modules.trycloudflare.com",
+    "publicHost": "foundations-cruz-treat-reward.trycloudflare.com",
+    "panelUrl": "https://foundations-cruz-treat-reward.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "07f549aacf03ba0c22547c0e88634fce9be6f6d8bcf5e754": {
       "user": "admin",
       "ts": 1798386068244
+    },
+    "4f8eeefac13caa18cdd185c04f353c3ddf04f1433cfab94b": {
+      "user": "admin",
+      "ts": 1798387887611
     }
   }
 }
