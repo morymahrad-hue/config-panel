@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "proc-generator-characterized-bat.trycloudflare.com",
-    "panelUrl": "https://proc-generator-characterized-bat.trycloudflare.com",
+    "publicHost": "venice-minimize-vatican-print.trycloudflare.com",
+    "panelUrl": "https://venice-minimize-vatican-print.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "b01132b1757a7e3aba179e6a71e9037ee1ab4d19ebaadc77": {
       "user": "admin",
       "ts": 1798330009784
+    },
+    "c507a780767b5a27f1f796d2dc4e3500b5c18ed41f7535c7": {
+      "user": "admin",
+      "ts": 1798348232727
     }
   }
 }
