@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "compliant-engineering-entire-messages.trycloudflare.com",
-    "panelUrl": "https://compliant-engineering-entire-messages.trycloudflare.com",
+    "publicHost": "skill-psychological-contractor-modules.trycloudflare.com",
+    "panelUrl": "https://skill-psychological-contractor-modules.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "6f636984611860bae5923b604380458455546a9df6cb3f6f": {
       "user": "admin",
       "ts": 1798373893626
+    },
+    "07f549aacf03ba0c22547c0e88634fce9be6f6d8bcf5e754": {
+      "user": "admin",
+      "ts": 1798386068244
     }
   }
 }
