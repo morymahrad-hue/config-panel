@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@skill-psychological-contractor-modules.trycloudflare.com:443?encryption=none&security=tls&sni=skill-psychological-contractor-modules.trycloudflare.com&type=ws&host=skill-psychological-contractor-modules.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "skill-psychological-contractor-modules.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@foundations-cruz-treat-reward.trycloudflare.com:443?encryption=none&security=tls&sni=foundations-cruz-treat-reward.trycloudflare.com&type=ws&host=foundations-cruz-treat-reward.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "foundations-cruz-treat-reward.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "skill-psychological-contractor-modules.trycloudflare.com",
+      "sni": "foundations-cruz-treat-reward.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoic2tpbGwtcHN5Y2hvbG9naWNhbC1jb250cmFjdG9yLW1vZHVsZXMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0Ijoic2tpbGwtcHN5Y2hvbG9naWNhbC1jb250cmFjdG9yLW1vZHVsZXMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJza2lsbC1wc3ljaG9sb2dpY2FsLWNvbnRyYWN0b3ItbW9kdWxlcy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "skill-psychological-contractor-modules.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZm91bmRhdGlvbnMtY3J1ei10cmVhdC1yZXdhcmQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiZm91bmRhdGlvbnMtY3J1ei10cmVhdC1yZXdhcmQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJmb3VuZGF0aW9ucy1jcnV6LXRyZWF0LXJld2FyZC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "foundations-cruz-treat-reward.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "skill-psychological-contractor-modules.trycloudflare.com",
+      "sni": "foundations-cruz-treat-reward.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@skill-psychological-contractor-modules.trycloudflare.com:443?security=tls&sni=skill-psychological-contractor-modules.trycloudflare.com&type=ws&host=skill-psychological-contractor-modules.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "skill-psychological-contractor-modules.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@foundations-cruz-treat-reward.trycloudflare.com:443?security=tls&sni=foundations-cruz-treat-reward.trycloudflare.com&type=ws&host=foundations-cruz-treat-reward.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "foundations-cruz-treat-reward.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "skill-psychological-contractor-modules.trycloudflare.com",
+      "sni": "foundations-cruz-treat-reward.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@skill-psychological-contractor-modules.trycloudflare.com:443?encryption=none&security=tls&sni=skill-psychological-contractor-modules.trycloudflare.com&type=httpupgrade&host=skill-psychological-contractor-modules.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "skill-psychological-contractor-modules.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@foundations-cruz-treat-reward.trycloudflare.com:443?encryption=none&security=tls&sni=foundations-cruz-treat-reward.trycloudflare.com&type=httpupgrade&host=foundations-cruz-treat-reward.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "foundations-cruz-treat-reward.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "skill-psychological-contractor-modules.trycloudflare.com",
+      "sni": "foundations-cruz-treat-reward.trycloudflare.com",
       "security": "tls"
     }
   ]
