@@ -1,9 +1,9 @@
 {
-  "panelUrl": "https://clearance-minnesota-infant-sterling.z1.trycloudflare.com",
+  "panelUrl": "",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-28T18:22:15.502Z",
+  "updatedAt": "2026-12-28T19:35:44.540Z",
   "source": "github-backend"
 }
