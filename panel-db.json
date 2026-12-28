@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
-    "panelUrl": "https://paintball-adaptation-naturals-older.z1.trycloudflare.com",
+    "publicHost": "spring-looksmart-rates-dvds.trycloudflare.com",
+    "panelUrl": "https://spring-looksmart-rates-dvds.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -486,6 +486,10 @@
     "124e860e7f84a734dc5b384bc397d66ada668f5026bb19a5": {
       "user": "admin",
       "ts": 1798425051852
+    },
+    "c289cc3b288e572bb32f20d79637e9624573fbb7a360208c": {
+      "user": "admin",
+      "ts": 1798442856586
     }
   }
 }
