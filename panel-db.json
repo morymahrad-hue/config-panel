@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "aaron-relax-digit-auctions.trycloudflare.com",
-    "panelUrl": "https://aaron-relax-digit-auctions.trycloudflare.com",
+    "publicHost": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
+    "panelUrl": "https://paintball-adaptation-naturals-older.z1.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "16163a9a1de499471f620e35530ab61e12b285bb42a2c501": {
       "user": "admin",
       "ts": 1798406859828
+    },
+    "124e860e7f84a734dc5b384bc397d66ada668f5026bb19a5": {
+      "user": "admin",
+      "ts": 1798425051852
     }
   }
 }
