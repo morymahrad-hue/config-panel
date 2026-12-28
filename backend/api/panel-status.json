@@ -1,9 +1,9 @@
 {
-  "panelUrl": "",
+  "panelUrl": "https://expenditure-guides-mardi-capable.z1.trycloudflare.com",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-28T20:08:51.851Z",
+  "updatedAt": "2026-12-28T22:26:05.771Z",
   "source": "github-backend"
 }
