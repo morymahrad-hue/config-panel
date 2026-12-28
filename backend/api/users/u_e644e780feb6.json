@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@spring-looksmart-rates-dvds.trycloudflare.com:443?encryption=none&security=tls&sni=spring-looksmart-rates-dvds.trycloudflare.com&type=ws&host=spring-looksmart-rates-dvds.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "spring-looksmart-rates-dvds.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@played-steam-tips-rochester.trycloudflare.com:443?encryption=none&security=tls&sni=played-steam-tips-rochester.trycloudflare.com&type=ws&host=played-steam-tips-rochester.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "played-steam-tips-rochester.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "spring-looksmart-rates-dvds.trycloudflare.com",
+      "sni": "played-steam-tips-rochester.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoic3ByaW5nLWxvb2tzbWFydC1yYXRlcy1kdmRzLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiYTUzZDY4MDEtNzU3Mi00MjA5LTkyODAtZjdiOTdhYWEzMTYwIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6InNwcmluZy1sb29rc21hcnQtcmF0ZXMtZHZkcy50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6InNwcmluZy1sb29rc21hcnQtcmF0ZXMtZHZkcy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "spring-looksmart-rates-dvds.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicGxheWVkLXN0ZWFtLXRpcHMtcm9jaGVzdGVyLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiYTUzZDY4MDEtNzU3Mi00MjA5LTkyODAtZjdiOTdhYWEzMTYwIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6InBsYXllZC1zdGVhbS10aXBzLXJvY2hlc3Rlci50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6InBsYXllZC1zdGVhbS10aXBzLXJvY2hlc3Rlci50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "played-steam-tips-rochester.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "spring-looksmart-rates-dvds.trycloudflare.com",
+      "sni": "played-steam-tips-rochester.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@spring-looksmart-rates-dvds.trycloudflare.com:443?security=tls&sni=spring-looksmart-rates-dvds.trycloudflare.com&type=ws&host=spring-looksmart-rates-dvds.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "spring-looksmart-rates-dvds.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@played-steam-tips-rochester.trycloudflare.com:443?security=tls&sni=played-steam-tips-rochester.trycloudflare.com&type=ws&host=played-steam-tips-rochester.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "played-steam-tips-rochester.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "spring-looksmart-rates-dvds.trycloudflare.com",
+      "sni": "played-steam-tips-rochester.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@spring-looksmart-rates-dvds.trycloudflare.com:443?encryption=none&security=tls&sni=spring-looksmart-rates-dvds.trycloudflare.com&type=httpupgrade&host=spring-looksmart-rates-dvds.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "spring-looksmart-rates-dvds.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@played-steam-tips-rochester.trycloudflare.com:443?encryption=none&security=tls&sni=played-steam-tips-rochester.trycloudflare.com&type=httpupgrade&host=played-steam-tips-rochester.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "played-steam-tips-rochester.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "spring-looksmart-rates-dvds.trycloudflare.com",
+      "sni": "played-steam-tips-rochester.trycloudflare.com",
       "security": "tls"
     }
   ]
