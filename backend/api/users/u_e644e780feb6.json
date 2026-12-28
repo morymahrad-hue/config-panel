@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@whose-hop-maker-improved.trycloudflare.com:443?encryption=none&security=tls&sni=whose-hop-maker-improved.trycloudflare.com&type=ws&host=whose-hop-maker-improved.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "whose-hop-maker-improved.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@clearance-minnesota-infant-sterling.z1.trycloudflare.com:443?encryption=none&security=tls&sni=clearance-minnesota-infant-sterling.z1.trycloudflare.com&type=ws&host=clearance-minnesota-infant-sterling.z1.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "whose-hop-maker-improved.trycloudflare.com",
+      "sni": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoid2hvc2UtaG9wLW1ha2VyLWltcHJvdmVkLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiYTUzZDY4MDEtNzU3Mi00MjA5LTkyODAtZjdiOTdhYWEzMTYwIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6Indob3NlLWhvcC1tYWtlci1pbXByb3ZlZC50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6Indob3NlLWhvcC1tYWtlci1pbXByb3ZlZC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "whose-hop-maker-improved.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiY2xlYXJhbmNlLW1pbm5lc290YS1pbmZhbnQtc3RlcmxpbmcuejEudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiJhNTNkNjgwMS03NTcyLTQyMDktOTI4MC1mN2I5N2FhYTMxNjAiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiY2xlYXJhbmNlLW1pbm5lc290YS1pbmZhbnQtc3RlcmxpbmcuejEudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJjbGVhcmFuY2UtbWlubmVzb3RhLWluZmFudC1zdGVybGluZy56MS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "whose-hop-maker-improved.trycloudflare.com",
+      "sni": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@whose-hop-maker-improved.trycloudflare.com:443?security=tls&sni=whose-hop-maker-improved.trycloudflare.com&type=ws&host=whose-hop-maker-improved.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "whose-hop-maker-improved.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@clearance-minnesota-infant-sterling.z1.trycloudflare.com:443?security=tls&sni=clearance-minnesota-infant-sterling.z1.trycloudflare.com&type=ws&host=clearance-minnesota-infant-sterling.z1.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "whose-hop-maker-improved.trycloudflare.com",
+      "sni": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@whose-hop-maker-improved.trycloudflare.com:443?encryption=none&security=tls&sni=whose-hop-maker-improved.trycloudflare.com&type=httpupgrade&host=whose-hop-maker-improved.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "whose-hop-maker-improved.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@clearance-minnesota-infant-sterling.z1.trycloudflare.com:443?encryption=none&security=tls&sni=clearance-minnesota-infant-sterling.z1.trycloudflare.com&type=httpupgrade&host=clearance-minnesota-infant-sterling.z1.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "whose-hop-maker-improved.trycloudflare.com",
+      "sni": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
       "security": "tls"
     }
   ]
