@@ -1,11 +1,9 @@
 {
-  "panelUrl": "https://whose-hop-maker-improved.trycloudflare.com",
-  "altUrls": [
-    "https://mailed-rev-sticky-level.trycloudflare.com"
-  ],
+  "panelUrl": "",
+  "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-28T13:11:30.192Z",
+  "updatedAt": "2026-12-28T18:21:04.851Z",
   "source": "github-backend"
 }
