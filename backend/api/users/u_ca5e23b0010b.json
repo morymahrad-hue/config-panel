@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@aaron-relax-digit-auctions.trycloudflare.com:443?encryption=none&security=tls&sni=aaron-relax-digit-auctions.trycloudflare.com&type=ws&host=aaron-relax-digit-auctions.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "aaron-relax-digit-auctions.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@paintball-adaptation-naturals-older.z1.trycloudflare.com:443?encryption=none&security=tls&sni=paintball-adaptation-naturals-older.z1.trycloudflare.com&type=ws&host=paintball-adaptation-naturals-older.z1.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "aaron-relax-digit-auctions.trycloudflare.com",
+      "sni": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiYWFyb24tcmVsYXgtZGlnaXQtYXVjdGlvbnMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiYWFyb24tcmVsYXgtZGlnaXQtYXVjdGlvbnMudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJhYXJvbi1yZWxheC1kaWdpdC1hdWN0aW9ucy50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "aaron-relax-digit-auctions.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoicGFpbnRiYWxsLWFkYXB0YXRpb24tbmF0dXJhbHMtb2xkZXIuejEudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoicGFpbnRiYWxsLWFkYXB0YXRpb24tbmF0dXJhbHMtb2xkZXIuejEudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJwYWludGJhbGwtYWRhcHRhdGlvbi1uYXR1cmFscy1vbGRlci56MS50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "aaron-relax-digit-auctions.trycloudflare.com",
+      "sni": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@aaron-relax-digit-auctions.trycloudflare.com:443?security=tls&sni=aaron-relax-digit-auctions.trycloudflare.com&type=ws&host=aaron-relax-digit-auctions.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "aaron-relax-digit-auctions.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@paintball-adaptation-naturals-older.z1.trycloudflare.com:443?security=tls&sni=paintball-adaptation-naturals-older.z1.trycloudflare.com&type=ws&host=paintball-adaptation-naturals-older.z1.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "aaron-relax-digit-auctions.trycloudflare.com",
+      "sni": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@aaron-relax-digit-auctions.trycloudflare.com:443?encryption=none&security=tls&sni=aaron-relax-digit-auctions.trycloudflare.com&type=httpupgrade&host=aaron-relax-digit-auctions.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "aaron-relax-digit-auctions.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@paintball-adaptation-naturals-older.z1.trycloudflare.com:443?encryption=none&security=tls&sni=paintball-adaptation-naturals-older.z1.trycloudflare.com&type=httpupgrade&host=paintball-adaptation-naturals-older.z1.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "aaron-relax-digit-auctions.trycloudflare.com",
+      "sni": "paintball-adaptation-naturals-older.z1.trycloudflare.com",
       "security": "tls"
     }
   ]
