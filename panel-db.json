@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "whose-hop-maker-improved.trycloudflare.com",
-    "panelUrl": "https://whose-hop-maker-improved.trycloudflare.com",
+    "publicHost": "clearance-minnesota-infant-sterling.z1.trycloudflare.com",
+    "panelUrl": "https://clearance-minnesota-infant-sterling.z1.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -486,6 +486,10 @@
     "f0d68e9cc51daf50c6a8eb336472743f390c688bbbda0b7e": {
       "user": "admin",
       "ts": 1798463407084
+    },
+    "e51c79afc82ce6528493cd5b51cae5bdb71155e1e68c52a7": {
+      "user": "admin",
+      "ts": 1798481884213
     }
   }
 }
