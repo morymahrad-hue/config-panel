@@ -1,7 +1,10 @@
 {
-  "panelUrl": "https://expenditure-guides-mardi-capable.z1.trycloudflare.com",
+  "panelUrl": "https://alice-operate-gray-gate.trycloudflare.com",
+  "altUrls": [
+    "https://graphical-ware-joins-beverage.trycloudflare.com"
+  ],
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-28T22:25:50.924Z",
+  "updatedAt": "2026-12-29T01:11:00.739Z",
   "source": "panel-runner",
   "pagesUrl": "https://morymahrad-hue.github.io/config-panel/panel/",
   "statusUrl": "https://morymahrad-hue.github.io/config-panel/"
