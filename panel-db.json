@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "alice-operate-gray-gate.trycloudflare.com",
-    "panelUrl": "https://alice-operate-gray-gate.trycloudflare.com",
+    "publicHost": "journalism-flickr-pin-really.z1.trycloudflare.com",
+    "panelUrl": "https://journalism-flickr-pin-really.z1.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "a0243c8bb379ec4183173159ffbad9879a0a08195d299801": {
       "user": "admin",
       "ts": 1798506646190
+    },
+    "83a1346954aa5244f0ecdf4410b53348472cf87eba2f50f9": {
+      "user": "admin",
+      "ts": 1798514129982
     }
   }
 }
