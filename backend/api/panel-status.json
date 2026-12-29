@@ -1,9 +1,9 @@
 {
-  "panelUrl": "",
+  "panelUrl": "https://presentation-restore-laptop-safer.z1.trycloudflare.com",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-29T22:37:39.796Z",
+  "updatedAt": "2026-12-29T22:52:13.275Z",
   "source": "github-backend"
 }
