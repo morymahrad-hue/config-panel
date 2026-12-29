@@ -1,9 +1,9 @@
 {
-  "panelUrl": "https://prairie-stat-minister-inside.trycloudflare.com",
+  "panelUrl": "",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-29T08:26:31.419Z",
+  "updatedAt": "2026-12-29T13:15:14.422Z",
   "source": "github-backend"
 }
