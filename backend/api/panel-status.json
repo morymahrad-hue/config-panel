@@ -1,9 +1,9 @@
 {
-  "panelUrl": "https://pics-borders-steal-happening.trycloudflare.com",
+  "panelUrl": "",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-29T20:49:19.155Z",
+  "updatedAt": "2026-12-29T22:29:06.880Z",
   "source": "github-backend"
 }
