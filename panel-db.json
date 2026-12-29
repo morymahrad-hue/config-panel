@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "journalism-flickr-pin-really.z1.trycloudflare.com",
-    "panelUrl": "https://journalism-flickr-pin-really.z1.trycloudflare.com",
+    "publicHost": "prairie-stat-minister-inside.trycloudflare.com",
+    "panelUrl": "https://prairie-stat-minister-inside.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "83a1346954aa5244f0ecdf4410b53348472cf87eba2f50f9": {
       "user": "admin",
       "ts": 1798514129982
+    },
+    "4dc7906b3d574c0d922271908176f53b42adf84a60d76423": {
+      "user": "admin",
+      "ts": 1798532541715
     }
   }
 }
