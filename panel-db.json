@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "pics-borders-steal-happening.trycloudflare.com",
-    "panelUrl": "https://pics-borders-steal-happening.trycloudflare.com",
+    "publicHost": "presentation-restore-laptop-safer.z1.trycloudflare.com",
+    "panelUrl": "https://presentation-restore-laptop-safer.z1.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "5d0cbf5e46aadc9e1c32272f793463ff00902e6e8e51bbfa": {
       "user": "admin",
       "ts": 1798583679085
+    },
+    "b1b3aa3f6be46b502542a3c332a0a4bd9ce5e495a7ff17ae": {
+      "user": "admin",
+      "ts": 1798584552148
     }
   }
 }
