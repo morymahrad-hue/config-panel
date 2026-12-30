@@ -1,9 +1,9 @@
 {
-  "panelUrl": "",
+  "panelUrl": "https://intervention-abu-validity-indicators.z1.trycloudflare.com",
   "altUrls": [],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-30T22:54:40.931Z",
+  "updatedAt": "2026-12-30T22:59:01.917Z",
   "source": "github-backend"
 }
