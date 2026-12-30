@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "tournament-alt-points-threats.z1.trycloudflare.com",
-    "panelUrl": "https://tournament-alt-points-threats.z1.trycloudflare.com",
+    "publicHost": "diameter-variation-burning-men.z1.trycloudflare.com",
+    "panelUrl": "https://diameter-variation-burning-men.z1.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -490,6 +490,10 @@
     "9253cc72078d3ca51a7a6a2be78d3171627c84e4cd96ae70": {
       "user": "admin",
       "ts": 1798617604987
+    },
+    "bf1eb0bd5369dae5c20892790cb5e36f3bc3abe73f82757d": {
+      "user": "admin",
+      "ts": 1798636050422
     }
   }
 }
