@@ -1,9 +1,11 @@
 {
-  "panelUrl": "https://tongue-savannah-keyboards-absence.trycloudflare.com",
-  "altUrls": [],
+  "panelUrl": "https://him-wet-traveler-viewed.trycloudflare.com",
+  "altUrls": [
+    "https://bangkok-queen-mounts-suzuki.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-31T16:57:04.801Z",
+  "updatedAt": "2026-12-31T17:13:30.293Z",
   "source": "github-backend"
 }
