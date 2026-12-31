@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | Main VLESS",
-      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@arm-process-buying-health.trycloudflare.com:443?encryption=none&security=tls&sni=arm-process-buying-health.trycloudflare.com&type=ws&host=arm-process-buying-health.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
-      "host": "arm-process-buying-health.trycloudflare.com",
+      "link": "vless://f8269f3b-f879-4c77-9cbb-6f3ab94e4222@wall-span-partners-larger.trycloudflare.com:443?encryption=none&security=tls&sni=wall-span-partners-larger.trycloudflare.com&type=ws&host=wall-span-partners-larger.trycloudflare.com&path=%2Fmainws#mahradmoradpour%20%7C%20Main%20VLESS",
+      "host": "wall-span-partners-larger.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "arm-process-buying-health.trycloudflare.com",
+      "sni": "wall-span-partners-larger.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "mahradmoradpour | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiYXJtLXByb2Nlc3MtYnV5aW5nLWhlYWx0aC50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJhcm0tcHJvY2Vzcy1idXlpbmctaGVhbHRoLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoiYXJtLXByb2Nlc3MtYnV5aW5nLWhlYWx0aC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "arm-process-buying-health.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibWFocmFkbW9yYWRwb3VyIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoid2FsbC1zcGFuLXBhcnRuZXJzLWxhcmdlci50cnljbG91ZGZsYXJlLmNvbSIsInBvcnQiOiI0NDMiLCJpZCI6ImE1M2Q2ODAxLTc1NzItNDIwOS05MjgwLWY3Yjk3YWFhMzE2MCIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJ3YWxsLXNwYW4tcGFydG5lcnMtbGFyZ2VyLnRyeWNsb3VkZmxhcmUuY29tIiwicGF0aCI6Ii92bWVzc3dzIiwidGxzIjoidGxzIiwic25pIjoid2FsbC1zcGFuLXBhcnRuZXJzLWxhcmdlci50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "wall-span-partners-larger.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "arm-process-buying-health.trycloudflare.com",
+      "sni": "wall-span-partners-larger.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "mahradmoradpour | Trojan WS",
-      "link": "trojan://1e9e094f1136138f@arm-process-buying-health.trycloudflare.com:443?security=tls&sni=arm-process-buying-health.trycloudflare.com&type=ws&host=arm-process-buying-health.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
-      "host": "arm-process-buying-health.trycloudflare.com",
+      "link": "trojan://1e9e094f1136138f@wall-span-partners-larger.trycloudflare.com:443?security=tls&sni=wall-span-partners-larger.trycloudflare.com&type=ws&host=wall-span-partners-larger.trycloudflare.com&path=%2Ftrojanws#mahradmoradpour%20%7C%20Trojan%20WS",
+      "host": "wall-span-partners-larger.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "arm-process-buying-health.trycloudflare.com",
+      "sni": "wall-span-partners-larger.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "mahradmoradpour | HTTPUpgrade VLESS",
-      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@arm-process-buying-health.trycloudflare.com:443?encryption=none&security=tls&sni=arm-process-buying-health.trycloudflare.com&type=httpupgrade&host=arm-process-buying-health.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "arm-process-buying-health.trycloudflare.com",
+      "link": "vless://8de49572-00ab-454c-b889-94c65fae6e88@wall-span-partners-larger.trycloudflare.com:443?encryption=none&security=tls&sni=wall-span-partners-larger.trycloudflare.com&type=httpupgrade&host=wall-span-partners-larger.trycloudflare.com&path=%2Fhu#mahradmoradpour%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "wall-span-partners-larger.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "arm-process-buying-health.trycloudflare.com",
+      "sni": "wall-span-partners-larger.trycloudflare.com",
       "security": "tls"
     }
   ]
