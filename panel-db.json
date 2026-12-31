@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "intervention-abu-validity-indicators.z1.trycloudflare.com",
-    "panelUrl": "https://intervention-abu-validity-indicators.z1.trycloudflare.com",
+    "publicHost": "soft-syndrome-warrior-subdivision.trycloudflare.com",
+    "panelUrl": "https://soft-syndrome-warrior-subdivision.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "093caebbeeff23b61a2760057f5da0c00f6d7a11816dd5b2": {
       "user": "admin",
       "ts": 1798671099968
+    },
+    "c38ea7095a4f8516db9323fdfcb97e78b9fb744efa0656ed": {
+      "user": "admin",
+      "ts": 1798689423757
     }
   }
 }
