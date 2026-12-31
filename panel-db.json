@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "arm-process-buying-health.trycloudflare.com",
-    "panelUrl": "https://arm-process-buying-health.trycloudflare.com",
+    "publicHost": "wall-span-partners-larger.trycloudflare.com",
+    "panelUrl": "https://wall-span-partners-larger.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "7ee4053a7a90da0243a724d3a73a8578845a7fb44e9ab07d": {
       "user": "admin",
       "ts": 1798703865892
+    },
+    "0a36ab109808a9a1d98b52ef0a286f2f515a6e618a4d6cce": {
+      "user": "admin",
+      "ts": 1798722061992
     }
   }
 }
