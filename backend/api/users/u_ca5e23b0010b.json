@@ -19,11 +19,11 @@
       "name": "Main VLESS",
       "protocol": "vless",
       "remark": "laptop | Main VLESS",
-      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@him-wet-traveler-viewed.trycloudflare.com:443?encryption=none&security=tls&sni=him-wet-traveler-viewed.trycloudflare.com&type=ws&host=him-wet-traveler-viewed.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
-      "host": "him-wet-traveler-viewed.trycloudflare.com",
+      "link": "vless://b97fd02e-6ae4-41a0-8c8e-2f970cd1e8a9@greg-lover-kirk-composition.trycloudflare.com:443?encryption=none&security=tls&sni=greg-lover-kirk-composition.trycloudflare.com&type=ws&host=greg-lover-kirk-composition.trycloudflare.com&path=%2Fmainws#laptop%20%7C%20Main%20VLESS",
+      "host": "greg-lover-kirk-composition.trycloudflare.com",
       "port": 443,
       "path": "/mainws",
-      "sni": "him-wet-traveler-viewed.trycloudflare.com",
+      "sni": "greg-lover-kirk-composition.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -31,11 +31,11 @@
       "name": "Backup VMess",
       "protocol": "vmess",
       "remark": "laptop | Backup VMess",
-      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiaGltLXdldC10cmF2ZWxlci12aWV3ZWQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiI2ZDBmY2M5YS0wMTllLTQwMzktOTIxYy05OGUwNTRkMWU1Y2IiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiaGltLXdldC10cmF2ZWxlci12aWV3ZWQudHJ5Y2xvdWRmbGFyZS5jb20iLCJwYXRoIjoiL3ZtZXNzd3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJoaW0td2V0LXRyYXZlbGVyLXZpZXdlZC50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
-      "host": "him-wet-traveler-viewed.trycloudflare.com",
+      "link": "vmess://eyJ2IjoiMiIsInBzIjoibGFwdG9wIHwgQmFja3VwIFZNZXNzIiwiYWRkIjoiZ3JlZy1sb3Zlci1raXJrLWNvbXBvc2l0aW9uLnRyeWNsb3VkZmxhcmUuY29tIiwicG9ydCI6IjQ0MyIsImlkIjoiNmQwZmNjOWEtMDE5ZS00MDM5LTkyMWMtOThlMDU0ZDFlNWNiIiwiYWlkIjoiMCIsInNjeSI6ImF1dG8iLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6ImdyZWctbG92ZXIta2lyay1jb21wb3NpdGlvbi50cnljbG91ZGZsYXJlLmNvbSIsInBhdGgiOiIvdm1lc3N3cyIsInRscyI6InRscyIsInNuaSI6ImdyZWctbG92ZXIta2lyay1jb21wb3NpdGlvbi50cnljbG91ZGZsYXJlLmNvbSIsImZwIjoiY2hyb21lIn0=",
+      "host": "greg-lover-kirk-composition.trycloudflare.com",
       "port": 443,
       "path": "/vmessws",
-      "sni": "him-wet-traveler-viewed.trycloudflare.com",
+      "sni": "greg-lover-kirk-composition.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -43,11 +43,11 @@
       "name": "Trojan WS",
       "protocol": "trojan",
       "remark": "laptop | Trojan WS",
-      "link": "trojan://858f0b0f84fc744c@him-wet-traveler-viewed.trycloudflare.com:443?security=tls&sni=him-wet-traveler-viewed.trycloudflare.com&type=ws&host=him-wet-traveler-viewed.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
-      "host": "him-wet-traveler-viewed.trycloudflare.com",
+      "link": "trojan://858f0b0f84fc744c@greg-lover-kirk-composition.trycloudflare.com:443?security=tls&sni=greg-lover-kirk-composition.trycloudflare.com&type=ws&host=greg-lover-kirk-composition.trycloudflare.com&path=%2Ftrojanws#laptop%20%7C%20Trojan%20WS",
+      "host": "greg-lover-kirk-composition.trycloudflare.com",
       "port": 443,
       "path": "/trojanws",
-      "sni": "him-wet-traveler-viewed.trycloudflare.com",
+      "sni": "greg-lover-kirk-composition.trycloudflare.com",
       "security": "tls"
     },
     {
@@ -55,11 +55,11 @@
       "name": "HTTPUpgrade VLESS",
       "protocol": "vless",
       "remark": "laptop | HTTPUpgrade VLESS",
-      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@him-wet-traveler-viewed.trycloudflare.com:443?encryption=none&security=tls&sni=him-wet-traveler-viewed.trycloudflare.com&type=httpupgrade&host=him-wet-traveler-viewed.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
-      "host": "him-wet-traveler-viewed.trycloudflare.com",
+      "link": "vless://164f476c-fe99-4a6e-b1cc-183804814a05@greg-lover-kirk-composition.trycloudflare.com:443?encryption=none&security=tls&sni=greg-lover-kirk-composition.trycloudflare.com&type=httpupgrade&host=greg-lover-kirk-composition.trycloudflare.com&path=%2Fhu#laptop%20%7C%20HTTPUpgrade%20VLESS",
+      "host": "greg-lover-kirk-composition.trycloudflare.com",
       "port": 443,
       "path": "/hu",
-      "sni": "him-wet-traveler-viewed.trycloudflare.com",
+      "sni": "greg-lover-kirk-composition.trycloudflare.com",
       "security": "tls"
     }
   ]
