@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "presentations-raising-foot-pregnant.trycloudflare.com",
-    "panelUrl": "https://presentations-raising-foot-pregnant.trycloudflare.com",
+    "publicHost": "arm-process-buying-health.trycloudflare.com",
+    "panelUrl": "https://arm-process-buying-health.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "12c00c78e6215fda8a046db608246c31e8477cd0761afc1b": {
       "user": "admin",
       "ts": 1798701950556
+    },
+    "7ee4053a7a90da0243a724d3a73a8578845a7fb44e9ab07d": {
+      "user": "admin",
+      "ts": 1798703865892
     }
   }
 }
