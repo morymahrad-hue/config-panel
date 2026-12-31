@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "tongue-savannah-keyboards-absence.trycloudflare.com",
-    "panelUrl": "https://tongue-savannah-keyboards-absence.trycloudflare.com",
+    "publicHost": "him-wet-traveler-viewed.trycloudflare.com",
+    "panelUrl": "https://him-wet-traveler-viewed.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -502,6 +502,10 @@
     "567c95af1385796c1960487ebefe9e7b8123b449d109010a": {
       "user": "admin",
       "ts": 1798735972630
+    },
+    "ef344ede12589953fa2c6229ca3caae7722214f662e91f14": {
+      "user": "admin",
+      "ts": 1798737180534
     }
   }
 }
