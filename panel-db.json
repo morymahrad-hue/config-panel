@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "movement-nevertheless-intranet-changes.trycloudflare.com",
-    "panelUrl": "https://movement-nevertheless-intranet-changes.trycloudflare.com",
+    "publicHost": "lemon-symptoms-realtors-bald.trycloudflare.com",
+    "panelUrl": "https://lemon-symptoms-realtors-bald.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -502,6 +502,10 @@
     "48e96cdc478642ebf29593c29ab621cf159bf3394bbed3c6": {
       "user": "admin",
       "ts": 1798767682858
+    },
+    "434fa9a847aa151553ceaa9da8fe64c1d6ac25c791123de3": {
+      "user": "admin",
+      "ts": 1798785941687
     }
   }
 }
