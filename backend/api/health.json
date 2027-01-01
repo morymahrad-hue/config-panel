@@ -2,7 +2,7 @@
   "ok": true,
   "version": "github-backend",
   "mode": "static-github",
-  "time": "2027-01-01T17:26:23.904Z",
+  "time": "2027-01-01T17:27:34.037Z",
   "host": "concern-gui-requesting-tests.trycloudflare.com",
   "note": "این بک‌اند استاتیک روی GitHub است: داده دائمی است، اجرای زنده Xray روی runner."
 }
