@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "valued-rail-herb-syndrome.trycloudflare.com",
-    "panelUrl": "https://valued-rail-herb-syndrome.trycloudflare.com",
+    "publicHost": "prediction-pirates-farm-devel.trycloudflare.com",
+    "panelUrl": "https://prediction-pirates-farm-devel.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -502,6 +502,10 @@
     "7f01ca8da07eb1c83e9c63904ef6ac31a56f57fcd09d1904": {
       "user": "admin",
       "ts": 1798791544320
+    },
+    "c0f4e169feb4131f8981fa0d2aee8afcc8eebb34d661afea": {
+      "user": "admin",
+      "ts": 1798809290507
     }
   }
 }
