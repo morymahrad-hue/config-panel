@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "prediction-pirates-farm-devel.trycloudflare.com",
-    "panelUrl": "https://prediction-pirates-farm-devel.trycloudflare.com",
+    "publicHost": "concern-gui-requesting-tests.trycloudflare.com",
+    "panelUrl": "https://concern-gui-requesting-tests.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -502,6 +502,10 @@
     "c0f4e169feb4131f8981fa0d2aee8afcc8eebb34d661afea": {
       "user": "admin",
       "ts": 1798809290507
+    },
+    "34d4cba3b2b8d173e31ab4861f856013e0e13175bfa375a0": {
+      "user": "admin",
+      "ts": 1798824367132
     }
   }
 }
