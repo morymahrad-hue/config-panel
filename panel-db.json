@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "concern-gui-requesting-tests.trycloudflare.com",
-    "panelUrl": "https://concern-gui-requesting-tests.trycloudflare.com",
+    "publicHost": "commissioners-indicating-interracial-always.trycloudflare.com",
+    "panelUrl": "https://commissioners-indicating-interracial-always.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "34d4cba3b2b8d173e31ab4861f856013e0e13175bfa375a0": {
       "user": "admin",
       "ts": 1798824367132
+    },
+    "ae0a56bb73381eadfddc4177fd4609197ce2652f558fdbf5": {
+      "user": "admin",
+      "ts": 1798842524236
     }
   }
 }
