@@ -1,9 +1,11 @@
 {
-  "panelUrl": "",
-  "altUrls": [],
+  "panelUrl": "https://movement-nevertheless-intranet-changes.trycloudflare.com",
+  "altUrls": [
+    "https://paris-shark-necessary-amanda.trycloudflare.com"
+  ],
   "backendUrl": "https://morymahrad-hue.github.io/config-panel/backend",
   "githubBackend": true,
   "panelName": "پنل کانفیگ ساز",
-  "updatedAt": "2026-12-31T22:48:35.609Z",
+  "updatedAt": "2027-01-01T01:42:14.544Z",
   "source": "github-backend"
 }
