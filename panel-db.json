@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "existing-auto-singles-vertex.trycloudflare.com",
-    "panelUrl": "https://existing-auto-singles-vertex.trycloudflare.com",
+    "publicHost": "tournament-programs-navigator-andale.trycloudflare.com",
+    "panelUrl": "https://tournament-programs-navigator-andale.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "ca626f8b230cd15db071e3ce7e795856ac6d02b1dafeba59": {
       "user": "admin",
       "ts": 1798875920807
+    },
+    "bc1c72d26434878836fcd2894910e9e23dad408b2136c59b": {
+      "user": "admin",
+      "ts": 1798894086538
     }
   }
 }
