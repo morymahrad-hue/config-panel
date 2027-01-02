@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "theory-identifying-formats-meeting.trycloudflare.com",
-    "panelUrl": "https://theory-identifying-formats-meeting.trycloudflare.com",
+    "publicHost": "beside-harbour-brands-remove.trycloudflare.com",
+    "panelUrl": "https://beside-harbour-brands-remove.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -494,6 +494,10 @@
     "9fb38ca2a8d05faccc0ca2bbd2c0bba433292925f5a6c2d6": {
       "user": "admin",
       "ts": 1798860709400
+    },
+    "983288984c92709977f1b096bb8842eb6595745cd47a014d": {
+      "user": "admin",
+      "ts": 1798873946278
     }
   }
 }
