@@ -4,8 +4,8 @@
     "adminUser": "admin",
     "adminPass": "382894db8469f7b2491f602915830520d082a9dff86b11984e1a8e513c178177",
     "panelTitle": "پنل کانفیگ ساز",
-    "publicHost": "commissioners-indicating-interracial-always.trycloudflare.com",
-    "panelUrl": "https://commissioners-indicating-interracial-always.trycloudflare.com",
+    "publicHost": "theory-identifying-formats-meeting.trycloudflare.com",
+    "panelUrl": "https://theory-identifying-formats-meeting.trycloudflare.com",
     "detectedHost": "127.0.0.1",
     "createdAt": 1796668459946
   },
@@ -498,6 +498,10 @@
     "ae0a56bb73381eadfddc4177fd4609197ce2652f558fdbf5": {
       "user": "admin",
       "ts": 1798842524236
+    },
+    "9fb38ca2a8d05faccc0ca2bbd2c0bba433292925f5a6c2d6": {
+      "user": "admin",
+      "ts": 1798860709400
     }
   }
 }
